@@ -1,0 +1,1585 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="20 道题，测出你在十二种情感人格里的占比。">
+<title>你属于哪一系的情感人设？· 十二系</title>
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --bg2:#101014;
+    --ink:#f3f0ea;
+    --muted:#8b8880;
+    --line:rgba(255,255,255,.10);
+    --line2:rgba(255,255,255,.18);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    font-size:16px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    min-height:100dvh;
+  }
+  .wrap{
+    max-width:480px;margin:0 auto;
+    padding:max(24px,env(safe-area-inset-top)) 22px max(40px,env(safe-area-inset-bottom));
+    min-height:100dvh;
+    display:flex;flex-direction:column;
+  }
+  .screen{display:none;flex:1;flex-direction:column}
+  .screen.active{display:flex;animation:fade .45s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .kicker{
+    font-size:11px;letter-spacing:.22em;color:var(--muted);
+    text-transform:uppercase;margin:0 0 6px;
+  }
+
+  /* ---------- intro ---------- */
+  #intro{justify-content:center;gap:0}
+  .brandline{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:11px;letter-spacing:.2em;color:var(--muted);
+    padding-bottom:14px;border-bottom:1px solid var(--line);
+    margin-bottom:34px;
+  }
+  .hero h1{
+    font-size:38px;line-height:1.28;margin:0 0 10px;
+    font-weight:700;letter-spacing:-.01em;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,#e8c39e,#c98a6a 55%,#8f7fb8);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .meta{
+    font-size:13px;color:var(--muted);letter-spacing:.12em;margin:0 0 26px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+  .chip{
+    font-size:12px;letter-spacing:.06em;color:#b9b4ac;
+    border:1px solid var(--line);border-radius:999px;
+    padding:5px 12px;background:rgba(255,255,255,.02);
+  }
+  .note{
+    font-size:13px;color:var(--muted);line-height:1.8;
+    border-left:2px solid var(--line2);padding-left:14px;margin:0 0 34px;
+  }
+  .btn{
+    display:block;width:100%;border:0;border-radius:14px;
+    padding:17px 20px;font-size:16px;font-weight:600;letter-spacing:.08em;
+    font-family:inherit;cursor:pointer;
+    background:var(--ink);color:#0a0a0c;
+    transition:transform .18s ease,opacity .18s ease;
+  }
+  .btn:active{transform:scale(.985);opacity:.9}
+  .btn.ghost{
+    background:transparent;color:var(--ink);
+    border:1px solid var(--line2);font-weight:500;
+  }
+
+  .modehint{
+    margin:8px 0 0;font-size:11.5px;letter-spacing:.06em;color:var(--muted);text-align:center;
+  }
+  .btn + .modehint{margin-bottom:6px}
+
+  /* ---------- quiz ---------- */
+  #quiz{justify-content:flex-start}
+  .qhead{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;letter-spacing:.16em;color:var(--muted);margin-bottom:10px;
+  }
+  .bar{height:2px;background:rgba(255,255,255,.09);border-radius:2px;overflow:hidden;margin-bottom:44px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a37c,#b98fc5);transition:width .35s cubic-bezier(.4,0,.2,1)}
+  .qtext{
+    font-size:23px;line-height:1.55;font-weight:600;margin:0 0 30px;
+    letter-spacing:-.005em;min-height:2.4em;
+  }
+  .opts{display:flex;flex-direction:column;gap:11px;flex:1}
+  .opt{
+    text-align:left;border:1px solid var(--line);border-radius:14px;
+    background:rgba(255,255,255,.022);color:var(--ink);
+    padding:16px 18px;font-size:15.5px;line-height:1.6;
+    font-family:inherit;cursor:pointer;
+    transition:background .2s,border-color .2s,transform .16s;
+    display:flex;gap:12px;align-items:flex-start;
+  }
+  .opt .idx{
+    flex:0 0 20px;font-size:11px;letter-spacing:.1em;color:var(--muted);
+    padding-top:3px;font-variant-numeric:tabular-nums;
+  }
+  .opt:hover{border-color:var(--line2);background:rgba(255,255,255,.05)}
+  .opt:active{transform:scale(.99)}
+  .opt.sel{border-color:rgba(233,196,160,.75);background:rgba(233,196,160,.10)}
+  .qfoot{margin-top:26px;display:flex;justify-content:space-between;align-items:center}
+  .link{
+    background:none;border:0;color:var(--muted);font-size:13px;
+    font-family:inherit;cursor:pointer;padding:8px 0;letter-spacing:.05em;
+  }
+  .link:hover{color:var(--ink)}
+  .link[disabled]{opacity:.3;cursor:default}
+
+  /* ---------- result ---------- */
+  #result{gap:0}
+  .reslabel{font-size:11px;letter-spacing:.22em;color:var(--muted);margin:0 0 16px}
+  .card{
+    border:1px solid var(--line);border-radius:20px;
+    padding:26px 22px 22px;margin-bottom:14px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, var(--accent-soft) 0%, rgba(0,0,0,0) 62%),
+      linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+    position:relative;overflow:hidden;
+  }
+  .card .name{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  }
+  .card .name h2{
+    font-size:30px;margin:0;font-weight:700;letter-spacing:.02em;color:var(--accent);
+  }
+  .card .name .pct{
+    font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);
+    letter-spacing:-.02em;
+  }
+  .card .en{
+    font-size:10.5px;letter-spacing:.36em;color:var(--muted);margin:4px 0 16px;
+    text-transform:uppercase;
+  }
+  .card .tag{
+    font-size:14.5px;color:#cfcac2;margin:0 0 14px;letter-spacing:.02em;
+  }
+  .card .desc{
+    font-size:14px;line-height:1.85;color:#a7a29a;margin:0;
+  }
+  .card .quote{margin:18px 0 0}
+  .quote p{
+    margin:0;padding:12px 0 12px 14px;
+    border-left:2px solid var(--accent);
+    font-size:15.5px;line-height:1.8;color:#ded8cf;
+    font-weight:500;letter-spacing:.01em;
+  }
+  .misread{
+    margin:14px 0 0;font-size:12.5px;line-height:1.8;color:#6f6a64;
+  }
+  .misread span{
+    display:inline-block;font-size:10px;letter-spacing:.16em;
+    color:var(--muted);margin-right:8px;
+  }
+  .misread i{font-style:normal;color:#8d8780}
+  .advice{
+    border-left:2px solid var(--accent,#8b8880);
+    padding:1px 0 1px 16px;margin:0 0 30px;
+  }
+  .advice .k{
+    font-size:10.5px;letter-spacing:.18em;color:var(--muted);margin:0 0 8px;
+  }
+  .advice p{font-size:14.5px;line-height:1.85;color:#c6c1b9;margin:0}
+
+  .subs{
+    display:flex;gap:12px;margin-bottom:30px;
+  }
+  .sub{
+    flex:1;border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+    background:rgba(255,255,255,.018);
+  }
+  .sub .k{font-size:10.5px;letter-spacing:.16em;color:var(--muted);margin-bottom:6px}
+  .sub .v{font-size:14.5px;font-weight:600;color:var(--ink)}
+  .sub .v span{color:var(--muted);font-weight:400;font-size:13px;margin-left:6px}
+
+  .sectitle{
+    font-size:11px;letter-spacing:.22em;color:var(--muted);
+    margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line);
+  }
+  .rows{display:flex;flex-direction:column;gap:9px;margin-bottom:34px}
+  .row{display:grid;grid-template-columns:76px 1fr 42px;align-items:center;gap:12px}
+  .row .rn{font-size:13px;color:#b0aba3;white-space:nowrap}
+  .row.t3 .rn{color:var(--ink);font-weight:600}
+  .row .rb{height:4px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+  .row .rb i{display:block;height:100%;width:0;border-radius:3px;transition:width .8s cubic-bezier(.3,0,.2,1)}
+  .row .rp{font-size:12px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  .row.t3 .rp{color:var(--ink)}
+
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:8px}
+  .hint{font-size:11.5px;color:#5f5c57;text-align:center;margin:14px 0 0;letter-spacing:.05em}
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);
+    background:#f3f0ea;color:#0a0a0c;font-size:13px;font-weight:600;
+    padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;z-index:99;letter-spacing:.04em;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  /* =========================================================
+     结果页主题系统：3 套骨架 × 12 套配色
+     ========================================================= */
+  #result{
+    --t-bg:#07060A; --t-ink:#EDE7DF; --t-mute:#6E6763; --t-line:rgba(237,231,223,.12); --t-acc:#B03446;
+    padding-top:6px;
+  }
+  #result .rmeta{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:10px;letter-spacing:.3em;color:var(--t-mute);
+    padding-bottom:16px;border-bottom:1px solid var(--t-line);
+  }
+  #result .rlabel{margin:20px 0 0;font-size:10.5px;letter-spacing:.2em;color:var(--t-mute)}
+  #result .rhero{display:flex;justify-content:space-between;align-items:flex-start;margin-top:14px}
+  #result h2{margin:0;line-height:1;color:var(--t-ink)}
+  #result .rpct{font-family:Georgia,"Times New Roman",serif;line-height:1;letter-spacing:-.02em;color:var(--t-ink)}
+  #result .rpct small{font-size:.55em;margin-left:1px}
+  #result .ren{font-family:Georgia,serif;color:var(--t-acc)}
+  #result .rtag{margin:14px 0 0;color:var(--t-ink);letter-spacing:.02em}
+  #result .rdesc{margin:16px 0 0;color:var(--t-mute)}
+  #result .rmis{margin:12px 0 0;font-size:11.5px;line-height:1.8;color:var(--t-mute)}
+  #result .rmis span{display:inline-block;font-size:9.5px;letter-spacing:.16em;margin-right:7px;color:var(--t-acc)}
+  #result .rmis i{font-style:normal;opacity:.9}
+
+  #result .radv{margin-top:28px;padding-left:14px;border-left:2px solid var(--t-acc)}
+  #result .radv .k{margin:0 0 8px;font-size:9.5px;letter-spacing:.18em;color:var(--t-mute)}
+  #result .radv p:last-child{margin:0;font-size:13px;line-height:1.85;color:var(--t-ink)}
+
+  #result .rsec{
+    margin:34px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--t-line);
+    font-size:10px;letter-spacing:.22em;color:var(--t-mute);
+  }
+  #result .rrows .row{
+    display:grid;grid-template-columns:70px 1fr 44px;align-items:center;gap:11px;padding:7px 0;
+  }
+  #result .rrows .rn{font-size:12px;color:var(--t-mute);white-space:nowrap;letter-spacing:.04em}
+  #result .rrows .rb{height:3px;background:var(--t-line)}
+  #result .rrows .rb i{display:block;height:100%;border-radius:0}
+  #result .rrows .rp{font-size:11px;text-align:right;color:var(--t-mute);font-variant-numeric:tabular-nums}
+  #result .rrows .row.t3 .rn{color:var(--t-ink)}
+  #result .rrows .row.t3 .rp{color:var(--t-ink)}
+
+  #result .ractions{display:flex;flex-direction:column;gap:10px;margin-top:34px}
+  #result .rhint{margin:16px 0 0;text-align:center;font-size:10.5px;letter-spacing:.05em;color:var(--t-mute);opacity:.7}
+
+  /* ---- 进阶版模块 ---- */
+  .adv-only{display:none}
+  body.is-adv .adv-only{display:block}
+
+  #result .axes{display:flex;flex-direction:column;gap:16px;margin-bottom:6px}
+  #result .ax .axl{
+    display:flex;justify-content:space-between;
+    font-size:10px;letter-spacing:.14em;color:var(--t-mute);margin-bottom:8px;
+  }
+  #result .ax .axt{position:relative;height:2px;background:var(--t-line)}
+  #result .ax .axt i{
+    position:absolute;top:-3px;width:8px;height:8px;margin-left:-4px;
+    background:var(--t-acc);border-radius:50%;
+  }
+  #result .ax .axv{
+    margin-top:7px;font-family:Georgia,serif;font-size:10px;
+    color:var(--t-mute);text-align:right;letter-spacing:.05em;
+  }
+  #result .rdual{
+    margin:0 0 4px;font-size:12.5px;line-height:1.95;color:var(--t-mute);
+  }
+  #result .rdual b{color:var(--t-ink);font-weight:600}
+
+  /* ---- 骨架 A：密 · 暗 ---- */
+  #result[data-layout="dense"] h2{font-size:44px;font-weight:800;letter-spacing:-.02em}
+  #result[data-layout="dense"] .rpct{font-size:36px;margin-top:6px}
+  #result[data-layout="dense"] .ren{margin-top:10px;font-size:9.5px;letter-spacing:.5em}
+  #result[data-layout="dense"] .rtag{font-size:13.5px}
+  #result[data-layout="dense"] .rquote{
+    margin:24px 0 0;padding:1px 0 1px 14px;border-left:2px solid var(--t-acc);border-top:0;
+  }
+  #result[data-layout="dense"] .rquote p{margin:0;font-size:16px;font-weight:700;line-height:1.7;color:var(--t-ink)}
+  #result[data-layout="dense"] .rdesc{font-size:12.5px;line-height:1.95}
+  #result[data-layout="dense"] .rrows .rb{height:4px}
+  #result[data-layout="dense"] .btn{background:var(--t-ink);color:#0a0a0c}
+  #result[data-layout="dense"] .btn.ghost{background:transparent;color:var(--t-ink);border-color:var(--t-line)}
+
+  /* ---- 骨架 B：疏 · 留白 ---- */
+  #result[data-layout="air"] h2{font-size:34px;font-weight:300;letter-spacing:.14em}
+  #result[data-layout="air"] .rpct{font-size:28px;margin-top:8px}
+  #result[data-layout="air"] .ren{margin-top:16px;font-size:9px;letter-spacing:.66em}
+  #result[data-layout="air"] .rtag{font-size:13px;font-weight:300;letter-spacing:.04em;margin-top:18px}
+  #result[data-layout="air"] .rquote{
+    margin:42px 0 0;padding:28px 0 0;border-left:0;border-top:1px solid var(--t-line);
+  }
+  #result[data-layout="air"] .rquote p{margin:0;font-size:17px;font-weight:300;line-height:2.2;letter-spacing:.04em;color:var(--t-ink)}
+  #result[data-layout="air"] .rdesc{font-size:12px;font-weight:300;line-height:2.2;letter-spacing:.03em;max-width:92%}
+  #result[data-layout="air"] .radv{border-left:0;padding-left:0;border-top:1px solid var(--t-line);padding-top:18px}
+  #result[data-layout="air"] .rrows .row{grid-template-columns:78px 1fr 40px;padding:10px 0}
+  #result[data-layout="air"] .rrows .rb{height:1px}
+  #result[data-layout="air"] .rrows .rn{font-size:11px;letter-spacing:.14em}
+  #result[data-layout="air"] .btn{background:var(--t-ink);color:var(--t-bg)}
+  #result[data-layout="air"] .btn.ghost{background:transparent;color:var(--t-ink);border-color:var(--t-line)}
+
+  /* ---- 骨架 C：炸 · 饱和 ---- */
+  #result[data-layout="bold"] h2{font-size:48px;font-weight:900;letter-spacing:-.045em}
+  #result[data-layout="bold"] .rpct{font-size:40px;margin-top:2px}
+  #result[data-layout="bold"] .ren{margin-top:8px;font-size:9.5px;letter-spacing:.42em}
+  #result[data-layout="bold"] .rtag{font-size:14px;font-weight:700;margin-top:16px}
+  #result[data-layout="bold"] .rquote{
+    margin:28px 0 0;padding:16px 18px;border-left:0;border-top:0;
+    background:var(--t-acc);transform:rotate(-1.2deg);
+    box-shadow:9px 9px 0 rgba(0,0,0,.32);
+  }
+  #result[data-layout="bold"] .rquote p{margin:0;font-size:16px;font-weight:800;line-height:1.62;color:#08080a}
+  #result[data-layout="bold"] .rdesc{font-size:13px;line-height:1.95;color:var(--t-mute)}
+  #result[data-layout="bold"] .radv{border-left-width:4px}
+  #result[data-layout="bold"] .rrows .rb{height:8px}
+  #result[data-layout="bold"] .rrows .row{grid-template-columns:68px 1fr 44px;padding:8px 0}
+  #result[data-layout="bold"] .btn{background:var(--t-acc);color:#08080a}
+  #result[data-layout="bold"] .btn.ghost{background:transparent;color:var(--t-ink);border-color:var(--t-line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= INTRO ================= -->
+  <section id="intro" class="screen active">
+    <div class="brandline"><span>TWELVE KEI</span><span>2026</span></div>
+    <div class="hero">
+      <h1>你属于哪一系的<br><em>情感人设？</em></h1>
+      <p class="meta">12 种人格 · 2 种深度</p>
+      <div class="chips" id="chips"></div>
+      <p class="note">
+        没有正确答案。凭第一反应选，别想太久，<br>
+        越快选，结果越准。
+      </p>
+      <button class="btn" id="startBtn">简易版 · 20 题</button>
+      <p class="modehint">约 4 分钟 · 主人格 + TOP 3</p>
+      <button class="btn ghost" id="startAdvBtn" style="margin-top:14px">进阶版 · 32 题</button>
+      <p class="modehint">约 7 分钟 · 加四轴定位与主辅关系解析</p>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="quiz" class="screen">
+    <div class="qhead">
+      <span id="counter">01 / 20</span>
+      <span id="stage">情感人设</span>
+    </div>
+    <div class="bar"><i id="progress"></i></div>
+    <p class="qtext" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+    <div class="qfoot">
+      <button class="link" id="backBtn">← 上一题</button>
+      <span class="link" style="opacity:.45;cursor:default">1 – 4 键也可选择</span>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" class="screen" data-layout="dense">
+    <div class="rmeta"><span>TWELVE KEI</span><span id="rNo">NO.001 / 012</span></div>
+
+    <p class="rlabel" id="resLabel">你的情感人设 · 主人格</p>
+
+    <div class="rhero">
+      <h2 id="rName"></h2>
+      <div class="rpct" id="rPct"></div>
+    </div>
+    <div class="ren" id="rEn"></div>
+    <p class="rtag" id="rTag"></p>
+
+    <blockquote class="rquote"><p id="rLine"></p></blockquote>
+
+    <p class="rdesc" id="rDesc"></p>
+    <p class="rmis"><span>常被误读为</span><i id="rMisread"></i></p>
+
+    <div class="adv-only">
+      <div class="rsec">你的四轴位置</div>
+      <div class="axes" id="axes"></div>
+      <div class="rsec">主辅人格的关系</div>
+      <p class="rdual" id="rDual"></p>
+    </div>
+
+    <div class="radv">
+      <p class="k">关系建议 · 可做的一件事</p>
+      <p id="rAdvice"></p>
+    </div>
+
+    <div class="rsec">主辅人格 · TOP 3</div>
+    <div class="rrows" id="topRows"></div>
+
+    <div class="rsec">十二系完整占比</div>
+    <div class="rrows" id="allRows"></div>
+
+    <div class="ractions">
+      <button class="btn" id="saveBtn">保存结果图片</button>
+      <button class="btn ghost" id="copyBtn">复制结果文案</button>
+      <button class="btn ghost" id="againBtn">重新测一次</button>
+    </div>
+    <p class="rhint">图片由本机生成，不上传任何服务器</p>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   十二系定义
+   ========================================================= */
+var DIMS = {
+  gravity:  {name:'重力系', en:'GRAVITY',   color:'#c0553f',
+             tag:'沉下去，抓紧，不放手',
+             desc:'你爱一个人的时候，整个人的重心都会移过去。你需要确认、需要回应、需要知道自己在对方心里有分量。这份重量让人安心，也偶尔让人喘不过气——你不是想绑住谁，你只是不擅长松开手。'},
+  buoyancy: {name:'浮力系', en:'BUOYANCY',  color:'#4a9a94',
+             tag:'松弛，随时能浮起来',
+             desc:'你可以靠得很近，也可以随时浮起来。不捆绑、不追问、不查岗，松弛感是你的底色。你不是不在意，只是不愿让关系变成彼此的重力——但这一点，也最容易被误读成「没那么喜欢」。'},
+  denpa:    {name:'电波系', en:'DENPA',     color:'#8b6fc4',
+             tag:'脑内自带一个频道',
+             desc:'你的浪漫不在常规频道上。别人在等一句「我想你」，你在等一个只有你们俩听得懂的梗。和你在一起的世界是有趣的、跳脱的，偶尔也是别人接不住的。'},
+  abyss:    {name:'深海系', en:'ABYSS',     color:'#2f6d8c',
+             tag:'很安静，但下面有暗流',
+             desc:'你把很多话留在水底。表面上你平静、好相处，实际上你在心里反复回放每一句对话。你不是不说，是怕说了太重；于是那些情绪越堆越深，直到某天突然涌上来。'},
+  moonlight:{name:'月光系', en:'MOONLIGHT', color:'#a9b2c6',
+             tag:'温柔地照着，不靠近',
+             desc:'你的爱是照亮式的，不是占有式的。你知道什么时候该出现，什么时候该退到一边。你给人安全、干净、有一点距离的美感——但有人会想，这束光是不是也照过别人。'},
+  jirai:    {name:'地雷系', en:'JIRAI',     color:'#b0304e',
+             tag:'甜的声音，炸的脾气',
+             desc:'你的情绪没有中间档。开心时你是全世界最好哄的人，失控时一句话就能把一切炸掉。你不是想伤害谁，只是在你的难过里，从来没有「小声说」这个选项。'},
+  yandere:  {name:'郁娇系', en:'YANDERE',   color:'#d4568a',
+             tag:'爱得甜，也爱得紧',
+             desc:'你对一个人好的时候，是把整个人都放进去的。你要的是「唯一」，是对等的、彻底的、没有保留的回应。这份甜是真的，这份占有欲也是真的——你只是分不清这两件事。'},
+  tsundere: {name:'傲沉系', en:'TSUNDERE', color:'#7f8899',
+             tag:'嘴上是硬的，心是沉的',
+             desc:'你很少直说在意。你会用嫌弃、用沉默、用「随便你」来代替「我很在乎」。你把情绪往下压，压到自己都信了，然后在夜里一个人复盘。你其实很好懂，只是不给人懂的机会。'},
+  lucid:    {name:'清醒系', en:'LUCID',     color:'#4f8a6b',
+             tag:'看得清，所以退得开',
+             desc:'你在关系里始终保留着一部分清醒。你会分析、会权衡、会提前预演结局。这让你很少受伤，也让你很难彻底投入。有人说你冷，其实你只是太早知道热的代价。'},
+  guardian: {name:'守护系', en:'GUARDIAN',  color:'#c08a2e',
+             tag:'把事都扛下来，把人护在里面',
+             desc:'你的爱是有形状的：一份攻略、一碗粥、一句「有我在」。你习惯先照顾别人的需要，再处理自己的。你很少被说不爱，只是很少被问——那你自己想被怎么照顾。'},
+  clingy:   {name:'依赖系', en:'CLINGY',    color:'#d98e5a',
+             tag:'需要被需要',
+             desc:'你要的不只是陪，是「被需要」。你会反复确认自己还在对方的世界里，用不断地找去证明关系还活着。你其实很有能力，只是把安全感全部押在了另一个人身上。'},
+  flippant: {name:'轻浮系', en:'FLIPPANT',  color:'#6c8ebf',
+             tag:'不肯认真，是怕认真',
+             desc:'你擅长把一切变成玩笑。气氛一沉，你就用一句俏皮话把它抬起来。别人说你不够认真，其实你只是知道，一旦认真了就没有退路。你把心藏得很好笑，藏得让人以为你没有。'}
+};
+var ORDER = ['gravity','buoyancy','denpa','abyss','moonlight','jirai',
+             'yandere','tsundere','lucid','guardian','clingy','flippant'];
+
+/* =========================================================
+   十二系文案 v2：三件套（定义 / 台词 / 误读）
+   由用户素材 + 萌娘百科公共认知修订
+   ========================================================= */
+var V2 = {
+  gravity:  ['理智的疯子',
+             '底色不是疯狂，是压抑。把整个人生押在一个人身上，然后拼命不让自己压垮对方。',
+             '我的世界只有你了，我的人生全部给你。',
+             '被说成控制欲强。其实他控制的是自己。'],
+  buoyancy: ['给温柔，不给位置',
+             '能给温柔，但不给位置。靠得刚刚好，也随时可以浮起来。',
+             '不要把你的人生都浪费在我身上呀。',
+             '被说成不在乎。其实是他先替你把退路想好了。'],
+  flippant: ['精准地不给',
+             '把亲密变成玩笑，把承诺变成金句。不是随便，是精准地不给。',
+             '聊聊就行了，还想要个名分，别为难我了。',
+             '被说成渣。他确实渣，只是他自己也信了那套说法。'],
+  denpa:    ['脑内自成一个频道',
+             '脑内自带一个频道。说话没有上下文，但在他那里逻辑完整。',
+             '你是我的吗。我想明天去看电影，你去吗？',
+             '被说成奇怪、接不上话。其实他只是没打算解释。'],
+  jirai:    ['甜里带刺',
+             '外表甜，内心有洞。你永远不知道哪句话会引爆。',
+             '你是不是觉得我很烦？算了，你别说话了。',
+             '被说成作。她只是不会好好说「我需要你」。'],
+  yandere:  ['低气压，等一个人来捞',
+             '底色是低气压。长期不开心，一直在等一个人来把自己捞起来。',
+             '你会不会有一天也不要我了。',
+             '被说成矫情。她不是在演，她是真的上不来。'],
+  abyss:    ['水底下有暗流',
+             '话都留在水底。表面平静，心里反复回放每一句对话。',
+             '没事。',
+             '被说成好相处。那是因为他从没让你看见底。'],
+  moonlight:['照亮，但不靠近',
+             '照着你，但不靠近。温柔是有的，距离也是真的。',
+             '你想说的时候，我都在。',
+             '被说成不够爱。他把靠近当成了打扰。'],
+  tsundere: ['有傲气，沉得住',
+             '有傲气，但沉得住。不解释、不索取、不低头。',
+             '不用你操心。',
+             '被说成冷、端着。他只是不肯把软弱交出去。'],
+  lucid:    ['始终留着半步',
+             '全程保留一部分自己。会算成本，会预演结局，会在最投入的时候后退半步。',
+             '我们这样下去，最后会很难看。',
+             '被说成冷血。其实他早就看见了结局，只是不想你难堪。'],
+  guardian: ['把依靠当成意义',
+             '把「成为别人的依靠」当成活着的意义。坚定、忠诚、不换人。',
+             '有我在，你什么都不用管。',
+             '被说成控制欲强。他只是不会用别的方式说「我爱你」。'],
+  clingy:   ['需要被需要',
+             '需要被需要。用一次次确认，证明这段关系还活着。',
+             '你今天怎么没找我。',
+             '被说成粘人。她其实是在确认自己还在你的世界里。']
+};
+ORDER.forEach(function(k){
+  DIMS[k].tag = V2[k][0];
+  DIMS[k].desc = V2[k][1];
+  DIMS[k].line = V2[k][2];
+  DIMS[k].misread = V2[k][3];
+});
+var ADVICE = {
+  gravity:  '想确认的时候，把「你还在吗」换成「我今天有点想你」。同样是索要回应，后者不会让人想逃。',
+  buoyancy: '想推拒的时候，把「我配不上你」换成「我还没准备好」。前者是替对方判你死刑，后者是给出时间。',
+  denpa:    '把你那些只有自己懂的梗，主动解释给他听一次。他接不住，多半不是不爱，是没收到频道。',
+  abyss:    '挑一件你正憋着的小事，在它长成大情绪之前说出来。哪怕只有一句「我今天有点闷」。',
+  moonlight:'把「他需要的时候出现」改成「你想他的时候出现」。照亮和靠近，本来就是两件事。',
+  jirai:    '炸之前先给自己十秒，说「我现在很生气，但我不想伤你」。十秒之后，那句话会不一样。',
+  yandere:  '挑一个最难受的时刻，直接说「我今天不太好，你能陪我十分钟吗」，别等他发现。',
+  tsundere: '把「不用你操心」换成「这件事我自己能行，但有你在会好一点」。傲气还在，门也开了。',
+  lucid:    '允许自己有一次不算后果的投入。清醒很安全，但安全本身不是关系。',
+  guardian: '开口一次：「今天我想被照顾。」你扛了那么久，值得被问这一句。',
+  clingy:   '给自己留一件只属于你的事。关系是你生活的一部分，不是全部——这句话你要真的试一次。',
+  flippant: '玩笑之后补一句真的。哪怕只说一半，他也会知道你没在躲。'
+};
+
+/* =========================================================
+   题库：每题 4 个选项，选项命中 2 个维度
+   第一个维度 +2 分，第二个维度 +1 分
+   ========================================================= */
+var BASE_QUESTIONS = [
+  {q:'他三个小时没回消息，你在做什么？', a:[
+    {t:'盯着对话框，琢磨要不要再发一条', s:['clingy','gravity']},
+    {t:'忙自己的，反正他总会回',         s:['lucid','buoyancy']},
+    {t:'脑内已经演完一整部剧',           s:['denpa','yandere']},
+    {t:'甩个表情包过去试探一下',         s:['jirai','flippant']}
+  ]},
+  {q:'第一次约会，你更想去哪？', a:[
+    {t:'安静的地方，能聊到很深的夜',     s:['abyss','moonlight']},
+    {t:'随便走走，看当下心情',           s:['buoyancy','flippant']},
+    {t:'我提前做好了攻略和路线',         s:['guardian','lucid']},
+    {t:'越怪越好，就想看看反应',         s:['jirai','denpa']}
+  ]},
+  {q:'对方说「我有点累」。', a:[
+    {t:'立刻想是不是我哪里做错了',       s:['clingy','yandere']},
+    {t:'不追问，给空间，等他想说',       s:['moonlight','lucid']},
+    {t:'直接过去陪着，不说话也行',       s:['guardian','gravity']},
+    {t:'讲个冷笑话，想把他逗笑',         s:['flippant','denpa']}
+  ]},
+  {q:'你手机相册里最多的是——', a:[
+    {t:'他的截图和聊天记录',             s:['clingy','gravity']},
+    {t:'几乎只拍风景，不拍自己',         s:['moonlight','tsundere']},
+    {t:'表情包和各种怪东西',             s:['denpa','jirai']},
+    {t:'几乎不拍照，懒得存',             s:['buoyancy','lucid']}
+  ]},
+  {q:'吵架的时候，你通常——', a:[
+    {t:'越想越委屈，眼泪先出来',         s:['abyss','yandere']},
+    {t:'先忍着，忍不住了才一次说清楚',     s:['jirai','tsundere']},
+    {t:'先冷静分析，把道理讲清楚',       s:['tsundere','lucid']},
+    {t:'嘴上说没事，心里一直记着',       s:['abyss','tsundere']}
+  ]},
+  {q:'你最怕的关系状态是——', a:[
+    {t:'对方越来越不需要我',             s:['yandere','clingy']},
+    {t:'被困住，走不掉',                 s:['buoyancy','flippant']},
+    {t:'表面很好，但没人说真话',         s:['lucid','tsundere']},
+    {t:'我认真了，对方只是玩玩',         s:['guardian','gravity']}
+  ]},
+  {q:'对方生病了，你会——', a:[
+    {t:'买药送粥，把一切安排妥当',       s:['guardian','gravity']},
+    {t:'一直问「还好吗」问到他烦',       s:['yandere','clingy']},
+    {t:'安静待着，需要的时候就在',       s:['moonlight','lucid']},
+    {t:'想逗他开心，别那么沉重',         s:['flippant','denpa']}
+  ]},
+  {q:'深夜的你一般在——', a:[
+    {t:'想一些没有答案的事',             s:['abyss','moonlight']},
+    {t:'刷手机，突然很想找人聊天',       s:['denpa','flippant']},
+    {t:'早睡了，情绪不留到第二天',       s:['buoyancy','lucid']},
+    {t:'回想今天哪句话说得不够体面',         s:['tsundere','yandere']}
+  ]},
+  {q:'有人夸你好看。', a:[
+    {t:'认真道谢，然后把这句话记住',     s:['moonlight','gravity']},
+    {t:'打哈哈糊弄过去',                 s:['flippant','buoyancy']},
+    {t:'反问「你是不是有事求我」',       s:['tsundere','lucid']},
+    {t:'高兴一整天，还想再听一遍',       s:['yandere','clingy']}
+  ]},
+  {q:'你希望对方怎么爱你？', a:[
+    {t:'一次次确认，你不会走',       s:['yandere','gravity']},
+    {t:'轻松地，不给彼此压力',           s:['buoyancy','flippant']},
+    {t:'稳定地，像有人在身后',           s:['guardian','moonlight']},
+    {t:'懂我那些说不出口的部分',         s:['abyss','lucid']}
+  ]},
+  {q:'你在关系里最容易犯的错是——', a:[
+    {t:'太用力，把对方推远',             s:['gravity','clingy']},
+    {t:'太飘，让人觉得我不认真',         s:['buoyancy','flippant']},
+    {t:'什么都憋着，最后一次性爆发',     s:['abyss','jirai']},
+    {t:'不说，也不问，自己消化掉',               s:['yandere','tsundere']}
+  ]},
+  {q:'分开以后，你会——', a:[
+    {t:'反复看以前的照片',               s:['clingy','abyss']},
+    {t:'删干净，第二天照常生活',         s:['lucid','buoyancy']},
+    {t:'一句都不问，但一直在等',   s:['tsundere','gravity']},
+    {t:'换个方式活，去认识新的人',       s:['denpa','flippant']}
+  ]},
+  {q:'朋友说你在恋爱里像——', a:[
+    {t:'一个操心的家长',                 s:['guardian','gravity']},
+    {t:'一只很有脾气、但不会真咬人的猫',               s:['jirai','tsundere']},
+    {t:'一阵抓不住的风',                 s:['flippant','buoyancy']},
+    {t:'一片很安静的海',                 s:['moonlight','abyss']}
+  ]},
+  {q:'你收到过最心动的东西是——', a:[
+    {t:'一封写得很长的信',               s:['moonlight','abyss']},
+    {t:'对方突然出现在楼下',             s:['gravity','clingy']},
+    {t:'一个只有我们懂的玩笑',           s:['denpa','jirai']},
+    {t:'一件他默默准备好的实用东西',     s:['guardian','lucid']}
+  ]},
+  {q:'对方和异性聊得很开心。', a:[
+    {t:'表面平静，心里在算账',           s:['tsundere','gravity']},
+    {t:'直接问，问清楚为止',             s:['jirai','lucid']},
+    {t:'对他更好，好到自己先崩掉',       s:['jirai','yandere']},
+    {t:'无所谓，他开心就好',             s:['buoyancy','flippant']}
+  ]},
+  {q:'一个人待着的时候，你——', a:[
+    {t:'很自在，甚至更自在',             s:['lucid','buoyancy']},
+    {t:'会想找点声音填满房间',           s:['denpa','clingy']},
+    {t:'容易掉进情绪里出不来',           s:['yandere','abyss']},
+    {t:'会想起某个人的脸',               s:['gravity','moonlight']}
+  ]},
+  {q:'你表达在意的方式是——', a:[
+    {t:'把他所有的事都记下来、安排好',   s:['guardian','gravity']},
+    {t:'一直找他，一直确认',             s:['yandere','clingy']},
+    {t:'不说想你，但会因为你没领情而发作',           s:['jirai','tsundere']},
+    {t:'不说什么，只是刚好出现',         s:['abyss','moonlight']}
+  ]},
+  {q:'你最不能接受对方——', a:[
+    {t:'冷淡、敷衍、忽远忽近',           s:['clingy','gravity']},
+    {t:'控制我、查我',                   s:['buoyancy','flippant']},
+    {t:'骗我，还觉得我不知道',           s:['tsundere','lucid']},
+    {t:'说我不重要',                     s:['yandere','abyss']}
+  ]},
+  {q:'理想的一天是——', a:[
+    {t:'两个人窝着，什么都不做',         s:['gravity','moonlight']},
+    {t:'去个没去过的地方乱走',           s:['denpa','flippant']},
+    {t:'各自忙，晚上交换一天',           s:['lucid','buoyancy']},
+    {t:'我做好一切，他只需要放松',       s:['guardian','clingy']}
+  ]},
+  {q:'如果要用一样东西形容你的爱——', a:[
+    {t:'潮水，来得慢，退不掉',           s:['moonlight','abyss']},
+    {t:'火，烧得很亮，也容易烫到人',     s:['jirai','gravity']},
+    {t:'空气，看不见但一直在',           s:['clingy','guardian']},
+    {t:'风，随时能来，也随时能走',       s:['flippant','denpa']}
+  ]}
+];
+
+/* =========================================================
+   进阶版追加 12 题：每系一道深挖题
+   ========================================================= */
+var DEEP_QUESTIONS = [
+  {q:'他说「你让我有点喘不过气」。', a:[
+    {t:'立刻道歉，然后把自己收得更小',   s:['gravity','tsundere']},
+    {t:'沉默很久，说一句「好」，然后自己消化', s:['abyss','gravity']},
+    {t:'反问「那我该怎么办」',           s:['clingy','jirai']},
+    {t:'说没事，但从此少说一句',         s:['tsundere','moonlight']}
+  ]},
+  {q:'有人认真地问你「我们算什么关系」。', a:[
+    {t:'笑着说「别想那么多」，把话题带走', s:['flippant','buoyancy']},
+    {t:'认真回答，但答案是模糊的',       s:['buoyancy','lucid']},
+    {t:'说「我配不上你」',               s:['buoyancy','abyss']},
+    {t:'突然沉默——因为你自己也不知道',   s:['abyss','tsundere']}
+  ]},
+  {q:'你会怎么形容你们的相遇。', a:[
+    {t:'一场没有前因后果的事故',         s:['denpa','jirai']},
+    {t:'像早就写好的剧本',               s:['gravity','denpa']},
+    {t:'两个人在不同的频道里对话',       s:['denpa','moonlight']},
+    {t:'记不清了，只记得那天很亮',       s:['flippant','denpa']}
+  ]},
+  {q:'难过到极点的时候，你会——', a:[
+    {t:'谁也不说，照常生活',             s:['abyss','lucid']},
+    {t:'发一条只有自己懂的动态',         s:['abyss','denpa']},
+    {t:'找最信任的那个人，说一点点',     s:['moonlight','abyss']},
+    {t:'突然全部说出来，吓到对方',       s:['jirai','abyss']}
+  ]},
+  {q:'对方崩溃的时候，你的第一反应是——', a:[
+    {t:'坐在旁边，不说话',               s:['moonlight','guardian']},
+    {t:'帮他分析问题出在哪',             s:['lucid','guardian']},
+    {t:'想抱紧他，手却停在半空',         s:['moonlight','tsundere']},
+    {t:'说「我在」，然后真的一直在',     s:['guardian','moonlight']}
+  ]},
+  {q:'你最容易因为什么炸。', a:[
+    {t:'他回消息的语气变短了',           s:['jirai','yandere']},
+    {t:'他说「随便」',                   s:['jirai','gravity']},
+    {t:'他当着别人的面否定你',           s:['tsundere','jirai']},
+    {t:'他很久没有主动找你',             s:['clingy','jirai']}
+  ]},
+  {q:'你最想让对方知道的一件事。', a:[
+    {t:'我不是在闹，我是真的难受',       s:['yandere','abyss']},
+    {t:'我很怕变成你的负担',             s:['yandere','moonlight']},
+    {t:'你不在的时候，我很难撑住',       s:['clingy','yandere']},
+    {t:'我不需要你解决，只需要你在',     s:['moonlight','yandere']}
+  ]},
+  {q:'被误会的时候，你会——', a:[
+    {t:'不解释，让他自己发现',           s:['tsundere','abyss']},
+    {t:'解释一次，他不信就算了',         s:['tsundere','lucid']},
+    {t:'表面无所谓，回去想一整晚',       s:['tsundere','gravity']},
+    {t:'直接说清楚，不想留疙瘩',         s:['lucid','jirai']}
+  ]},
+  {q:'你什么时候会决定离开。', a:[
+    {t:'在还喜欢的时候就开始准备',       s:['lucid','abyss']},
+    {t:'发现自己开始算成本的时候',       s:['lucid','tsundere']},
+    {t:'等到彻底失望那一天',             s:['jirai','yandere']},
+    {t:'不会主动走，除非对方先走',       s:['clingy','gravity']}
+  ]},
+  {q:'你希望对方怎么对你。', a:[
+    {t:'什么都不用做，只要别走',         s:['guardian','clingy']},
+    {t:'偶尔也来照顾我一次',             s:['guardian','yandere']},
+    {t:'记得我也有自己的事',             s:['guardian','lucid']},
+    {t:'在我撑不住的时候接住我',         s:['guardian','moonlight']}
+  ]},
+  {q:'他一整天没联系你，你会——', a:[
+    {t:'反复看手机，但不会先发',         s:['clingy','tsundere']},
+    {t:'发一条「在忙吗」',               s:['clingy','yandere']},
+    {t:'找点事做，把注意力移开',         s:['buoyancy','lucid']},
+    {t:'脑内已经演完一场分手',           s:['denpa','abyss']}
+  ]},
+  {q:'你真的喜欢一个人时会——', a:[
+    {t:'开玩笑开得更频繁',               s:['flippant','tsundere']},
+    {t:'故意说点让他吃醋的话',           s:['flippant','jirai']},
+    {t:'突然认真一次，然后逃走',         s:['flippant','abyss']},
+    {t:'直接说，不管结果',               s:['lucid','gravity']}
+  ]}
+];
+
+var MODE = 'base';
+var QUESTIONS = BASE_QUESTIONS.slice();
+
+/* =========================================================
+   状态 & 工具
+   ========================================================= */
+var answers = new Array(QUESTIONS.length).fill(null);
+var cur = 0;
+var resultTop = null;
+
+function $(id){ return document.getElementById(id); }
+function show(id){
+  var list = document.querySelectorAll('.screen');
+  for (var i=0;i<list.length;i++) list[i].classList.remove('active');
+  $(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function pad2(n){ return n<10 ? '0'+n : ''+n; }
+function hexA(hex,a){
+  var h = hex.replace('#','');
+  var r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
+  return 'rgba('+r+','+g+','+b+','+a+')';
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 1900);
+}
+
+/* =========================================================
+   Intro
+   ========================================================= */
+(function initChips(){
+  var box = $('chips');
+  ORDER.forEach(function(k){
+    var s = document.createElement('span');
+    s.className = 'chip';
+    s.textContent = DIMS[k].name;
+    box.appendChild(s);
+  });
+})();
+
+function startQuiz(mode){
+  resetTheme();
+  MODE = mode;
+  QUESTIONS = (mode === 'adv')
+    ? BASE_QUESTIONS.concat(DEEP_QUESTIONS)
+    : BASE_QUESTIONS.slice();
+  answers = new Array(QUESTIONS.length).fill(null);
+  cur = 0;
+  renderQ();
+  show('quiz');
+}
+
+$('startBtn').addEventListener('click', function(){ startQuiz('base'); });
+$('startAdvBtn').addEventListener('click', function(){ startQuiz('adv'); });
+
+/* =========================================================
+   答题
+   ========================================================= */
+function renderQ(){
+  var q = QUESTIONS[cur];
+  $('counter').textContent = pad2(cur+1) + ' / ' + QUESTIONS.length;
+  $('progress').style.width = (cur / QUESTIONS.length * 100) + '%';
+  $('qtext').textContent = q.q;
+
+  var box = $('opts');
+  box.innerHTML = '';
+  q.a.forEach(function(opt, i){
+    var b = document.createElement('button');
+    b.className = 'opt' + (answers[cur] === i ? ' sel' : '');
+    b.innerHTML = '<span class="idx">' + pad2(i+1) + '</span><span>' + opt.t + '</span>';
+    b.addEventListener('click', function(){ pick(i); });
+    box.appendChild(b);
+  });
+
+  $('backBtn').disabled = (cur === 0);
+  // 重播入场动画
+  var qs = $('quiz');
+  qs.style.animation = 'none';
+  void qs.offsetWidth;
+  qs.style.animation = '';
+}
+
+function pick(i){
+  answers[cur] = i;
+  var nodes = document.querySelectorAll('.opt');
+  for (var k=0;k<nodes.length;k++) nodes[k].classList.remove('sel');
+  if (nodes[i]) nodes[i].classList.add('sel');
+
+  setTimeout(function(){
+    if (cur < QUESTIONS.length - 1){
+      cur++;
+      renderQ();
+    } else {
+      $('progress').style.width = '100%';
+      finish();
+    }
+  }, 190);
+}
+
+$('backBtn').addEventListener('click', function(){
+  if (cur > 0){ cur--; renderQ(); }
+});
+
+document.addEventListener('keydown', function(e){
+  if (!$('quiz').classList.contains('active')) return;
+  var n = parseInt(e.key, 10);
+  if (n >= 1 && n <= 4){ pick(n-1); }
+  if (e.key === 'ArrowLeft' && cur > 0){ cur--; renderQ(); }
+});
+
+/* =========================================================
+   计分
+   ========================================================= */
+function compute(){
+  var score = {};
+  ORDER.forEach(function(k){ score[k] = 0; });
+
+  answers.forEach(function(ai, qi){
+    if (ai === null) return;
+    var s = QUESTIONS[qi].a[ai].s;
+    if (s[0]) score[s[0]] += 2;
+    if (s[1]) score[s[1]] += 1;
+  });
+
+  // 保底：某维度 0 分也给一个极小值，避免出现负空间
+  ORDER.forEach(function(k){ if (score[k] === 0) score[k] = 0.4; });
+
+  var total = 0;
+  ORDER.forEach(function(k){ total += score[k]; });
+
+  // 百分比 + 最大余数法，保证合计恰好 100
+  var raw = ORDER.map(function(k){ return score[k] / total * 100; });
+  var pct = raw.map(function(v){ return Math.floor(v); });
+  var used = pct.reduce(function(a,b){ return a+b; }, 0);
+  var rem = raw.map(function(v,i){ return {i:i, r: v - pct[i]}; })
+               .sort(function(a,b){ return b.r - a.r; });
+  var need = 100 - used;
+  for (var j=0; j<need; j++){ pct[rem[j % 12].i] += 1; }
+
+  var ranked = ORDER.map(function(k,i){ return {k:k, p:pct[i]}; })
+                     .sort(function(a,b){ return b.p - a.p; });
+  return ranked;
+}
+
+function finish(){
+  resultTop = compute();
+  renderResult();
+  show('result');
+}
+
+/* =========================================================
+   结果渲染
+   ========================================================= */
+/* =========================================================
+   主题：3 套骨架 × 12 套配色
+   ========================================================= */
+var THEMES = {
+  gravity:  {layout:'dense', bg:'#07060A', ink:'#EDE7DF', mute:'#6E6763', line:'rgba(237,231,223,.12)', acc:'#B03446'},
+  abyss:    {layout:'dense', bg:'#05080C', ink:'#DCE6EC', mute:'#5F6E78', line:'rgba(220,230,236,.12)', acc:'#2F6D8C'},
+  tsundere: {layout:'dense', bg:'#08090A', ink:'#E6E4E0', mute:'#6A6D72', line:'rgba(230,228,224,.11)', acc:'#8B94A3'},
+  yandere:  {layout:'dense', bg:'#0A0709', ink:'#EDE3E7', mute:'#6E6168', line:'rgba(237,227,231,.11)', acc:'#A88098'},
+  buoyancy: {layout:'air',   bg:'#F4F1EA', ink:'#1A1614', mute:'#8E867C', line:'rgba(26,22,20,.14)',  acc:'#6E8F8A'},
+  moonlight:{layout:'air',   bg:'#EDEFF2', ink:'#1B1E24', mute:'#828A97', line:'rgba(27,30,36,.13)',  acc:'#8C97AD'},
+  guardian: {layout:'air',   bg:'#F3EEE5', ink:'#211A12', mute:'#8A7A66', line:'rgba(33,26,18,.14)',  acc:'#B08442'},
+  lucid:    {layout:'air',   bg:'#F2F2F0', ink:'#16181A', mute:'#7E8285', line:'rgba(22,24,26,.12)',  acc:'#6E7A72'},
+  clingy:   {layout:'air',   bg:'#F7EFEA', ink:'#241A16', mute:'#967F73', line:'rgba(36,26,22,.13)',  acc:'#D08D63'},
+  jirai:    {layout:'bold',  bg:'#050505', ink:'#F5F5F5', mute:'#8A8A8A', line:'rgba(245,245,245,.12)', acc:'#FF2E88'},
+  flippant: {layout:'bold',  bg:'#06100E', ink:'#E9F5F0', mute:'#5F7C72', line:'rgba(233,245,240,.12)', acc:'#6FE3B0'},
+  denpa:    {layout:'bold',  bg:'#08060F', ink:'#EFEAFB', mute:'#6E6485', line:'rgba(239,234,251,.12)', acc:'#B06CFF'}
+};
+
+function pad3(n){ return n<10 ? '00'+n : (n<100 ? '0'+n : ''+n); }
+
+function applyTheme(key){
+  var t = THEMES[key] || THEMES.gravity;
+  var el = $('result');
+  el.setAttribute('data-layout', t.layout);
+  el.style.setProperty('--t-bg',   t.bg);
+  el.style.setProperty('--t-ink',  t.ink);
+  el.style.setProperty('--t-mute', t.mute);
+  el.style.setProperty('--t-line', t.line);
+  el.style.setProperty('--t-acc',  t.acc);
+  document.body.style.background = t.bg;
+}
+
+function resetTheme(){
+  document.body.style.background = '';
+  $('result').setAttribute('data-layout', 'dense');
+}
+
+/* =========================================================
+   进阶版：四轴与主辅关系
+   ========================================================= */
+var AXES = [
+  {name:'距离', l:'后退', r:'靠近',
+   A:['buoyancy','denpa','abyss','moonlight','tsundere','lucid','flippant'],
+   B:['gravity','jirai','yandere','clingy','guardian']},
+  {name:'表达', l:'憋着', r:'说出口',
+   A:['gravity','abyss','tsundere','moonlight','lucid','buoyancy','guardian'],
+   B:['jirai','yandere','denpa','flippant','clingy']},
+  {name:'稳定', l:'稳', r:'晃',
+   A:['guardian','lucid','tsundere','abyss','buoyancy'],
+   B:['jirai','yandere','denpa','clingy','gravity','moonlight','flippant']},
+  {name:'重心', l:'围着自己', r:'围着对方',
+   A:['lucid','flippant','buoyancy','tsundere','abyss','denpa','jirai'],
+   B:['gravity','yandere','clingy','guardian','moonlight']}
+];
+
+function renderAxes(top){
+  var map = {};
+  top.forEach(function(i){ map[i.k] = i.p; });
+  var box = $('axes');
+  box.innerHTML = '';
+  AXES.forEach(function(ax){
+    var a = 0, b = 0;
+    ax.A.forEach(function(k){ a += (map[k] || 0); });
+    ax.B.forEach(function(k){ b += (map[k] || 0); });
+    var v = Math.round(b / (a + b) * 100);
+    var lab = v < 30 ? '偏「' + ax.l + '」'
+            : v < 45 ? '中间偏「' + ax.l + '」'
+            : v <= 55 ? '几乎在正中间'
+            : v <= 70 ? '中间偏「' + ax.r + '」'
+            : '偏「' + ax.r + '」';
+    var el = document.createElement('div');
+    el.className = 'ax';
+    el.innerHTML =
+      '<div class="axl"><span>' + ax.l + '</span><span>' + ax.r + '</span></div>' +
+      '<div class="axt"><i style="left:' + v + '%"></i></div>' +
+      '<div class="axv">' + v + '　' + lab + '</div>';
+    box.appendChild(el);
+  });
+}
+
+function dualText(top){
+  var a = top[0].k, b = top[1].k;
+  var NEAR = ['gravity','jirai','yandere','clingy','guardian'];
+  var HOLD = ['gravity','abyss','tsundere','moonlight','lucid','buoyancy','guardian'];
+  var SHAKY = ['jirai','yandere','denpa','clingy','gravity','moonlight','flippant'];
+  var gap = top[0].p - top[1].p;
+  var out = [];
+
+  out.push('主人格 <b>' + DIMS[a].name + '</b>，辅人格 <b>' + DIMS[b].name + '</b>' +
+    (gap <= 2
+      ? '——只差 ' + gap + ' 个百分点，你大概率一直在两种模式之间切换，哪一边占上风取决于当天遇到谁。'
+      : '。' + DIMS[b].name + ' 不是偶尔出现，它是你主模式失效时的备用方案。'));
+
+  var na = NEAR.indexOf(a) >= 0, nb = NEAR.indexOf(b) >= 0;
+  if (na !== nb){
+    out.push('一个想靠近，一个随时能退开。你们最容易卡在「你到底想不想」这句话上，而两个人都不会先问。');
+  } else if (!na){
+    out.push('两个人都能退开。关系很难吵起来，也很难真的热起来——谁也不愿意先承认自己在乎。');
+  } else {
+    out.push('两个人都想靠近。紧张感来自同一件事：都怕对方先松手，所以谁也不敢先松。');
+  }
+
+  var ha = HOLD.indexOf(a) >= 0, hb = HOLD.indexOf(b) >= 0;
+  if (ha && hb){
+    out.push('你们都不说。委屈在心里过了很多遍，对方一次都没听见过——这是这段关系最大的损耗。');
+  }
+
+  var sa = SHAKY.indexOf(a) >= 0, sb = SHAKY.indexOf(b) >= 0;
+  if (sa !== sb){
+    out.push('一个稳，一个晃。稳的那个会觉得累，晃的那个会觉得被嫌弃，其实两边都没说出口。');
+  }
+
+  return out.join('');
+}
+
+function renderResult(){
+  var top = resultTop;
+  var m = DIMS[top[0].k];
+  var key = top[0].k;
+  var t = THEMES[key];
+  var tie = top[1].p === top[0].p;
+
+  applyTheme(key);
+
+  $('resLabel').textContent = tie ? '你的情感人设 · 并列主人格' : '你的情感人设 · 主人格';
+  $('rNo').textContent = 'NO.' + pad3(ORDER.indexOf(key) + 1) + ' / 012';
+
+  $('rName').textContent = m.name;
+  $('rPct').innerHTML = top[0].p + '<small>%</small>';
+  $('rEn').textContent = m.en;
+  $('rTag').textContent = m.tag;
+  $('rDesc').textContent = m.desc;
+  $('rLine').textContent = m.line;
+  $('rMisread').textContent = m.misread;
+  $('rAdvice').textContent = ADVICE[key];
+
+  var adv = (MODE === 'adv');
+  document.body.classList.toggle('is-adv', adv);
+  if (adv){
+    renderAxes(top);
+    $('rDual').innerHTML = dualText(top);
+  }
+
+  // TOP 3
+  var tr = $('topRows');
+  tr.innerHTML = '';
+  top.slice(0,3).forEach(function(item, i){
+    var row = document.createElement('div');
+    row.className = 'row t3';
+    row.innerHTML =
+      '<div class="rn">' + DIMS[item.k].name + '</div>' +
+      '<div class="rb"><i></i></div>' +
+      '<div class="rp">' + item.p + '%</div>';
+    tr.appendChild(row);
+    var bar = row.querySelector('.rb i');
+    bar.style.background = i === 0 ? t.acc : hexA(t.acc, .34);
+    setTimeout(function(){ bar.style.width = (item.p / top[0].p * 100) + '%'; }, 60 + i*70);
+  });
+
+  // 十二系完整占比
+  var ar = $('allRows');
+  ar.innerHTML = '';
+  top.forEach(function(item, i){
+    var row = document.createElement('div');
+    row.className = 'row' + (i < 3 ? ' t3' : '');
+    row.innerHTML =
+      '<div class="rn">' + DIMS[item.k].name + '</div>' +
+      '<div class="rb"><i></i></div>' +
+      '<div class="rp">' + item.p + '%</div>';
+    ar.appendChild(row);
+    var bar = row.querySelector('.rb i');
+    bar.style.background = t.acc;
+    bar.style.opacity = i < 3 ? .62 : .22;
+    setTimeout(function(){ bar.style.width = (item.p / top[0].p * 100) + '%'; }, 120 + i*40);
+  });
+}
+
+/* =========================================================
+   复制文案
+   ========================================================= */
+function resultText(){
+  var top = resultTop, m = DIMS[top[0].k];
+  var lines = [];
+  var tie = top[1].p === top[0].p;
+  lines.push(tie
+    ? '我的情感人设 · ' + m.name + ' / ' + DIMS[top[1].k].name + '（并列 ' + top[0].p + '%）'
+    : '我的情感人设 · ' + m.name + ' ' + top[0].p + '%');
+  lines.push('「' + m.tag + '」');
+  lines.push('');
+  lines.push(m.desc);
+  lines.push('');
+  lines.push('「' + m.line + '」');
+  lines.push(m.misread);
+  lines.push('辅人格：' + DIMS[top[1].k].name + ' ' + top[1].p + '%　' + DIMS[top[2].k].name + ' ' + top[2].p + '%');
+  lines.push('');
+  lines.push('TOP3：');
+  for (var i=0;i<3;i++){
+    lines.push((i+1) + '. ' + DIMS[top[i].k].name + '　' + top[i].p + '%');
+  }
+  lines.push('');
+  lines.push('可以试一件事：' + ADVICE[top[0].k]);
+  lines.push('');
+  lines.push('—— 十二系 · 情感人设测试');
+  return lines.join('\n');
+}
+
+$('copyBtn').addEventListener('click', function(){
+  var txt = resultText();
+  function ok(){ toast('已复制，去粘贴吧'); }
+  function fail(){ toast('复制失败，请手动长按选择'); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(ok, function(){ legacy(); });
+  } else { legacy(); }
+  function legacy(){
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy') ? ok() : fail(); } catch(e){ fail(); }
+    document.body.removeChild(ta);
+  }
+});
+
+/* =========================================================
+   生成分享图（纯 canvas，无外部依赖）
+   ========================================================= */
+function wrapText(ctx, text, maxWidth){
+  var out = [], line = '';
+  for (var i=0;i<text.length;i++){
+    var ch = text[i];
+    if (line && ctx.measureText(line + ch).width > maxWidth){
+      out.push(line);
+      line = ch;
+    } else {
+      line += ch;
+    }
+  }
+  if (line) out.push(line);
+  return out;
+}
+
+/* 按中文标点断行：先切成短句，再拼行，避免"给你。"这种断法 */
+function wrapCN(ctx, text, maxWidth){
+  var segs = [], cur = '', PUNC = '，。！？；、';
+  for (var i=0;i<text.length;i++){
+    cur += text[i];
+    if (PUNC.indexOf(text[i]) >= 0){ segs.push(cur); cur = ''; }
+  }
+  if (cur) segs.push(cur);
+
+  var lines = [], line = '';
+  for (var s=0;s<segs.length;s++){
+    var seg = segs[s];
+    if (ctx.measureText(seg).width > maxWidth){
+      if (line){ lines.push(line); line = ''; }
+      var sub = wrapText(ctx, seg, maxWidth);
+      for (var q=0;q<sub.length-1;q++) lines.push(sub[q]);
+      line = sub[sub.length-1];
+      continue;
+    }
+    if (line && ctx.measureText(line + seg).width > maxWidth){
+      lines.push(line);
+      line = seg;
+    } else {
+      line += seg;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/* ===== 分享图：3 套骨架分别绘制，1080 × 1440 ===== */
+function drawGrain(x, W, H, alpha){
+  var n = document.createElement('canvas');
+  n.width = n.height = 140;
+  var nx = n.getContext('2d');
+  var d = nx.createImageData(140,140);
+  for (var i=0;i<d.data.length;i+=4){
+    var v = Math.random()*255;
+    d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255;
+  }
+  nx.putImageData(d,0,0);
+  x.save();
+  x.globalAlpha = alpha;
+  x.globalCompositeOperation = 'overlay';
+  for (var yy=0; yy<H; yy+=140)
+    for (var xx=0; xx<W; xx+=140) x.drawImage(n, xx, yy);
+  x.restore();
+}
+
+function lineTo(x, x1, y1, x2, y2){
+  x.beginPath(); x.moveTo(x1,y1); x.lineTo(x2,y2); x.stroke();
+}
+
+function setLS(x, v){
+  try { x.letterSpacing = v; } catch(e){}
+}
+
+function buildCard(){
+  var top = resultTop;
+  var t = THEMES[top[0].k];
+  var cv = document.createElement('canvas');
+  cv.width = 1080; cv.height = 1440;
+  var x = cv.getContext('2d');
+  if (t.layout === 'air')  drawAir(x, t, top);
+  else if (t.layout === 'bold') drawBold(x, t, top);
+  else drawDense(x, t, top);
+  return cv;
+}
+
+/* ---------- 骨架 A：密 · 暗 ---------- */
+function drawDense(x, t, top){
+  var W=1080, H=1440, M=84;
+  var m = DIMS[top[0].k];
+  var F = '"PingFang SC","Microsoft YaHei",sans-serif';
+
+  x.fillStyle = t.bg; x.fillRect(0,0,W,H);
+
+  var g = x.createRadialGradient(W*0.72, H*0.42, 0, W*0.72, H*0.42, W*0.72);
+  g.addColorStop(0, hexA(t.acc, .20));
+  g.addColorStop(1, hexA(t.acc, 0));
+  x.fillStyle = g; x.fillRect(0,0,W,H);
+
+  // 幽灵数字
+  x.fillStyle = hexA(t.acc, .07);
+  x.font = '400 720px Georgia,serif';
+  x.textAlign = 'right';
+  x.fillText(String(top[0].p), W+40, H-70);
+  x.textAlign = 'left';
+
+  drawGrain(x, W, H, .06);
+
+  // 页眉
+  x.fillStyle = t.mute;
+  x.font = '500 21px "Courier New",monospace';
+  setLS(x, '6px');
+  x.fillText('TWELVE KEI', M, 96);
+  x.textAlign = 'right';
+  x.fillStyle = hexA(t.acc, .95);
+  x.fillText('NO.' + pad3(ORDER.indexOf(top[0].k)+1) + ' / 012', W-M, 96);
+  x.textAlign = 'left';
+  setLS(x, '0px');
+  x.strokeStyle = t.line; x.lineWidth = 1;
+  lineTo(x, M, 134, W-M, 134);
+
+  // 系名
+  x.fillStyle = t.ink;
+  x.font = '800 148px ' + F;
+  setLS(x, '-4px');
+  x.fillText(m.name, M, 322);
+  setLS(x, '0px');
+
+  x.fillStyle = t.acc;
+  x.font = '500 20px "Courier New",monospace';
+  setLS(x, '9px');
+  x.fillText(m.en, M, 372);
+  setLS(x, '0px');
+
+  // 台词
+  var qy = 470;
+  x.fillStyle = t.acc;
+  x.fillRect(M, qy-52, 64, 4);
+
+  x.fillStyle = t.ink;
+  x.font = '700 46px ' + F;
+  var ql = wrapCN(x, m.line, 760);
+  for (var i=0;i<ql.length;i++) x.fillText(ql[i], M, qy + i*66);
+
+  var y = qy + ql.length*66 + 44;
+
+  // 定义
+  x.fillStyle = hexA(t.ink, .55);
+  x.font = '400 26px ' + F;
+  var dl = wrapCN(x, m.desc, 700);
+  for (var j=0;j<dl.length;j++) x.fillText(dl[j], M, y + j*46);
+  y += dl.length*46 + 26;
+
+  // 误读
+  x.fillStyle = hexA(t.ink, .30);
+  x.font = '400 20px ' + F;
+  var ml = wrapCN(x, '常被误读为 ' + m.misread, 700);
+  for (var k=0;k<ml.length;k++) x.fillText(ml[k], M, y + k*34);
+
+  // 反刍：同一句话反复出现，越往下越淡
+  var cy = y + 96;
+  x.font = '700 34px ' + F;
+  for (var r=0; r<5; r++){
+    x.fillStyle = hexA(t.ink, .075 * (1 - r/5.5));
+    x.fillText(m.line, M, cy + r*58);
+  }
+
+  // TOP3 表
+  var ry = 1150;
+  x.strokeStyle = t.line;
+  lineTo(x, M, ry-34, W-M, ry-34);
+  for (var r=0;r<3;r++){
+    var it = top[r];
+    x.fillStyle = r===0 ? t.ink : hexA(t.ink, .45);
+    x.font = (r===0?'600 26px ':'400 24px ') + F;
+    x.fillText(DIMS[it.k].name, M, ry + r*78);
+
+    var bx = M+200, bw = 560;
+    x.fillStyle = hexA(t.ink, .08);
+    x.fillRect(bx, ry + r*78 - 13, bw, 6);
+    x.fillStyle = r===0 ? t.acc : hexA(t.acc, .38);
+    x.fillRect(bx, ry + r*78 - 13, bw*(it.p/top[0].p), 6);
+
+    x.textAlign = 'right';
+    x.fillStyle = r===0 ? t.acc : hexA(t.ink, .38);
+    x.font = '400 22px "Courier New",monospace';
+    x.fillText(it.p + '%', W-M, ry + r*78);
+    x.textAlign = 'left';
+  }
+
+  x.fillStyle = hexA(t.ink, .26);
+  x.font = '400 17px "Courier New",monospace';
+  setLS(x, '4px');
+  x.fillText('十二系 · 情感人设', M, H-72);
+  x.textAlign = 'right';
+  x.fillText('20 题 / 4 MIN', W-M, H-72);
+  x.textAlign = 'left';
+  setLS(x, '0px');
+}
+
+/* ---------- 骨架 B：疏 · 留白 ---------- */
+function drawAir(x, t, top){
+  var W=1080, H=1440, M=96;
+  var m = DIMS[top[0].k];
+  var F = '"PingFang SC","Microsoft YaHei",sans-serif';
+
+  x.fillStyle = t.bg; x.fillRect(0,0,W,H);
+
+  var g = x.createRadialGradient(W*0.78, H*0.18, 0, W*0.78, H*0.18, W*0.7);
+  g.addColorStop(0, hexA(t.acc, .16));
+  g.addColorStop(1, hexA(t.acc, 0));
+  x.fillStyle = g; x.fillRect(0,0,W,H);
+
+  // 空心圆
+  x.strokeStyle = t.line; x.lineWidth = 1.5;
+  x.beginPath(); x.arc(W-150, 400, 300, 0, Math.PI*2); x.stroke();
+  x.beginPath(); x.arc(W-150, 400, 180, 0, Math.PI*2); x.stroke();
+
+  drawGrain(x, W, H, .05);
+
+  x.fillStyle = t.mute;
+  x.font = '400 18px "Courier New",monospace';
+  setLS(x, '8px');
+  x.fillText('TWELVE KEI', M, 110);
+  x.textAlign = 'right';
+  x.fillText('NO.' + pad3(ORDER.indexOf(top[0].k)+1) + ' / 012', W-M, 110);
+  x.textAlign = 'left';
+  setLS(x, '0px');
+
+  x.fillStyle = t.ink;
+  x.font = '300 100px ' + F;
+  setLS(x, '10px');
+  x.fillText(m.name, M, 336);
+  setLS(x, '0px');
+
+  x.textAlign = 'right';
+  x.font = '400 62px Georgia,serif';
+  x.fillText(top[0].p + '%', W-160, 330);
+  x.textAlign = 'left';
+
+  x.fillStyle = t.acc;
+  x.font = '400 15px Georgia,serif';
+  setLS(x, '12px');
+  x.fillText(m.en, M, 392);
+  setLS(x, '0px');
+
+  x.strokeStyle = t.line; x.lineWidth = 1;
+  lineTo(x, M, 486, W-M, 486);
+
+  x.fillStyle = t.ink;
+  x.font = '300 42px ' + F;
+  setLS(x, '2px');
+  var ql = wrapCN(x, m.line, 780);
+  for (var i=0;i<ql.length;i++) x.fillText(ql[i], M, 620 + i*86);
+  setLS(x, '0px');
+
+  var y = 620 + ql.length*86 + 80;
+  x.fillStyle = hexA(t.ink, .55);
+  x.font = '300 22px ' + F;
+  var dl = wrapCN(x, m.desc, 620);
+  for (var j=0;j<dl.length;j++) x.fillText(dl[j], M, y + j*54);
+  y += dl.length*54 + 34;
+
+  x.fillStyle = hexA(t.ink, .32);
+  x.font = '300 18px ' + F;
+  var ml = wrapCN(x, '常被误读为 ' + m.misread, 620);
+  for (var k=0;k<ml.length;k++) x.fillText(ml[k], M, y + k*32);
+
+  // TOP3：细线
+  var ry = 1210;
+  for (var r=0;r<3;r++){
+    var it = top[r], cx = M + r*300;
+    x.fillStyle = r===0 ? t.ink : hexA(t.ink, .5);
+    x.font = '300 18px ' + F;
+    setLS(x, '4px');
+    x.fillText(DIMS[it.k].name, cx, ry);
+    setLS(x, '0px');
+    x.fillStyle = t.line;
+    x.fillRect(cx, ry+22, 180, 1);
+    x.fillStyle = t.acc;
+    x.fillRect(cx, ry+22, 180*(it.p/top[0].p), 1);
+    x.fillStyle = r===0 ? t.ink : hexA(t.ink, .4);
+    x.font = '400 16px Georgia,serif';
+    x.fillText(String(it.p), cx, ry+58);
+  }
+
+  x.fillStyle = hexA(t.ink, .3);
+  x.font = '400 15px "Courier New",monospace';
+  setLS(x, '6px');
+  x.fillText('十二系 · 情感人设', M, H-80);
+  x.textAlign = 'right';
+  x.fillText('20 题 / 4 MIN', W-M, H-80);
+  x.textAlign = 'left';
+  setLS(x, '0px');
+}
+
+/* ---------- 骨架 C：炸 · 饱和 ---------- */
+function drawBold(x, t, top){
+  var W=1080, H=1440, M=84;
+  var m = DIMS[top[0].k];
+  var F = '"PingFang SC","Microsoft YaHei",sans-serif';
+
+  x.fillStyle = t.bg; x.fillRect(0,0,W,H);
+
+  var g = x.createRadialGradient(W*0.5, H*0.16, 0, W*0.5, H*0.16, W*0.8);
+  g.addColorStop(0, hexA(t.acc, .30));
+  g.addColorStop(1, hexA(t.acc, 0));
+  x.fillStyle = g; x.fillRect(0,0,W,H);
+
+  // 警示条纹
+  x.fillStyle = t.acc;
+  for (var sx=-60; sx<W+60; sx+=26){
+    x.beginPath();
+    x.moveTo(sx,0); x.lineTo(sx+13,0); x.lineTo(sx+13-18,18); x.lineTo(sx-18,18);
+    x.closePath(); x.fill();
+    x.beginPath();
+    x.moveTo(sx,H); x.lineTo(sx+13,H); x.lineTo(sx+13-18,H-18); x.lineTo(sx-18,H-18);
+    x.closePath(); x.fill();
+  }
+
+  drawGrain(x, W, H, .08);
+
+  // 碎片
+  var debris = ['算了','别走','没事','我很好'];
+  var pos = [[96,1000,-7,70],[706,952,9,50],[240,1072,3,90],[742,1012,-11,40]];
+  for (var d=0; d<3; d++){
+    x.save();
+    x.translate(pos[d][0], pos[d][1]);
+    x.rotate(pos[d][2]*Math.PI/180);
+    x.fillStyle = hexA(t.ink, .06);
+    x.font = '900 ' + pos[d][3] + 'px ' + F;
+    x.fillText(debris[d], 0, 0);
+    x.restore();
+  }
+
+  // 页眉
+  x.fillStyle = hexA(t.ink, .42);
+  x.font = '500 18px "Courier New",monospace';
+  setLS(x, '6px');
+  x.fillText('TWELVE KEI', M, 108);
+  x.textAlign = 'right';
+  x.fillStyle = t.acc;
+  x.fillText('NO.' + pad3(ORDER.indexOf(top[0].k)+1) + ' / 012', W-M, 108);
+  x.textAlign = 'left';
+  setLS(x, '0px');
+
+  // 系名
+  x.fillStyle = t.ink;
+  x.font = '900 172px ' + F;
+  setLS(x, '-6px');
+  x.fillText(m.name, M, 330);
+
+  // 英文竖排
+  x.save();
+  x.translate(W-M, 170);
+  x.rotate(Math.PI/2);
+  x.fillStyle = hexA(t.ink, .34);
+  x.font = '500 17px "Courier New",monospace';
+  setLS(x, '8px');
+  x.fillText(m.en, 0, 0);
+  x.restore();
+  setLS(x, '0px');
+
+  // 台词色块
+  x.save();
+  x.translate(W/2, 520);
+  x.rotate(-1.5*Math.PI/180);
+  var bw = 880, bh = 230;
+  x.fillStyle = hexA(t.acc, .18);
+  x.fillRect(-bw/2+16, -bh/2+16, bw, bh);
+  x.fillStyle = t.acc;
+  x.fillRect(-bw/2, -bh/2, bw, bh);
+
+  x.fillStyle = 'rgba(8,8,10,.55)';
+  x.font = '500 15px "Courier New",monospace';
+  setLS(x, '6px');
+  x.fillText('SHE SAID', -bw/2+44, -bh/2+56);
+  setLS(x, '0px');
+
+  x.fillStyle = '#08080a';
+  x.font = '800 44px ' + F;
+  var ql = wrapCN(x, m.line, bw-88);
+  for (var i=0;i<ql.length;i++) x.fillText(ql[i], -bw/2+44, -bh/2+128 + i*60);
+  x.restore();
+
+  // 定义
+  x.fillStyle = hexA(t.ink, .62);
+  x.font = '400 26px ' + F;
+  var dl = wrapCN(x, m.desc, 620);
+  for (var j=0;j<dl.length;j++) x.fillText(dl[j], M, 780 + j*46);
+
+  // 误读
+  x.fillStyle = t.acc;
+  x.font = '500 15px "Courier New",monospace';
+  setLS(x, '6px');
+  x.fillText('常被误读为', M, 780 + dl.length*46 + 40);
+  setLS(x, '0px');
+  x.fillStyle = hexA(t.ink, .38);
+  x.font = '400 20px ' + F;
+  var ml = wrapCN(x, m.misread, 620);
+  for (var k=0;k<ml.length;k++) x.fillText(ml[k], M, 780 + dl.length*46 + 78 + k*34);
+
+  // 百分比（描边）
+  x.font = '400 150px Georgia,serif';
+  x.lineWidth = 3;
+  x.strokeStyle = t.acc;
+  x.strokeText(top[0].p + '%', M, H-150);
+
+  // TOP3
+  var ry = H-330;
+  for (var r=0;r<3;r++){
+    var it = top[r];
+    x.fillStyle = r===0 ? t.ink : hexA(t.ink, .5);
+    x.font = '400 20px ' + F;
+    x.fillText(DIMS[it.k].name, 560, ry + r*54);
+    x.fillStyle = hexA(t.ink, .10);
+    x.fillRect(680, ry + r*54 - 12, 250, 12);
+    x.fillStyle = r===0 ? t.acc : hexA(t.acc, .45);
+    x.fillRect(680, ry + r*54 - 12, 250*(it.p/top[0].p), 12);
+    x.fillStyle = hexA(t.ink, .42);
+    x.font = '400 16px "Courier New",monospace';
+    x.textAlign = 'right';
+    x.fillText(String(it.p), W-M, ry + r*54);
+    x.textAlign = 'left';
+  }
+
+  x.fillStyle = hexA(t.ink, .26);
+  x.font = '400 15px "Courier New",monospace';
+  setLS(x, '6px');
+  x.fillText('十二系 · 情感人设', M, H-64);
+  x.textAlign = 'right';
+  x.fillText('20 题 / 4 MIN', W-M, H-64);
+  x.textAlign = 'left';
+  setLS(x, '0px');
+}
+
+
+$('saveBtn').addEventListener('click', function(){
+  try{
+    var cv = buildCard();
+    var url = cv.toDataURL('image/png');
+    var a = document.createElement('a');
+    var d = new Date();
+    a.download = '情感人设_' + DIMS[resultTop[0].k].name + '_' +
+                 d.getFullYear() + pad2(d.getMonth()+1) + pad2(d.getDate()) + '.png';
+    a.href = url;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    toast('图片已生成');
+  } catch(e){
+    toast('生成失败，请截图保存');
+  }
+});
+
+/* 重新测试 */
+$('againBtn').addEventListener('click', function(){
+  resetTheme();
+  answers = new Array(QUESTIONS.length).fill(null);
+  cur = 0;
+  renderQ();
+  show('quiz');
+});
+</script>
+</body>
+</html>
