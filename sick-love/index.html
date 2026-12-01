@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0A0C">
+<title>病恋档案 · 你在爱里病在哪</title>
+<style>
+  :root{
+    --bg:#0B0A0C;
+    --ink:#EDE6E1;
+    --dim:#8A8189;
+    --line:rgba(237,230,225,.15);
+    --blood:#C8354F;
+    --blood-dim:rgba(200,53,79,.35);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);overflow-x:hidden}
+  p,h1,h2{word-break:break-word;overflow-wrap:anywhere}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.7;
+    min-height:100vh;
+    background-image:
+      radial-gradient(120% 60% at 50% -10%, rgba(200,53,79,.10), transparent 60%),
+      radial-gradient(90% 50% at 50% 110%, rgba(200,53,79,.06), transparent 60%);
+    background-attachment:fixed;
+  }
+  .serif{font-family:"Songti SC","STSong",SimSun,"Source Han Serif SC","Noto Serif SC",Georgia,serif}
+  .wrap{max-width:480px;margin:0 auto;padding:0 26px 60px;position:relative}
+  .screen{display:none;animation:fade .45s ease both}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ---------- 顶部档案条 ---------- */
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 0 0;font-size:10.5px;letter-spacing:.28em;color:var(--dim);
+    text-transform:uppercase;
+  }
+  .topbar b{color:var(--blood);font-weight:400}
+
+  /* ---------- 首页 ---------- */
+  .hero{padding:56px 0 0}
+  .kicker{font-size:11px;letter-spacing:.42em;color:var(--blood);margin:0 0 26px}
+  h1{
+    font-size:66px;line-height:1.06;margin:0;font-weight:500;letter-spacing:.10em;text-wrap:balance;
+    font-family:"Songti SC","STSong",SimSun,"Source Han Serif SC",Georgia,serif;
+  }
+  h1 .thin{
+    display:block;font-size:26px;letter-spacing:.34em;color:var(--dim);
+    margin-top:18px;font-weight:400;
+  }
+  .lead{margin:34px 0 0;font-size:14.5px;line-height:2;color:#C8C0C4}
+  .lead em{font-style:normal;color:var(--ink);border-bottom:1px solid var(--blood-dim);padding-bottom:1px}
+  .meta{
+    display:flex;gap:0;margin:40px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .meta div{flex:1;padding:16px 0;text-align:center;border-right:1px solid var(--line)}
+  .meta div:last-child{border-right:0}
+  .meta b{display:block;font-size:22px;font-weight:500;letter-spacing:.04em}
+  .meta span{display:block;font-size:10px;letter-spacing:.22em;color:var(--dim);margin-top:4px}
+
+  .btn{
+    display:block;width:100%;padding:19px 0;margin:38px 0 0;
+    background:var(--blood);color:#fff;border:0;border-radius:2px;
+    font-size:15px;letter-spacing:.3em;font-family:inherit;cursor:pointer;
+    transition:.25s;
+  }
+  .btn:active{transform:scale(.985);opacity:.9}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);letter-spacing:.24em}
+  .btn.ghost:active{background:rgba(237,230,225,.05)}
+
+  .names{margin:40px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;font-size:12.5px;color:#8E858D;letter-spacing:.1em}
+  .names i{font-style:normal;color:#5E565E;margin-right:7px;font-size:10.5px;letter-spacing:.06em}
+  .foot{margin:44px 0 0;font-size:11.5px;color:#6C646C;letter-spacing:.08em;line-height:2.05}
+
+  /* ---------- 答题 ---------- */
+  .qhead{display:flex;justify-content:space-between;align-items:baseline;padding:42px 0 0;
+         font-size:11px;letter-spacing:.26em;color:var(--dim)}
+  .qhead b{color:var(--ink);font-size:13px;letter-spacing:.12em}
+  .bar{height:1px;background:var(--line);margin:18px 0 0;position:relative;overflow:hidden}
+  .bar i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--blood);transition:width .45s ease}
+  .qtext{
+    font-size:25px;line-height:1.68;margin:40px 0 0;font-weight:400;letter-spacing:.02em;
+    font-family:"Songti SC","STSong",SimSun,"Source Han Serif SC",Georgia,serif;
+    min-height:86px;
+    text-wrap:balance;
+  }
+  .opts{margin:34px 0 0}
+  .opt{
+    display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;
+    padding:18px 18px 18px 16px;margin-bottom:11px;
+    background:rgba(237,230,225,.025);border:1px solid var(--line);border-radius:2px;
+    color:#D6CDD0;font-size:14.5px;line-height:1.72;font-family:inherit;cursor:pointer;
+    transition:.2s;
+  }
+  .opt:active{background:rgba(200,53,79,.12);border-color:var(--blood-dim);color:var(--ink)}
+  .opt i{
+    font-style:normal;font-size:10.5px;letter-spacing:.1em;color:var(--blood);
+    padding-top:5px;flex:0 0 18px;
+  }
+  .opt.sel{background:rgba(200,53,79,.16);border-color:var(--blood)}
+  .back{margin:26px 0 0;font-size:12px;color:var(--dim);background:none;border:0;font-family:inherit;cursor:pointer;letter-spacing:.16em}
+
+  /* ---------- 结果 ---------- */
+  .rhead{display:flex;justify-content:space-between;align-items:flex-end;padding:40px 0 0}
+  .rno{font-size:11px;letter-spacing:.3em;color:var(--dim)}
+  .rno b{color:var(--blood);font-weight:400}
+  .rname{
+    font-size:76px;line-height:1.1;margin:30px 0 0;font-weight:500;letter-spacing:.14em;
+    font-family:"Songti SC","STSong",SimSun,"Source Han Serif SC",Georgia,serif;
+  }
+  .ren{font-size:12px;letter-spacing:.38em;color:var(--dim);margin:14px 0 0}
+  .rquote{
+    margin:30px 0 0;padding:0 0 0 18px;border-left:2px solid var(--blood);
+    font-size:19px;line-height:1.85;color:#E4DBDE;
+    font-family:"Songti SC","STSong",SimSun,"Source Han Serif SC",Georgia,serif;
+  }
+  .sec{margin:40px 0 0;padding-top:26px;border-top:1px solid var(--line)}
+  .sec h3{
+    font-size:10.5px;letter-spacing:.34em;color:var(--blood);margin:0 0 14px;font-weight:400;
+  }
+  .sec p{margin:0;font-size:14.5px;line-height:2;color:#C6BDC1}
+  .sec p + p{margin-top:12px}
+  .def{font-size:16px;line-height:1.9;color:var(--ink)}
+
+  /* 四轴 */
+  .axes{margin:22px 0 0}
+  .axrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .axrow span{font-size:11.5px;letter-spacing:.18em;color:var(--dim);flex:0 0 44px}
+  .track{flex:1;height:3px;background:rgba(237,230,225,.1);position:relative}
+  .track i{position:absolute;left:0;top:0;height:100%;background:var(--blood);width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .axrow em{font-style:normal;font-size:11px;color:#7C737B;flex:0 0 30px;text-align:right}
+
+  /* 占比 */
+  .rows{margin:6px 0 0}
+  .row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(237,230,225,.06)}
+  .row b{font-weight:400;font-size:13.5px;flex:0 0 auto;letter-spacing:.06em}
+  .row .tl{flex:1;height:1px;background:rgba(237,230,225,.14);position:relative}
+  .row .tl i{position:absolute;left:0;top:-1px;height:3px;background:rgba(200,53,79,.5)}
+  .row em{font-style:normal;font-size:11.5px;color:var(--dim);flex:0 0 34px;text-align:right}
+
+  .actions{margin:44px 0 0}
+  .tiny{margin:18px 0 0;font-size:11px;color:#5F585F;text-align:center;letter-spacing:.08em}
+
+  /* ---------- 存图弹层 ---------- */
+  .mask{
+    position:fixed;inset:0;background:rgba(5,4,6,.94);z-index:99;
+    display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;
+  }
+  .mask.on{display:flex}
+  .mask img{max-width:100%;max-height:74vh;border-radius:2px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .mask p{margin:22px 0 0;font-size:13px;color:#B9B0B5;text-align:center;line-height:1.9}
+  .mask .close{margin-top:20px;background:transparent;border:1px solid var(--line);color:var(--ink);
+               padding:12px 30px;font-size:12.5px;letter-spacing:.24em;font-family:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ 首页 ============ -->
+  <section class="screen on" id="s-intro">
+    <div class="topbar"><span>SICK LOVE ARCHIVE</span><span>NO.<b id="topNo">0327</b></span></div>
+    <div class="hero">
+      <p class="kicker">依 恋 病 理 档 案</p>
+      <h1>病恋档案<span class="thin">你 在 爱 里 病 在 哪</span></h1>
+      <p class="lead">
+        不是问你喜欢什么人。是问——<br>
+        他不回消息的那三个小时，你在做什么；<br>
+        他先冷淡的时候，你<em>身体比脑子先做出什么决定</em>。<br>
+        二十道题，把你每次把关系弄坏的方式，拆出来给你看。
+      </p>
+      <div class="meta">
+        <div><b>20</b><span>道 题</span></div>
+        <div><b>4</b><span>分 钟</span></div>
+        <div><b>12</b><span>种 病 型</span></div>
+      </div>
+      <button class="btn" id="start">开 始 建 档</button>
+      <p class="names" id="nameList"></p>
+      <p class="foot">
+        本档案为自我观察工具，不构成任何诊断或建议。<br>
+        答案只存在你自己的手机里，不上传、不需要注册。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 答题 ============ -->
+  <section class="screen" id="s-quiz">
+    <div class="topbar"><span>SICK LOVE ARCHIVE</span><span>CASE <b id="qNo">01</b>/20</span></div>
+    <div class="qhead"><span id="qIdx">选 你 真 实 的 那 一 个</span><b id="qCount">1 / 20</b></div>
+    <div class="bar"><i id="qBar"></i></div>
+    <p class="qtext" id="qText"></p>
+    <div class="opts" id="qOpts"></div>
+    <button class="back" id="qBack">← 上一题</button>
+  </section>
+
+  <!-- ============ 结果 ============ -->
+  <section class="screen" id="s-result">
+    <div class="topbar"><span>SICK LOVE ARCHIVE</span><span>NO.<b id="rNoTop">01</b></span></div>
+    <div class="rhead">
+      <span class="rno">你 的 病 型<br><b id="rPct">—</b></span>
+      <span class="rno" id="rOf">12 种 之 一</span>
+    </div>
+    <h2 class="rname" id="rName"></h2>
+    <p class="ren" id="rEn"></p>
+    <p class="rquote" id="rQuote"></p>
+
+    <div class="sec">
+      <h3>定 义</h3>
+      <p class="def" id="rDef"></p>
+    </div>
+
+    <div class="sec">
+      <h3>四 轴 读 数</h3>
+      <div class="axes" id="rAxes"></div>
+    </div>
+
+    <div class="sec">
+      <h3>为 什 么 是 这 样</h3>
+      <p id="rRead"></p>
+    </div>
+
+    <div class="sec">
+      <h3>别 人 会 误 读 成</h3>
+      <p id="rMisread"></p>
+    </div>
+
+    <div class="sec">
+      <h3>病 象</h3>
+      <p id="rSign"></p>
+    </div>
+
+    <div class="sec">
+      <h3>解 药</h3>
+      <p id="rCure"></p>
+    </div>
+
+    <div class="sec">
+      <h3>你 的 成 分 表</h3>
+      <div class="rows" id="rRows"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="save">保 存 结 果 卡</button>
+      <button class="btn ghost" id="again">重 新 建 档</button>
+      <p class="tiny">结果卡 1080×1440，长按即可存进相册</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- 存图 -->
+<div class="mask" id="mask">
+  <img id="cardImg" alt="结果卡">
+  <p>长按图片 → 保存到相册<br>如果存不下来，点右上角「…」用浏览器打开再试</p>
+  <button class="close" id="closeMask">关 闭</button>
+</div>
+
+<script>
+/* ============================================================
+   病恋档案 · SICK LOVE ARCHIVE
+   内容文件：改类型文案、改题、改选项，只改这个文件
+   ------------------------------------------------------------
+   12 种类型，20 道题，每题 4 个选项
+   每个选项指向 1 种类型，并给 4 个维度加分
+   维度：obsession 执念 / control 掌控 / erosion 自损 / lucidity 清醒
+   ============================================================ */
+
+const TYPES = [
+  {
+    key: "pact",
+    no: "01",
+    name: "血契",
+    en: "BLOOD PACT",
+    tone: "#C8354F",
+    def: "你要的不是被爱，是被认领。",
+    quote: "你不怕疼，你怕的是他随时可以走。",
+    read: "你把关系当成一份归属文件，签了就不该作废。所以他晚回一小时，你查的不是时间，是位置的松动。你真正受不了的从来不是冷淡，是「我们算什么」这件事没有下文。",
+    misread: "别人以为你控制欲强，其实你只是不能接受没有名分。",
+    sign: "反复确认关系的人，记住他提过的每一个名字。",
+    cure: "把「确认」从对方嘴里，挪回自己手上。"
+  },
+  {
+    key: "altar",
+    no: "02",
+    name: "供台",
+    en: "THE ALTAR",
+    tone: "#B4553F",
+    def: "你把自己摆上去，等他来取。",
+    quote: "你把自己供起来，却忘了没人许愿。",
+    read: "你的付出不是慷慨，是抵押。你给得越多，越舍不得走——沉没成本被你误认成了深情。你从不开口要，因为你相信给够了，对方自然会还。",
+    misread: "别人以为你无私，其实你在等他还债。",
+    sign: "记得他所有偏好，忘了自己不吃什么。",
+    cure: "试着有一天什么都不给，看关系还在不在。"
+  },
+  {
+    key: "tracing",
+    no: "03",
+    name: "描红",
+    en: "TRACING",
+    tone: "#8E6A9E",
+    def: "你爱的是你描出来的那个人。",
+    quote: "你爱上的是一个还没出现的人。",
+    read: "你先在纸上画好他，再要求他站进去。空白越多，你越投入，因为空白由你填。等他真实的部分露出来，你开始失望——但你以为是他变了。",
+    misread: "别人以为你浪漫，其实你在拒绝真实。",
+    sign: "替他解释所有不合理的举动。",
+    cure: "问自己「他做过什么」，而不是「他是什么人」。"
+  },
+  {
+    key: "thread",
+    no: "04",
+    name: "悬丝",
+    en: "HANGING THREAD",
+    tone: "#4E7A8C",
+    def: "你不给答案，也不放他走。",
+    quote: "你把关系吊在半空，因为落地就要负责。",
+    read: "模糊对你是安全的，清晰才危险。你享受「还差一点」的张力，一旦被确认，你反而想跑。你不是不爱，你是怕被看清之后不剩什么。",
+    misread: "别人以为你渣，其实你怕的是暴露。",
+    sign: "他问「我们什么关系」，你回「你说呢」。",
+    cure: "给一次明确答案，看看天会不会塌。"
+  },
+  {
+    key: "blade",
+    no: "05",
+    name: "试锋",
+    en: "BLADE TEST",
+    tone: "#A03A4A",
+    def: "你不断制造危机，验证他会不会走。",
+    quote: "你每次推开他，都在等他说我不走。",
+    read: "你不敢直接要安全感，只好用破坏去测。测一次安心三天，然后要更大的剂量。你把他经得起你的坏，当成他爱你的证据。",
+    misread: "别人以为你作，其实你在求一个不会消失的证明。",
+    sign: "故意冷三天，看他会不会追。",
+    cure: "直接说「我需要你」，比测试便宜。"
+  },
+  {
+    key: "sealed",
+    no: "06",
+    name: "缄口",
+    en: "SEALED LIPS",
+    tone: "#6B7280",
+    def: "你不说，等他猜。",
+    quote: "你把需求咽下去，然后怪他不懂。",
+    read: "你把「他应该懂」当成爱的证明，于是不断设置没人能过的考题。你以为不说就是体面，其实你在心里记分，记到某天一次性清算。",
+    misread: "别人以为你懂事，其实你在记分。",
+    sign: "明明很想要，说「随便」。",
+    cure: "说一次「我想要」，成本比沉默低。"
+  },
+  {
+    key: "robe",
+    no: "07",
+    name: "赎衣",
+    en: "ATONEMENT",
+    tone: "#7A6A54",
+    def: "你先判自己有罪，再爱。",
+    quote: "你提前认罪，是为了不被审判。",
+    read: "你不相信自己值得被好好对待，所以先自贬。你先把自己贬到最低，对方就没法再贬你——这是防御，不是谦虚。",
+    misread: "别人以为你自卑，其实你在抢先。",
+    sign: "他夸你，你立刻解释「其实我没有」。",
+    cure: "被夸的时候，只说「谢谢」。"
+  },
+  {
+    key: "rewrite",
+    no: "08",
+    name: "复写",
+    en: "REWRITE",
+    tone: "#8C5A3C",
+    def: "你不断遇见同一个人，换一张脸。",
+    quote: "你不是放不下他，你是放不下那一版没写完的。",
+    read: "你把旧剧本套在新人身上，逼他演同一场，然后等他改台词。你找的从来不是新的人，是一次重考的机会。",
+    misread: "别人以为你痴情，其实你在重考。",
+    sign: "新人的某个瞬间让你想起他，然后你更投入了。",
+    cure: "承认那场考试已经结束了。"
+  },
+  {
+    key: "watch",
+    no: "09",
+    name: "巡夜",
+    en: "NIGHT WATCH",
+    tone: "#3F5B6B",
+    def: "你在暗处确认他还在。",
+    quote: "你不联系他，你只是不停地确认他还在。",
+    read: "你需要一直知道他在哪、和谁、几点睡。你把「可观测」当成「可拥有」，每一次刷新都在给自己止痛。你查的不是他的行踪，是他还在不在。",
+    misread: "别人以为你多疑，其实你在对抗他随时会消失的恐惧。",
+    sign: "反复看在线状态，翻到三个月前的聊天记录。",
+    cure: "把「他在不在」，换成「我在不在」。"
+  },
+  {
+    key: "out",
+    no: "10",
+    name: "熄灯",
+    en: "LIGHTS OUT",
+    tone: "#565465",
+    def: "在对方离开之前，先把灯关掉。",
+    quote: "你不是不爱了，你是先撤了。",
+    read: "你对「被抛下」的预演太多次，于是抢在结局前动手，把「被失去」改写成「我选择」。这样你就不是被丢下的那个。",
+    misread: "别人以为你薄情，其实你在自救。",
+    sign: "关系最好的时候突然冷淡。",
+    cure: "留一次，看它能不能自己走完。"
+  },
+  {
+    key: "vine",
+    no: "11",
+    name: "缠枝",
+    en: "TWINING",
+    tone: "#4A6B4F",
+    def: "你把他当成唯一的支点。",
+    quote: "你不是离不开他，你是没有别的枝。",
+    read: "你的世界绕着他长，他一动，你整个塌。你把全部重量压在一个人身上，那不是爱，是结构问题。",
+    misread: "别人以为你黏，其实你只是没有别的地方可以去。",
+    sign: "他一不回消息，你一整天都空。",
+    cure: "先长出一根自己的枝，再谈爱。"
+  },
+  {
+    key: "mirror",
+    no: "12",
+    name: "明镜",
+    en: "CLEAR MIRROR",
+    tone: "#9A8455",
+    def: "你看得清自己病在哪，还是照做。",
+    quote: "你什么都懂，就是不改。",
+    read: "清醒对你是免责声明——「我知道这样不对」，于是继续。你用分析代替行动，把「我懂」当成已经修好的证据。",
+    misread: "别人以为你理性，其实你在用理性给失控找理由。",
+    sign: "一边分析自己的依恋类型，一边继续等消息。",
+    cure: "懂不算数，动一次才算。"
+  }
+];
+
+/* 每题 4 个选项：t = 指向类型，a = [执念, 掌控, 自损, 清醒] 增量 0~2 */
+const QUESTIONS = [
+  { q: "他三个小时没回消息，你在做什么？",
+    o: [
+      { t: "watch",  l: "看他的在线状态，从「刚刚在线」看到「离线」", a: [2, 1, 1, 0] },
+      { t: "vine",   l: "整个人空下来，什么都做不下去，就等那一声", a: [1, 0, 2, 0] },
+      { t: "mirror", l: "知道自己又开始想了，一边想一边分析自己", a: [1, 0, 0, 2] },
+      { t: "out",    l: "算了，我先不回他，谁先回谁输", a: [0, 1, 1, 1] }
+    ]},
+  { q: "你翻他的主页，会翻到哪一年？",
+    o: [
+      { t: "rewrite", l: "翻到他前任出现的那一年，一条条对时间", a: [2, 1, 1, 0] },
+      { t: "tracing", l: "翻到他还没认识我的时候，想知道他原本是什么人", a: [2, 0, 0, 0] },
+      { t: "vine",    l: "翻到最底下，把他这几年的生活全看一遍", a: [1, 0, 1, 0] },
+      { t: "robe",    l: "翻他给别人留的言，越看越觉得自己不够好", a: [1, 0, 2, 0] }
+    ]},
+  { q: "他说「我最近有点累」，你第一反应是——",
+    o: [
+      { t: "robe",  l: "是不是我做错了什么，我是不是太麻烦了", a: [1, 0, 2, 0] },
+      { t: "altar", l: "那我这段时间少找他，别给他添负担", a: [1, 0, 2, 0] },
+      { t: "sealed",l: "哦，那你早点睡。然后等他先开口", a: [1, 0, 1, 1] },
+      { t: "blade", l: "累是什么意思，是要走了吗", a: [2, 1, 1, 0] }
+    ]},
+  { q: "你们吵架，你最先说出口的是哪句？",
+    o: [
+      { t: "sealed", l: "没事，我不在意", a: [1, 0, 1, 0] },
+      { t: "pact",   l: "那你到底把我当什么", a: [2, 1, 0, 0] },
+      { t: "out",    l: "行，那就这样吧", a: [0, 1, 1, 1] },
+      { t: "thread", l: "不说重话，也不说软话，就这么耗着", a: [1, 1, 0, 1] }
+    ]},
+  { q: "他前任给他发了条消息，被你看到了。",
+    o: [
+      { t: "watch",   l: "记下那个头像，之后会反复点进去看", a: [2, 1, 1, 0] },
+      { t: "rewrite", l: "问他当年是怎么分的，问得很细", a: [2, 0, 1, 0] },
+      { t: "thread",  l: "不提，看他会不会主动说", a: [1, 1, 0, 1] },
+      { t: "blade",   l: "直接问：你还想她吗", a: [2, 1, 0, 0] }
+    ]},
+  { q: "生日他没记住。",
+    o: [
+      { t: "altar",  l: "笑着说没关系，回头自己难过很久", a: [1, 0, 2, 0] },
+      { t: "pact",   l: "不是生日的事，是我在你心里排第几的事", a: [2, 1, 0, 1] },
+      { t: "thread", l: "不说，看他什么时候自己想起来", a: [1, 1, 1, 0] },
+      { t: "tracing",l: "替他找理由：他最近真的太忙了", a: [1, 0, 1, 0] }
+    ]},
+  { q: "你手机里关于他的东西，最多的是——",
+    o: [
+      { t: "watch",  l: "聊天记录，一条都没删，包括那些没回的", a: [2, 0, 1, 0] },
+      { t: "tracing",l: "他发过的照片，我存下来反复看", a: [2, 0, 0, 0] },
+      { t: "altar",  l: "我给他买的东西的订单", a: [1, 0, 2, 0] },
+      { t: "mirror", l: "我给他的备注改过很多次，每次都改回去", a: [1, 0, 0, 2] }
+    ]},
+  { q: "他夸你「你真好」。",
+    o: [
+      { t: "robe",   l: "没有没有，我其实很差的", a: [0, 0, 2, 0] },
+      { t: "altar",  l: "那你以后别离开我", a: [1, 0, 1, 0] },
+      { t: "sealed", l: "笑一下，心里想：你根本不知道我什么样", a: [1, 0, 1, 0] },
+      { t: "blade",  l: "好有什么用，你会因为这个留下吗", a: [1, 1, 1, 0] }
+    ]},
+  { q: "凌晨两点，你还没睡，因为——",
+    o: [
+      { t: "rewrite", l: "在想很多年前那个人的一句话", a: [2, 0, 1, 0] },
+      { t: "watch",   l: "在等他可能发来的那条消息", a: [2, 0, 1, 1] },
+      { t: "vine",    l: "在等他回，他今天还没说晚安", a: [1, 0, 2, 0] },
+      { t: "mirror",  l: "在写一段关于自己的分析，写完还是没睡", a: [1, 0, 0, 2] }
+    ]},
+  { q: "他要调去另一个城市，两年。",
+    o: [
+      { t: "vine",   l: "那我怎么办，我在这里什么都没有", a: [1, 0, 2, 0] },
+      { t: "out",    l: "那分吧，趁现在还没太深", a: [0, 1, 1, 1] },
+      { t: "pact",   l: "你先说清楚，我们算什么关系", a: [2, 1, 0, 0] },
+      { t: "thread", l: "不说留也不说不留，看他会怎么选", a: [1, 1, 0, 1] }
+    ]},
+  { q: "朋友说「他配不上你」。",
+    o: [
+      { t: "tracing", l: "你们不懂他，他对我是不一样的", a: [2, 0, 0, 0] },
+      { t: "robe",    l: "是我配不上他吧", a: [0, 0, 2, 0] },
+      { t: "blade",   l: "那他为什么不对我好一点", a: [1, 1, 1, 0] },
+      { t: "mirror",  l: "我知道你们说得对，但我不会听", a: [1, 0, 0, 2] }
+    ]},
+  { q: "他问「我们算什么」。",
+    o: [
+      { t: "thread", l: "你说呢", a: [1, 1, 0, 0] },
+      { t: "pact",   l: "你想让我们是什么", a: [2, 1, 0, 0] },
+      { t: "sealed", l: "随便啊，我不在乎这些", a: [1, 0, 1, 0] },
+      { t: "out",    l: "别问这种问题，会变复杂", a: [0, 1, 1, 1] }
+    ]},
+  { q: "你梦到他和别人在一起。",
+    o: [
+      { t: "watch",   l: "醒了第一件事是看他昨晚几点睡", a: [2, 1, 1, 0] },
+      { t: "blade",   l: "第二天故意冷淡，看他会不会问", a: [1, 1, 1, 0] },
+      { t: "rewrite", l: "梦里那个人长得像他前任", a: [2, 0, 1, 0] },
+      { t: "robe",    l: "醒来第一件事是：果然，我不配", a: [1, 0, 2, 0] }
+    ]},
+  { q: "他开始回复变慢、变短。",
+    o: [
+      { t: "out",    l: "那我先消失，反正迟早的事", a: [0, 1, 1, 1] },
+      { t: "altar",  l: "我是不是哪里做得不好，我改", a: [1, 0, 2, 0] },
+      { t: "sealed", l: "不提，看他能冷到什么时候", a: [1, 0, 1, 1] },
+      { t: "pact",   l: "直接问：你是不是不想处了", a: [2, 1, 0, 0] }
+    ]},
+  { q: "你删过他一次，是因为——",
+    o: [
+      { t: "out",     l: "他先冷的，我要抢在他前面", a: [0, 1, 1, 1] },
+      { t: "blade",   l: "想看他会不会发现、会不会来加", a: [1, 1, 1, 0] },
+      { t: "rewrite", l: "看到他发了一张和前任去过的地方", a: [2, 0, 1, 0] },
+      { t: "mirror",  l: "知道删了也没用，但还是删了", a: [1, 0, 0, 2] }
+    ]},
+  { q: "他在你面前哭了一次。",
+    o: [
+      { t: "altar",   l: "那一刻我决定以后都照顾他", a: [1, 0, 2, 0] },
+      { t: "tracing", l: "我记住了他这个表情，后来一直在找", a: [2, 0, 0, 0] },
+      { t: "vine",    l: "原来他也需要我，我更走不了了", a: [1, 0, 2, 0] },
+      { t: "thread",  l: "有点想退，太重了", a: [1, 1, 1, 0] }
+    ]},
+  { q: "你最难忍的，是他——",
+    o: [
+      { t: "pact",   l: "对别人也这么好", a: [2, 1, 0, 0] },
+      { t: "watch",  l: "有我完全不知道的那部分生活", a: [2, 1, 0, 0] },
+      { t: "robe",   l: "夸我之后又去夸别人", a: [1, 0, 2, 0] },
+      { t: "mirror", l: "让我看清自己又没办法", a: [1, 0, 0, 2] }
+    ]},
+  { q: "一年后，你路过你们常去的那条街。",
+    o: [
+      { t: "rewrite", l: "站了很久，想起的是更早的那个人", a: [2, 0, 1, 0] },
+      { t: "vine",    l: "突然很想给他发消息，虽然知道不该", a: [1, 0, 2, 0] },
+      { t: "out",     l: "走快一点，别停", a: [0, 1, 1, 1] },
+      { t: "thread",  l: "站了一会儿，很想发条消息，最后什么也没发", a: [1, 0, 1, 1] }
+    ]},
+  { q: "如果能改掉一件事，你会选——",
+    o: [
+      { t: "pact",   l: "改掉我非要有名分这件事", a: [1, 1, 0, 1] },
+      { t: "altar",  l: "改掉我一味付出这件事", a: [1, 0, 2, 0] },
+      { t: "watch",  l: "改掉我总想知道他在干什么", a: [2, 1, 0, 1] },
+      { t: "mirror", l: "改掉我什么都懂却什么都不做", a: [1, 0, 0, 2] }
+    ]},
+  { q: "最后，你会怎么形容自己？",
+    o: [
+      { t: "sealed",  l: "一个什么都没说，但全记着的人", a: [1, 0, 1, 1] },
+      { t: "blade",   l: "一个用伤害来确认爱的人", a: [1, 1, 1, 0] },
+      { t: "tracing", l: "一个爱自己想象多过真人的人", a: [2, 0, 0, 1] },
+      { t: "robe",    l: "一个觉得自己不配的人", a: [0, 0, 2, 1] }
+    ]}
+];
+
+/* 维度定义（结果页雷达图用） */
+const AXES = [
+  { key: "obsession", name: "执念", en: "OBSESSION" },
+  { key: "control",   name: "掌控", en: "CONTROL" },
+  { key: "erosion",   name: "自损", en: "EROSION" },
+  { key: "lucidity",  name: "清醒", en: "LUCIDITY" }
+];
+
+</script>
+<script>
+(function(){
+  var ANS = [];          // 每题选中的选项索引
+  var CUR = 0;
+  var RESULT = null;     // {type, pct, rows, axes}
+
+  function $(s){ return document.querySelector(s); }
+  function show(id){
+    var s = document.querySelectorAll('.screen');
+    for(var i=0;i<s.length;i++) s[i].classList.remove('on');
+    document.getElementById(id).classList.add('on');
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- 首页型名列表 ---------- */
+  (function(){
+    var html = '';
+    TYPES.forEach(function(t){
+      html += '<span><i>' + t.no + '</i>' + t.name + '</span>';
+    });
+    $('#nameList').innerHTML = html;
+  })();
+
+  /* ---------- 答题 ---------- */
+  function renderQ(){
+    var q = QUESTIONS[CUR];
+    $('#qNo').textContent = (CUR+1 < 10 ? '0' : '') + (CUR+1);
+    $('#qCount').textContent = (CUR+1) + ' / ' + QUESTIONS.length;
+    $('#qBar').style.width = ((CUR)/QUESTIONS.length*100) + '%';
+    $('#qText').textContent = q.q;
+    var box = $('#qOpts');
+    box.innerHTML = '';
+    var letters = ['A','B','C','D'];
+    q.o.forEach(function(o,i){
+      var b = document.createElement('button');
+      b.className = 'opt' + (ANS[CUR] === i ? ' sel' : '');
+      b.innerHTML = '<i>' + letters[i] + '</i><span>' + o.l + '</span>';
+      b.onclick = function(){
+        ANS[CUR] = i;
+        if(CUR === QUESTIONS.length - 1){ finish(); }
+        else { CUR++; setTimeout(renderQ, 120); }
+      };
+      box.appendChild(b);
+    });
+    $('#qBack').style.visibility = CUR === 0 ? 'hidden' : 'visible';
+  }
+
+  $('#qBack').onclick = function(){ if(CUR>0){ CUR--; renderQ(); } };
+
+  $('#start').onclick = function(){
+    ANS = []; CUR = 0;
+    show('s-quiz');
+    renderQ();
+  };
+
+  /* ---------- 计分 ---------- */
+  function score(){
+    var cnt = {}, axes = {obsession:0, control:0, erosion:0, lucidity:0};
+    TYPES.forEach(function(t){ cnt[t.key] = 0; });
+    ANS.forEach(function(idx, qi){
+      var o = QUESTIONS[qi].o[idx];
+      cnt[o.t] = (cnt[o.t]||0) + 1;
+      axes.obsession += o.a[0];
+      axes.control   += o.a[1];
+      axes.erosion   += o.a[2];
+      axes.lucidity  += o.a[3];
+    });
+    var order = TYPES.slice().sort(function(a,b){ return cnt[b.key] - cnt[a.key]; });
+    var top = order[0], total = ANS.length;
+    var ceiling = total * 2;
+    return {
+      type: top,
+      counts: cnt,
+      order: order,
+      pct: Math.round(cnt[top.key] / total * 100),
+      rows: order.slice(0,3).map(function(t){
+        return { t: t, p: Math.round(cnt[t.key] / total * 100) };
+      }),
+      axes: {
+        obsession: Math.round(axes.obsession / ceiling * 100),
+        control:   Math.round(axes.control   / ceiling * 100),
+        erosion:   Math.round(axes.erosion   / ceiling * 100),
+        lucidity:  Math.round(axes.lucidity  / ceiling * 100)
+      }
+    };
+  }
+
+  function finish(){
+    RESULT = score();
+    renderResult();
+    show('s-result');
+  }
+
+  function renderResult(){
+    var r = RESULT, a = r.type;
+    $('#rNoTop').textContent = a.no;
+    $('#rName').textContent = a.name;
+    $('#rEn').textContent = a.en;
+    $('#rQuote').textContent = '「' + a.quote + '」';
+    $('#rDef').textContent = a.def;
+    $('#rRead').textContent = a.read;
+    $('#rMisread').textContent = a.misread;
+    $('#rSign').textContent = a.sign;
+    $('#rCure').textContent = a.cure;
+    $('#rPct').textContent = r.pct + '%';
+
+    var ax = $('#rAxes');
+    ax.innerHTML = '';
+    AXES.forEach(function(x){
+      var v = r.axes[x.key];
+      var d = document.createElement('div');
+      d.className = 'axrow';
+      d.innerHTML = '<span>' + x.name + '</span><div class="track"><i></i></div><em>' + v + '</em>';
+      ax.appendChild(d);
+      setTimeout(function(){ d.querySelector('i').style.width = v + '%'; }, 60);
+    });
+
+    var rows = $('#rRows');
+    rows.innerHTML = '';
+    r.rows.forEach(function(x){
+      var d = document.createElement('div');
+      d.className = 'row';
+      d.innerHTML = '<b>' + x.t.name + '</b><div class="tl"><i style="width:' + x.p + '%"></i></div><em>' + x.p + '%</em>';
+      rows.appendChild(d);
+    });
+  }
+
+  $('#again').onclick = function(){
+    ANS = []; CUR = 0; RESULT = null;
+    show('s-intro');
+  };
+
+  /* ============================================================
+     结果卡（Canvas 1080×1440）
+     ============================================================ */
+  var CW = 1080, CH = 1440;
+
+  function card(){
+    var cv = document.createElement('canvas');
+    cv.width = CW; cv.height = CH;
+    var c = cv.getContext('2d');
+    var r = RESULT, a = r.type;
+    var SERIF = '"Songti SC","STSong",SimSun,"Source Han Serif SC",serif';
+    var PAD = 62, L = PAD + 34, IN = CW - PAD*2 - 68;
+
+    // 底
+    c.fillStyle = '#0B0A0C';
+    c.fillRect(0,0,CW,CH);
+    var g = c.createRadialGradient(CW/2, -140, 0, CW/2, -140, 980);
+    g.addColorStop(0, 'rgba(200,53,79,.18)');
+    g.addColorStop(1, 'rgba(200,53,79,0)');
+    c.fillStyle = g;
+    c.fillRect(0,0,CW,CH);
+
+    // 编号水印
+    c.save();
+    c.textAlign = 'right';
+    c.fillStyle = 'rgba(200,53,79,.05)';
+    c.font = '500 430px ' + SERIF;
+    c.fillText(a.no, CW - PAD + 30, CH - 560);
+    c.restore();
+
+    // 细框
+    c.strokeStyle = 'rgba(237,230,225,.13)';
+    c.lineWidth = 1;
+    c.strokeRect(PAD, PAD, CW-PAD*2, CH-PAD*2);
+
+    c.textBaseline = 'top';
+
+    // 顶栏
+    c.textAlign = 'left';
+    c.fillStyle = 'rgba(138,129,137,.92)';
+    c.font = '400 19px ' + SERIF;
+    spaced(c, 'SICK LOVE ARCHIVE', L, PAD+34, 5.4);
+    c.textAlign = 'right';
+    c.fillStyle = 'rgba(200,53,79,.92)';
+    c.font = '400 19px ' + SERIF;
+    c.fillText('NO.' + a.no + ' / 12', CW-PAD-34, PAD+34);
+    c.textAlign = 'left';
+
+    // 竖线 + 小标
+    c.fillStyle = 'rgba(200,53,79,.95)';
+    c.fillRect(L, PAD+96, 2, 132);
+    c.fillStyle = 'rgba(138,129,137,.9)';
+    c.font = '400 16px ' + SERIF;
+    spaced(c, '你 的 病 型', L+22, PAD+100, 3.4);
+
+    // 大字名
+    var nameY = PAD + 150;
+    c.fillStyle = '#EFE8E3';
+    c.font = '500 112px ' + SERIF;
+    spaced(c, a.name, L+18, nameY, 12);
+
+    // 英文
+    c.fillStyle = 'rgba(200,53,79,.82)';
+    c.font = '400 21px ' + SERIF;
+    spaced(c, a.en, L+20, nameY+140, 6.5);
+
+    // 判词
+    var y = nameY + 232;
+    c.fillStyle = 'rgba(200,53,79,.9)';
+    c.fillRect(L+20, y, 24, 2);
+    y += 30;
+    c.fillStyle = '#DCD3D6';
+    c.font = '400 32px ' + SERIF;
+    wrap(c, '「' + a.quote + '」', IN-40, 32).forEach(function(l){
+      spaced(c, l, L+20, y, 1.5);
+      y += 52;
+    });
+
+    // 四轴
+    y += 16;
+    c.fillStyle = 'rgba(237,230,225,.11)';
+    c.fillRect(L, y, IN, 1);
+    y += 34;
+    c.fillStyle = 'rgba(138,129,137,.9)';
+    c.font = '400 16px ' + SERIF;
+    spaced(c, '四 轴 读 数', L+4, y, 3.4);
+    y += 42;
+
+    var labelW = 84, barW = IN - 172;
+    AXES.forEach(function(x){
+      var v = r.axes[x.key];
+      c.fillStyle = 'rgba(237,230,225,.8)';
+      c.font = '400 23px ' + SERIF;
+      c.textAlign = 'left';
+      c.fillText(x.name, L+4, y);
+      c.fillStyle = 'rgba(237,230,225,.09)';
+      c.fillRect(L+4+labelW, y+12, barW, 3);
+      c.fillStyle = 'rgba(200,53,79,.88)';
+      c.fillRect(L+4+labelW, y+12, Math.max(2, barW*v/100), 3);
+      c.fillStyle = 'rgba(138,129,137,.92)';
+      c.font = '400 18px ' + SERIF;
+      c.textAlign = 'right';
+      c.fillText(v, L+4+labelW+barW+46, y+1);
+      c.textAlign = 'left';
+      y += 62;
+    });
+
+    // 病象
+    y += 8;
+    c.fillStyle = 'rgba(237,230,225,.11)';
+    c.fillRect(L, y, IN, 1);
+    y += 32;
+    c.fillStyle = 'rgba(200,53,79,.9)';
+    c.font = '400 16px ' + SERIF;
+    spaced(c, '病 象', L+4, y, 3.4);
+    y += 36;
+    c.fillStyle = 'rgba(214,205,208,.94)';
+    c.font = '400 29px ' + SERIF;
+    wrap(c, a.sign, IN-20, 29).forEach(function(l){
+      spaced(c, l, L+4, y, 1);
+      y += 52;
+    });
+
+    // 误读
+    y += 10;
+    c.fillStyle = 'rgba(237,230,225,.08)';
+    c.fillRect(L, y-14, IN, 1);
+    c.fillStyle = 'rgba(200,53,79,.9)';
+    c.font = '400 16px ' + SERIF;
+    spaced(c, '误 读', L+4, y, 3.4);
+    y += 36;
+    c.fillStyle = 'rgba(214,205,208,.94)';
+    c.font = '400 29px ' + SERIF;
+    wrap(c, a.misread, IN-20, 29).forEach(function(l){
+      spaced(c, l, L+4, y, 1);
+      y += 52;
+    });
+
+    // 解药
+    y += 10;
+    c.fillStyle = 'rgba(237,230,225,.08)';
+    c.fillRect(L, y-14, IN, 1);
+    c.fillStyle = 'rgba(200,53,79,.9)';
+    c.font = '400 16px ' + SERIF;
+    spaced(c, '解 药', L+4, y, 3.4);
+    y += 36;
+    c.fillStyle = 'rgba(214,205,208,.94)';
+    c.font = '400 29px ' + SERIF;
+    wrap(c, a.cure, IN-20, 29).forEach(function(l){
+      spaced(c, l, L+4, y, 1);
+      y += 52;
+    });
+
+    // 底栏
+    var by = CH - PAD - 82;
+    c.fillStyle = 'rgba(237,230,225,.11)';
+    c.fillRect(L, by-42, IN, 1);
+    c.fillStyle = 'rgba(237,230,225,.6)';
+    c.font = '400 19px ' + SERIF;
+    var mix = r.rows.map(function(x){ return x.t.name + ' ' + x.p + '%'; }).join('   ·   ');
+    spaced(c, mix, L+4, by, 1.4);
+    c.textAlign = 'right';
+    c.fillStyle = 'rgba(200,53,79,.72)';
+    c.font = '400 17px ' + SERIF;
+    c.fillText('病恋档案 · 你在爱里病在哪', CW-PAD-34, by+1);
+    c.textAlign = 'left';
+
+    return cv;
+  }
+
+  function spaced(c, text, x, y, sp){
+    var chars = String(text).split('');
+    for(var i=0;i<chars.length;i++){
+      c.fillText(chars[i], x, y);
+      x += c.measureText(chars[i]).width + sp;
+    }
+  }
+  function wrap(c, text, maxW, size){
+    c.font = '400 ' + size + 'px "Songti SC","STSong",SimSun,"Source Han Serif SC",Georgia,serif';
+    var out = [], line = '';
+    for(var i=0;i<text.length;i++){
+      var t = line + text[i];
+      if(c.measureText(t).width > maxW && line){ out.push(line); line = text[i]; }
+      else line = t;
+    }
+    if(line) out.push(line);
+    return out;
+  }
+
+  $('#save').onclick = function(){
+    if(!RESULT) return;
+    var cv = card();
+    var url = cv.toDataURL('image/png');
+    var img = $('#cardImg');
+    img.src = url;
+    $('#mask').classList.add('on');
+  };
+  $('#closeMask').onclick = function(){
+    $('#mask').classList.remove('on');
+  };
+
+  /* 直达答题页（开发/截图用）：#q */
+  if(location.hash.indexOf('#q') === 0){
+    ANS = []; CUR = 0; show('s-quiz'); renderQ();
+  }
+
+  /* 预览钩子：#p=N 直接看第 N 种（开发/导图用） */
+  var m = /#p=(\d+)/.exec(location.hash);
+  if(m){
+    var k = Math.min(TYPES.length-1, parseInt(m[1],10));
+    // 造一组指向该型的答案
+    ANS = [];
+    for(var i=0;i<QUESTIONS.length;i++){
+      var q = QUESTIONS[i], idx = 0;
+      for(var j=0;j<q.o.length;j++){ if(q.o[j].t === TYPES[k].key){ idx = j; break; } }
+      ANS.push(idx);
+    }
+    CUR = QUESTIONS.length - 1;
+    var ANSWERS_TOTAL = QUESTIONS.length;
+    RESULT = score();
+    // 强行指定，保证预览稳定
+    RESULT.type = TYPES[k];
+    RESULT.pct = Math.round(RESULT.counts[TYPES[k].key] / ANSWERS_TOTAL * 100);
+    renderResult();
+    show('s-result');
+    if(location.hash.indexOf('raw') > -1){
+      var paint = function(){
+        var cv = card();
+        document.body.innerHTML = '';
+        document.body.style.background = '#1b1b1b';
+        cv.style.display = 'block';
+        document.body.appendChild(cv);
+      };
+      paint();
+      setTimeout(paint, 500);
+    }
+  }
+})();
+</script>
+</body>
+</html>
