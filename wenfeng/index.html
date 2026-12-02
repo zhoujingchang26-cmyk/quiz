@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F2EA">
+<title>文风鉴定 · 你写得像谁</title>
+<style>
+  :root{
+    --paper:#F6F2EA;
+    --paper2:#FBF8F2;
+    --ink:#221F1B;
+    --ink2:#4A443B;
+    --dim:#8C8475;
+    --line:#DCD3C2;
+    --red:#A8402F;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:hidden}
+  p,h1,h2,h3{word-break:break-word;overflow-wrap:anywhere}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.75;
+    min-height:100vh;
+    background-image:
+      radial-gradient(120% 60% at 50% -20%, #FFFDF8, transparent 55%),
+      radial-gradient(90% 50% at 50% 115%, #EFE9DC, transparent 60%);
+    background-attachment:fixed;
+  }
+  .serif{font-family:"Songti SC","STSong",SimSun,"Source Han Serif SC","Noto Serif SC",Georgia,serif}
+  .wrap{max-width:480px;margin:0 auto;padding:0 26px 70px;position:relative}
+  .screen{display:none;animation:fade .42s ease both}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* 页眉 */
+  .masthead{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:24px 0 0;font-size:10px;letter-spacing:.26em;color:var(--dim);
+    text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:14px;
+  }
+  .masthead b{color:var(--red);font-weight:400}
+
+  /* 首页 */
+  .hero{padding:52px 0 0}
+  .kicker{font-size:10.5px;letter-spacing:.44em;color:var(--red);margin:0 0 22px}
+  h1{
+    font-size:64px;line-height:1.08;margin:0;font-weight:500;letter-spacing:.06em;
+    font-family:"Songti SC","STSong",SimSun,"Source Han Serif SC",Georgia,serif;
+  }
+  h1 em{font-style:normal;color:var(--red)}
+  .lead{margin:30px 0 0;font-size:15px;line-height:2;color:var(--ink2)}
+  .lead em{font-style:normal;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:1px}
+
+  .three{margin:34px 0 0;border-top:1px solid var(--line)}
+  .three div{padding:15px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline}
+  .three i{font-style:normal;font-size:10px;color:var(--red);letter-spacing:.16em;min-width:26px}
+  .three span{font-size:13.5px;color:var(--ink2);line-height:1.7}
+
+  .btn{
+    display:block;width:100%;padding:19px 0;margin:34px 0 0;
+    background:var(--ink);color:var(--paper2);border:0;border-radius:1px;
+    font-size:14px;letter-spacing:.32em;font-family:inherit;cursor:pointer;transition:.22s;
+  }
+  .btn:active{transform:scale(.988);opacity:.88}
+  .btn[disabled]{opacity:.35}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);letter-spacing:.24em}
+  .btn.ghost:active{background:rgba(34,31,27,.035)}
+
+  .names{
+    margin:38px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:9px 6px;
+    font-size:12px;color:#8B8272;letter-spacing:.06em;
+    font-family:"Songti SC","STSong",SimSun,serif;
+  }
+  .foot{margin:40px 0 0;font-size:11px;color:#9C9384;letter-spacing:.06em;line-height:2}
+
+  /* 输入 */
+  .pagehead{padding:40px 0 0}
+  h2{font-size:30px;margin:0;font-weight:500;letter-spacing:.04em;
+     font-family:"Songti SC","STSong",SimSun,serif}
+  .hint{margin:14px 0 0;font-size:13px;color:var(--dim);line-height:1.9}
+  textarea{
+    display:block;width:100%;height:280px;margin:22px 0 0;padding:18px 16px;
+    background:var(--paper2);border:1px solid var(--line);border-radius:1px;
+    font-family:"Songti SC","STSong",SimSun,serif;font-size:15.5px;line-height:1.95;
+    color:var(--ink);resize:vertical;outline:none;
+  }
+  textarea:focus{border-color:#B9AE99;background:#FFFDF9}
+  textarea::placeholder{color:#BDB4A3}
+  .counter{display:flex;justify-content:space-between;margin:10px 0 0;
+           font-size:11.5px;color:var(--dim);letter-spacing:.04em}
+  .counter b{color:var(--ink);font-weight:400}
+  .counter.bad #tip{color:var(--red)}
+  .sample{margin:16px 0 0;font-size:12px;color:var(--dim)}
+  .sample a{color:var(--red);text-decoration:none;border-bottom:1px solid rgba(168,64,47,.3);cursor:pointer}
+
+  /* 分析中 */
+  #s-load{padding:120px 0 0;text-align:center}
+  .bar{height:1px;background:var(--line);margin:26px 0 0;overflow:hidden}
+  .bar i{display:block;height:1px;width:0;background:var(--red);animation:run 1.5s ease forwards}
+  @keyframes run{to{width:100%}}
+  .loadmain{font-size:15px;color:var(--ink2);letter-spacing:.12em;
+            font-family:"Songti SC","STSong",SimSun,serif}
+  .loadsub{margin:10px 0 0;font-size:11.5px;color:var(--dim);letter-spacing:.16em}
+
+  /* 结果 */
+  .rhead{display:flex;justify-content:space-between;align-items:baseline;
+         margin:34px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line);
+         font-size:10px;letter-spacing:.26em;color:var(--dim);text-transform:uppercase}
+  .rhead b{color:var(--red);font-weight:400}
+
+  .verdict{margin:30px 0 0}
+  .vlabel{font-size:10.5px;letter-spacing:.4em;color:var(--dim)}
+  .wname{
+    margin:12px 0 0;font-size:62px;line-height:1.1;font-weight:500;letter-spacing:.04em;
+    font-family:"Songti SC","STSong",SimSun,serif;
+  }
+  .wname small{font-size:19px;letter-spacing:.2em;color:var(--dim);
+               font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+               margin-left:12px;vertical-align:middle}
+  .pct{margin:16px 0 0;display:flex;align-items:baseline;gap:10px}
+  .pct b{font-size:34px;font-weight:500;color:var(--red);letter-spacing:.02em;
+         font-family:"Songti SC","STSong",SimSun,serif}
+  .pct span{font-size:11.5px;color:var(--dim);letter-spacing:.12em}
+  .defs{margin:22px 0 0;font-size:19px;line-height:1.85;color:var(--ink);
+        font-family:"Songti SC","STSong",SimSun,serif;letter-spacing:.02em;
+        padding-left:16px;border-left:2px solid var(--red)}
+
+  .block{margin:38px 0 0}
+  .bt{font-size:10.5px;letter-spacing:.4em;color:var(--dim);margin:0 0 16px;
+      display:flex;align-items:center;gap:10px}
+  .bt:after{content:"";flex:1;height:1px;background:var(--line)}
+  .why p{margin:0 0 13px;font-size:14.5px;line-height:2;color:var(--ink2)}
+  .why p:last-child{margin-bottom:0}
+  .why p b{color:var(--ink);font-weight:400}
+
+  /* 关键句 */
+  .qs{margin:0}
+  .q{padding:15px 0;border-bottom:1px solid var(--line)}
+  .q:first-child{padding-top:0}
+  .q p{margin:0;font-size:15.5px;line-height:1.95;color:var(--ink);
+       font-family:"Songti SC","STSong",SimSun,serif}
+  .q p mark{background:linear-gradient(transparent 58%, rgba(168,64,47,.16) 58%);color:inherit}
+  .q i{display:block;margin:9px 0 0;font-style:normal;font-size:11px;color:var(--dim);
+       letter-spacing:.10em}
+
+  /* 指纹 */
+  .fp{display:grid;gap:13px}
+  .row{display:grid;grid-template-columns:52px 1fr 1fr;align-items:center;gap:8px}
+  .row .lb{font-size:11px;color:var(--dim);letter-spacing:.1em}
+  .track{height:7px;background:#EBE4D6;position:relative;border-radius:1px}
+  .track i{position:absolute;left:0;top:0;height:7px;background:#C9BEA8;border-radius:1px}
+  .track.me i{background:var(--ink)}
+  .track.db i{background:var(--red);opacity:.55}
+  .legend{display:flex;gap:18px;margin:16px 0 0;font-size:10.5px;color:var(--dim);letter-spacing:.1em}
+  .legend s{text-decoration:none;display:inline-block;width:14px;height:7px;margin-right:6px;vertical-align:middle}
+
+  /* 次匹配 */
+  .others{margin:0}
+  .other{display:flex;justify-content:space-between;align-items:baseline;
+         padding:13px 0;border-bottom:1px solid var(--line)}
+  .other:first-child{padding-top:0}
+  .other span{font-size:20px;font-family:"Songti SC","STSong",SimSun,serif;letter-spacing:.04em}
+  .other i{font-style:normal;font-size:11px;color:var(--dim);margin-left:9px;letter-spacing:.08em}
+  .other b{font-size:14px;font-weight:400;color:var(--red)}
+
+  .gap{margin:0;font-size:14px;line-height:2;color:var(--ink2)}
+  .gap b{color:var(--ink);font-weight:400}
+
+  .sign{margin:44px 0 0;padding-top:20px;border-top:1px solid var(--line);
+        display:flex;justify-content:space-between;align-items:flex-end}
+  .sign p{margin:0;font-size:10.5px;color:var(--dim);letter-spacing:.14em;line-height:1.9}
+  .seal{
+    width:62px;height:62px;border:1.5px solid var(--red);color:var(--red);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:"Songti SC","STSong",SimSun,serif;font-size:15px;line-height:1.15;
+    letter-spacing:.08em;transform:rotate(-4deg);opacity:.88;
+  }
+  .actions{margin:34px 0 0}
+  .actions .btn{margin-top:12px}
+
+  /* 存图遮罩 */
+  #mask{position:fixed;inset:0;background:rgba(18,16,13,.9);display:none;
+        z-index:99;padding:24px;overflow:auto}
+  #mask.on{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px}
+  #mask img{width:100%;max-width:400px;display:block;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  #mask .tip{color:#EFE9DC;font-size:12.5px;letter-spacing:.1em;text-align:center;line-height:1.9}
+  #mask .tip b{color:#F0B9A8;font-weight:400}
+  #closeMask{background:none;border:1px solid rgba(239,233,220,.4);color:#EFE9DC;
+             padding:11px 30px;font-size:12px;letter-spacing:.24em;border-radius:1px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ========== 首页 ========== -->
+  <section id="s-home" class="screen on">
+    <div class="masthead"><span>Style Identification</span><b>No. 0417</b></div>
+
+    <div class="hero">
+      <div class="kicker">文 风 鉴 定 所</div>
+      <h1>你写得<br><em>像谁</em></h1>
+      <p class="lead">
+        把你写过的一段字贴进来。不评分，不分好坏，只告诉你一件事：
+        你的<em>笔调</em>落在谁那一边。
+      </p>
+
+      <div class="three">
+        <div><i>01</i><span>在本地比对 16 位中文作家的笔调，不上传、不存档</span></div>
+        <div><i>02</i><span>给出相似度最高的三位，和一句你自己也认的判词</span></div>
+        <div><i>03</i><span>标出你文里最像的那几句，附一张可长按保存的鉴定书</span></div>
+      </div>
+
+      <button class="btn" id="go">开 始 鉴 定</button>
+
+      <div class="names">
+        <span>余华</span><span>王小波</span><span>韩寒</span><span>张嘉佳</span>
+        <span>冯唐</span><span>莫言</span><span>刘慈欣</span><span>汪曾祺</span>
+        <span>张爱玲</span><span>沈从文</span><span>鲁迅</span><span>阿城</span>
+        <span>双雪涛</span><span>苏童</span><span>王朔</span><span>李娟</span>
+      </div>
+
+      <p class="foot">
+        这是文体计量的游戏，不是文学批评。<br>
+        它读的是句长、标点、虚词和比喻的密度，读不出好坏。
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== 输入 ========== -->
+  <section id="s-input" class="screen">
+    <div class="masthead"><span>Style Identification</span><b>No. 0417</b></div>
+
+    <div class="pagehead">
+      <div class="kicker">第 一 页 · 取 样</div>
+      <h2>贴一段你写的字</h2>
+      <p class="hint">
+        日记、朋友圈、公众号、作业、深夜发出去的长消息都行。<br>
+        越接近你平时怎么说话，越准。建议 200 字以上。
+      </p>
+    </div>
+
+    <textarea id="ta" placeholder="从两百字开始。想到什么写什么，别改。"></textarea>
+
+    <div class="counter" id="cntBox">
+      <span><b id="cnt">0</b> 字</span>
+      <span id="tip">建议 200–5000 字</span>
+    </div>
+
+    <p class="sample">写不出来？<a id="demo">看一段示例</a></p>
+
+    <button class="btn" id="submit">鉴 定</button>
+    <button class="btn ghost" id="back">返 回</button>
+  </section>
+
+  <!-- ========== 分析中 ========== -->
+  <section id="s-load" class="screen">
+    <p class="loadmain" id="loadmain">正在读你的句子</p>
+    <p class="loadsub" id="loadsub">句长 · 标点 · 虚词 · 比喻</p>
+    <div class="bar"><i></i></div>
+  </section>
+
+  <!-- ========== 结果 ========== -->
+  <section id="s-result" class="screen">
+    <div class="rhead"><span>文风鉴定书</span><b id="rno">No. 0417</b></div>
+
+    <div class="verdict">
+      <div class="vlabel">你 写 得 像</div>
+      <div class="wname" id="wname">余华<small id="wtag"></small></div>
+      <div class="pct"><b id="wpct">82</b><span>% 相似</span></div>
+      <div class="defs" id="wdef"></div>
+    </div>
+
+    <div class="block why">
+      <div class="bt">为 什 么 是 他</div>
+      <div id="whyBox"></div>
+    </div>
+
+    <div class="block">
+      <div class="bt">你 文 里 最 像 他 的 几 句</div>
+      <div class="qs" id="quoteBox"></div>
+    </div>
+
+    <div class="block">
+      <div class="bt">文 风 指 纹</div>
+      <div class="fp" id="fpBox"></div>
+      <div class="legend">
+        <span><s style="background:#221F1B"></s>你</span>
+        <span><s style="background:rgba(168,64,47,.55)"></s>他</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="bt">其 他 可 能</div>
+      <div class="others" id="otherBox"></div>
+    </div>
+
+    <div class="block">
+      <div class="bt">一 处 不 像</div>
+      <p class="gap" id="gapBox"></p>
+    </div>
+
+    <div class="sign">
+      <p>
+        文风鉴定所 · 第 0417 号<br>
+        依据：句长／标点／虚词／比喻／人称<br>
+        本鉴定仅供自娱，不作文学评判
+      </p>
+      <div class="seal">文风<br>鉴定</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="save">保 存 鉴 定 书</button>
+      <button class="btn ghost" id="again">再 测 一 次</button>
+    </div>
+  </section>
+
+</div>
+
+<div id="mask">
+  <img id="cardImg" alt="鉴定书">
+  <p class="tip">长按图片 → 保存到相册<br>存不下来就点右上角 <b>[…]</b> 用浏览器打开再试</p>
+  <button id="closeMask">关 闭</button>
+</div>
+
+<script>
+/* ============================================================
+   文风鉴定 · 数据层
+   16 位中文作家的 12 维文风坐标 + 维度解释文案
+   数值为 0-100 的相对刻度，基于阅读印象标定，用于娱乐向比对
+   ============================================================ */
+
+var DIMS = [
+  { key: 'sentLen',  label: '句长',     low: '短促',   high: '绵长' },
+  { key: 'sentVar',  label: '节奏',     low: '均整',   high: '起伏' },
+  { key: 'oral',     label: '口语',     low: '书面',   high: '嘴皮' },
+  { key: 'classic',  label: '文白',     low: '白话',   high: '文言' },
+  { key: 'meta',     label: '比喻',     low: '直陈',   high: '满篇' },
+  { key: 'ego',      label: '我',       low: '隐身',   high: '在场' },
+  { key: 'sense',    label: '感官',     low: '抽象',   high: '声色' },
+  { key: 'abstract', label: '思辨',     low: '叙事',   high: '议论' },
+  { key: 'dialog',   label: '对话',     low: '独白',   high: '对白' },
+  { key: 'punct',    label: '标点',     low: '平直',   high: '跳跃' },
+  { key: 'repeat',   label: '排比',     low: '散行',   high: '复沓' },
+  { key: 'warmth',   label: '温度',     low: '冷',     high: '暖' }
+];
+
+/* 维度解释：high 用于「你为什么像他」，low 用于「你和他不一样」 */
+var DIMTEXT = {
+  sentLen: {
+    high: '你习惯让句子拖着走，一口气能跑很远，逗号是你的换气口',
+    mid:  '你的句子长短参差，没有被谁量过',
+    low:  '你句子短，几乎每句都在句号上刹车，不肯多给一个字'
+  },
+  sentVar: {
+    high: '你的句子忽长忽短，读起来有明显的呼吸起伏',
+    mid:  '你的句子有变化，但整体是稳的',
+    low:  '你的句子长度匀得惊人，像被尺子量过'
+  },
+  oral: {
+    high: '你写的是话，不是文——嘴皮子上怎么溜，纸上就怎么落',
+    mid:  '你介于说和写之间，不端着，也不随便',
+    low:  '你写字是端着的，句子有打磨过的痕迹'
+  },
+  classic: {
+    high: '你身上有旧文言的底子，四个字一组，硬得很',
+    mid:  '你偶尔露出一点文言的骨架，但不刻意',
+    low:  '你是纯白话的路子，一个"之乎者也"都不肯借'
+  },
+  meta: {
+    high: '你忍不住打比方，一件事总要绕到另一件事上才说得清',
+    mid:  '你打比方有节制，需要的时候才用',
+    low:  '你不怎么打比方，事情是什么就说什么'
+  },
+  ego: {
+    high: '"我"字在你笔下很重，你写什么都先把自己放进去',
+    mid:  '"我"在你文里出现得不多不少，刚好够用',
+    low: '你几乎不露面，"我"被你藏起来了'
+  },
+  sense: {
+    high: '你对颜色、气味、触感很敏感，写东西像在用手摸',
+    mid:  '你有感官描写，但不铺张',
+    low:  '你写的是事和理，很少停在颜色和气味上'
+  },
+  abstract: {
+    high: '你写着写着就开始想，忍不住要把事情说成一个道理',
+    mid:  '你叙事和议论各占一半，收得住',
+    low: '你只管把事情讲完，很少跳出来评论'
+  },
+  dialog: {
+    high: '你大量用对话推进，人物一张嘴，故事就走',
+    mid:  '你有对话，但不靠它撑场面',
+    low: '你几乎不用对话，全凭叙述往前走'
+  },
+  punct: {
+    high: '破折号、省略号、问号在你手里是节奏工具，不是标点',
+    mid:  '你的标点用得规矩，偶尔破一下',
+    low:  '你的标点很安静，几乎只有逗号和句号'
+  },
+  repeat: {
+    high: '你爱复沓，同一个句式反复回来，像敲鼓',
+    mid:  '你偶尔重复一个句式，用来加重',
+    low:  '你句子之间不重复，一句是一句'
+  },
+  warmth: {
+    high: '你笔下有热气，对人是有情的',
+    mid:  '你不冷不热，情绪压在文字底下',
+    low:  '你笔是冷的，越动情越不肯露出来'
+  }
+};
+
+/* ---------------- 16 位作家的文风坐标 ----------------
+   顺序严格对应 DIMS：句长 节奏 口语 文白 比喻 我 感官 思辨 对话 标点 排比 温度
+*/
+var WRITERS = [
+  {
+    id: 'yuhua', name: '余华', tag: '当代 · 先锋',
+    v: [45, 60, 35, 15, 30, 40, 65, 15, 35, 45, 35, 24],
+    def: '把最狠的事，用最平的口气说完。',
+    note: '他的句子不喊，事情越重，语气越轻。你如果像他，说明你也知道：痛到极处是说不响的。',
+    best: '越惨的事，你写得越平静'
+  },
+  {
+    id: 'wangxiaobo', name: '王小波', tag: '当代 · 杂文',
+    v: [82, 72, 55, 30, 55, 76, 38, 88, 24, 62, 45, 52],
+    def: '一本正经地胡说，胡说里全是正经。',
+    note: '他的长句像绕着走的绳子，最后总能套住一个道理。你如果像他，说明你写字的时候在跟人辩论。',
+    best: '你讲道理的方式像在讲笑话'
+  },
+  {
+    id: 'hanhan', name: '韩寒', tag: '当代 · 杂文',
+    v: [34, 56, 82, 10, 46, 72, 30, 62, 30, 56, 40, 56],
+    def: '句子短，态度硬，一句话撂那儿。',
+    note: '他不解释，也不铺垫，靠的是语感准。你如果像他，说明你也相信一句话说清就够了。',
+    best: '你不爱铺垫，上来就给判断'
+  },
+  {
+    id: 'zhangjiajia', name: '张嘉佳', tag: '当代 · 抒情',
+    v: [30, 44, 66, 15, 62, 82, 56, 46, 24, 76, 72, 82],
+    def: '把心事拆成短句，一句一行地递给你。',
+    note: '他靠排比和短句造情绪，句子短到能当歌词。你如果像他，说明你也习惯把情绪切成一小块一小块。',
+    best: '你写情绪喜欢一句一行'
+  },
+  {
+    id: 'fengtang', name: '冯唐', tag: '当代 · 痞雅',
+    v: [60, 66, 60, 62, 86, 72, 76, 50, 20, 56, 50, 66],
+    def: '文白夹杂，痞气和文气一起上。',
+    note: '他的比喻密到不留缝，四字词和口语混着来。你如果像他，说明你既想文雅，又忍不住贫。',
+    best: '你的比喻密得有点不讲道理'
+  },
+  {
+    id: 'moyan', name: '莫言', tag: '当代 · 乡土',
+    v: [76, 82, 46, 26, 80, 50, 96, 30, 40, 62, 66, 46],
+    def: '五官全开，把气味和血色一起端上来。',
+    note: '他写什么都要写到能闻见，句子长，意象重。你如果像他，说明你的感官比你的脑子先动。',
+    best: '你写东西能让人闻见味'
+  },
+  {
+    id: 'liucixin', name: '刘慈欣', tag: '当代 · 科幻',
+    v: [70, 58, 20, 20, 46, 30, 40, 92, 30, 40, 46, 14],
+    def: '把人的事放到宇宙尺度上说。',
+    note: '他句子硬，概念密，很少写儿女情长。你如果像他，说明你写东西的时候总想往大了说。',
+    best: '你忍不住把小事放到大尺度上'
+  },
+  {
+    id: 'wangzengqi', name: '汪曾祺', tag: '现代 · 散文',
+    v: [30, 34, 52, 40, 34, 34, 72, 20, 36, 28, 30, 76],
+    def: '家常话写家常事，淡到有味。',
+    note: '他不使劲，写吃写花写人都轻描淡写，却句句落地。你如果像他，说明你也信"淡"这件事。',
+    best: '你写日常不使劲，反而有味道'
+  },
+  {
+    id: 'zhangailing', name: '张爱玲', tag: '现代 · 都市',
+    v: [56, 60, 30, 36, 92, 46, 90, 46, 30, 56, 40, 18],
+    def: '比喻奇崛，冷眼看热闹。',
+    note: '她的比喻从不老实，越华丽越冷。你如果像她，说明你观察人时带着一点刻薄。',
+    best: '你的比喻漂亮，但底下是凉的'
+  },
+  {
+    id: 'shencongwen', name: '沈从文', tag: '现代 · 乡土',
+    v: [50, 44, 34, 40, 56, 40, 72, 24, 30, 40, 46, 72],
+    def: '水气很重，句子慢，人心软。',
+    note: '他写什么都像隔着一层水看，慢，但清。你如果像他，说明你写东西的时候不着急。',
+    best: '你写得慢，但不散'
+  },
+  {
+    id: 'luxun', name: '鲁迅', tag: '现代 · 杂文',
+    v: [44, 66, 30, 58, 60, 52, 44, 82, 24, 66, 50, 8],
+    def: '冷峻，反讽，一句顶一句。',
+    note: '他的句子短促有棱角，文言和白话打架。你如果像他，说明你写字的时候心里有火，但不肯直说。',
+    best: '你的句子带棱角，扎人'
+  },
+  {
+    id: 'acheng', name: '阿城', tag: '当代 · 笔记体',
+    v: [24, 30, 40, 38, 30, 55, 60, 24, 46, 24, 26, 44],
+    def: '极简白描，一个字都不多给。',
+    note: '他的句子短得像刀口，几乎不用形容词。你如果像他，说明你信任读者，不怕留白。',
+    best: '你舍得删，一句是一句'
+  },
+  {
+    id: 'shuangxuetao', name: '双雪涛', tag: '当代 · 东北',
+    v: [40, 66, 46, 14, 52, 56, 56, 30, 40, 56, 36, 18],
+    def: '冷，硬，故事底下压着事。',
+    note: '他写得像在讲一件旧案，语气平，但每个细节都留着后手。你如果像他，说明你会藏。',
+    best: '你写事留一半不说'
+  },
+  {
+    id: 'sutong', name: '苏童', tag: '当代 · 江南',
+    v: [60, 70, 30, 30, 86, 46, 86, 34, 24, 62, 56, 34],
+    def: '阴柔，意象绵密，湿漉漉的。',
+    note: '他的句子长，颜色多，气氛先于故事。你如果像他，说明你写东西是靠气味和颜色推进的。',
+    best: '你写气氛比写情节用力'
+  },
+  {
+    id: 'wangshuo', name: '王朔', tag: '当代 · 京味',
+    v: [34, 50, 96, 8, 40, 76, 34, 50, 72, 50, 44, 50],
+    def: '全是嘴，贫到骨子里，贫里带真。',
+    note: '他几乎全靠对话推，人物一开口就是那个人。你如果像他，说明你耳朵比眼睛好使。',
+    best: '你写人靠嘴，不靠描写'
+  },
+  {
+    id: 'lijuan', name: '李娟', tag: '当代 · 散文',
+    v: [46, 50, 72, 14, 56, 66, 82, 20, 30, 44, 34, 86],
+    def: '又冷又暖的地方，写出热气来。',
+    note: '她写荒凉却写得亮，句子松，心是热的。你如果像他，说明你写苦日子也忍不住写笑。',
+    best: '你写苦的地方，笔是暖的'
+  }
+];
+
+</script>
+<script>
+/* ==========================================================
+   一、文本特征提取
+   ========================================================== */
+var CN = /[\u4e00-\u9fa5]/g;
+
+function hits(t, re){ var m = t.match(re); return m ? m.length : 0; }
+function cl(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+function mean(a){ var s=0; for(var i=0;i<a.length;i++) s+=a[i]; return a.length? s/a.length : 0; }
+function sd(a){ var m=mean(a), s=0; for(var i=0;i<a.length;i++) s+=(a[i]-m)*(a[i]-m); return a.length? Math.sqrt(s/a.length) : 0; }
+
+/* 语气词 / 文言虚词 / 比喻 / 感官 / 抽象 / 冷暖 */
+var RE = {
+  oral:    /[呢吧啊嘛呀哈呗啦哦噢咯嘞诶欸]/g,
+  classic: /[之矣焉哉乎亦乃]/g,
+  meta:    /(像|好像|如同|仿佛|宛如|似的|好比|犹如)/g,
+  ego:     /我/g,
+  hear:    /(说|问|喊|叫|答|嚷|嘟囔|念叨)/g,
+  color:   /(红|黄|蓝|绿|紫|青|灰|白|黑|橙|粉|褐)/g,
+  taste:   /(甜|苦|酸|辣|咸|香|臭|腥|涩|腻)/g,
+  touch:   /(冷|热|凉|暖|软|硬|疼|痛|痒|麻|湿|干)/g,
+  abstract:/(意义|存在|自由|时间|命运|本质|真理|灵魂|孤独|虚无|价值|思想|精神|理性|逻辑|秩序|宿命|荒诞)/g,
+  warm:    /(爱|暖|温柔|拥抱|笑|春|阳光|甜|家|母亲|父亲|孩子|希望|原谅|喜欢|深情|想念|牵挂|陪伴|舍不得|心动|祝福|成全|明亮|热)/g,
+  cold:    /(死|冷|血|黑|寂|恨|疼|刀|灰|坟|腐烂|绝望|结束|遗憾|错过|告别|孤独|陌生|背影|散|沉默|空荡)/g,
+  punctX:  /[—…？！?!]/g,
+  quote:   /[“”「」『』"']/g
+};
+
+/* 切句：保留句末标点 */
+function splitSents(text){
+  var out = [], buf = '';
+  for(var i=0;i<text.length;i++){
+    var c = text[i];
+    buf += c;
+    if('。！？!?…'.indexOf(c) > -1){
+      var s = buf.replace(/\s+/g,' ').trim();
+      if(s) out.push(s);
+      buf = '';
+    }
+  }
+  var last = buf.replace(/\s+/g,' ').trim();
+  if(last) out.push(last);
+  return out;
+}
+
+function extract(text){
+  var all = text.replace(/\r/g,'');
+  var han = (all.match(CN) || []).length;
+  if(han < 20) return null;
+
+  var per = function(n){ return n / han * 1000; };
+
+  var sents = splitSents(all);
+  var lens = [];
+  for(var i=0;i<sents.length;i++){
+    var n = (sents[i].match(CN)||[]).length;
+    if(n > 0) lens.push(n);
+  }
+  var avgLen = mean(lens) || 10;
+  var cv = avgLen ? sd(lens)/avgLen : 0.4;
+
+  /* 对话占比：引号内字数 / 总字数 */
+  var dlgChars = 0, inQ = false;
+  for(var k=0;k<all.length;k++){
+    if('“「『"'.indexOf(all[k]) > -1){ inQ = true; continue; }
+    if('”」』"'.indexOf(all[k]) > -1){ inQ = false; continue; }
+    if(inQ && /[\u4e00-\u9fa5]/.test(all[k])) dlgChars++;
+  }
+  var dlgRatio = han ? dlgChars/han : 0;
+
+  /* 排比：相邻句开头两字相同 */
+  var dup = 0, pairs = 0;
+  for(var j=1;j<sents.length;j++){
+    var a = sents[j-1].replace(/[^\u4e00-\u9fa5]/g,'');
+    var b = sents[j].replace(/[^\u4e00-\u9fa5]/g,'');
+    if(a.length>=2 && b.length>=2){
+      pairs++;
+      if(a.slice(0,2) === b.slice(0,2)) dup++;
+    }
+  }
+  var dupRate = pairs ? dup/pairs : 0;
+
+  var warm = per(hits(all, RE.warm));
+  var cold = per(hits(all, RE.cold));
+
+  /* 对话：引号内占比 + 转述式「说／问／答」的密度（很多人写对话不加引号） */
+  var noSay = all.replace(/说明|小说|虽说|听说|据说|学说|说法|说服/g, '');
+  var sayPer = per(hits(noSay, /[说问答喊叫嚷]/g));
+
+  var v = [
+    cl((avgLen - 6) * 2.4, 5, 95),                        /* 句长 */
+    cl(cv * 85, 5, 95),                                    /* 节奏 */
+    cl(per(hits(all, RE.oral)) * 4.5, 5, 95),              /* 口语 */
+    cl(per(hits(all, RE.classic)) * 9, 5, 95),             /* 文白 */
+    cl(per(hits(all, RE.meta)) * 10, 5, 95),               /* 比喻 */
+    cl(per(hits(all, RE.ego)) * 2.2, 5, 95),               /* 我 */
+    cl(per(hits(all, RE.color) + hits(all, RE.taste) + hits(all, RE.touch)) * 4, 5, 95), /* 感官 */
+    cl(per(hits(all, RE.abstract)) * 5, 5, 95),            /* 思辨 */
+    cl(dlgRatio * 150 + sayPer * 1.2, 5, 95),              /* 对话 */
+    cl(per(hits(all, RE.punctX)) * 7, 5, 95),              /* 标点 */
+    cl(dupRate * 250, 5, 95),                              /* 排比 */
+    cl(50 + (warm - cold) * 6, 5, 95)                      /* 温度 */
+  ];
+
+  return { v:v, han:han, sents:sents, lens:lens, avgLen:avgLen, cv:cv, dlgRatio:dlgRatio };
+}
+
+/* ==========================================================
+   二、匹配：中心化后算加权余弦
+   ========================================================== */
+var W = [1.0, 0.9, 1.30, 1.20, 1.45, 0.90, 1.10, 1.20, 1.30, 0.90, 1.00, 0.65];
+
+function center(v){
+  var m = mean(v), out = [];
+  for(var i=0;i<v.length;i++) out.push(v[i]-m);
+  return out;
+}
+
+function cos(a, b){
+  var dot=0, na=0, nb=0;
+  for(var i=0;i<a.length;i++){
+    var w = W[i];
+    dot += a[i]*b[i]*w;
+    na  += a[i]*a[i]*w;
+    nb  += b[i]*b[i]*w;
+  }
+  if(!na || !nb) return 0;
+  return dot / (Math.sqrt(na) * Math.sqrt(nb));
+}
+
+function rank(userV){
+  var cu = center(userV);
+  var list = WRITERS.map(function(w){
+    return { w:w, cos: cos(cu, center(w.v)) };
+  });
+  list.sort(function(a,b){ return b.cos - a.cos; });
+
+  /* 第一名按实际贴合度落在 74–90，后面按 cos 差温和递减（最多掉 22 分） */
+  var t = cl((list[0].cos - 0.15) / 0.50, 0, 1);
+  var target = 74 + t * 16;
+  for(var i=0;i<list.length;i++){
+    var d = list[0].cos - list[i].cos;
+    list[i].sim = cl(target - Math.min(d * 70, 22 - i*2), 38, 95);
+  }
+  return list;
+}
+
+/* ==========================================================
+   三、句子级匹配（找最像该作家的句子）
+   ========================================================== */
+function sentVec(s){
+  var han = (s.match(CN)||[]).length;
+  return [
+    cl((han - 6) * 2.4, 5, 95),
+    hits(s, RE.meta)    ? 72 : 22,
+    hits(s, RE.classic) ? 70 : 20,
+    hits(s, RE.oral)    ? 70 : 25,
+    (hits(s, RE.color)+hits(s, RE.taste)+hits(s, RE.touch)) ? 68 : 28,
+    hits(s, RE.ego)     ? 72 : 24
+  ];
+}
+var SIDX = [0, 4, 3, 2, 6, 5];  /* 对应 WRITER 向量的维度下标 */
+
+function pickQuotes(sents, wv){
+  var ref = SIDX.map(function(i){ return wv[i]; });
+  var cands = [];
+  for(var i=0;i<sents.length;i++){
+    var s = sents[i];
+    var han = (s.match(CN)||[]).length;
+    if(han < 9 || han > 62) continue;
+    var sv = sentVec(s);
+    var d = 0;
+    for(var j=0;j<sv.length;j++) d += Math.abs(sv[j]-ref[j]);
+    cands.push({ s:s, d:d/han });
+  }
+  cands.sort(function(a,b){ return a.d - b.d; });
+  var out = [], used = {};
+  for(var k=0;k<cands.length && out.length<3;k++){
+    if(used[cands[k].s]) continue;
+    used[cands[k].s] = 1;
+    out.push(cands[k].s);
+  }
+  return out;
+}
+
+/* ==========================================================
+   四、文案拼装
+   ========================================================== */
+function buildWhy(userV, w){
+  var arr = [];
+  for(var i=0;i<DIMS.length;i++){
+    arr.push({ i:i, gap: Math.abs(userV[i]-w.v[i]), v:userV[i] });
+  }
+  var pool = arr.slice().sort(function(a,b){ return a.gap - b.gap; });
+
+  /* 先挑「接近 + 你自己分数不低」的维度，读起来才像在描述你，而不是数落你 */
+  var picked = [];
+  for(var k=0;k<pool.length && picked.length<3;k++){
+    if(pool[k].v >= 45) picked.push(pool[k]);
+  }
+  /* 不够三个，再按接近度补 */
+  for(var m=0;m<pool.length && picked.length<3;m++){
+    if(picked.indexOf(pool[m]) === -1) picked.push(pool[m]);
+  }
+  picked.sort(function(a,b){ return b.v - a.v; });
+
+  return picked.map(function(x){
+    var d = DIMS[x.i];
+    var tier = x.v >= 62 ? 'high' : (x.v >= 38 ? 'mid' : 'low');
+    return DIMTEXT[d.key][tier];
+  });
+}
+
+function buildGap(userV, w){
+  var worst = 0, wd = -1;
+  for(var i=0;i<DIMS.length;i++){
+    var g = Math.abs(userV[i]-w.v[i]);
+    if(g > wd){ wd = g; worst = i; }
+  }
+  var d = DIMS[worst];
+  var u = userV[worst], a = w.v[worst];
+  var tier = u >= 62 ? 'high' : (u >= 40 ? 'mid' : 'low');
+  var dir = u > a ? '这一维你比他重' : '这一维你比他轻';
+  return '你们的差别落在「' + d.label + '」上——' + dir + '。' + DIMTEXT[d.key][tier] + '。';
+}
+
+/* ==========================================================
+   五、UI 流程
+   ========================================================== */
+var $ = function(s){ return document.querySelector(s); };
+function show(id){
+  var ss = document.querySelectorAll('.screen');
+  for(var i=0;i<ss.length;i++) ss[i].classList.remove('on');
+  $(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+var LAST = null;
+
+$('#go').onclick = function(){ show('#s-input'); };
+$('#back').onclick = function(){ show('#s-home'); };
+$('#again').onclick = function(){
+  $('#ta').value = ''; updateCnt();
+  show('#s-input');
+};
+
+function updateCnt(){
+  var n = ($('#ta').value.match(CN)||[]).length;
+  $('#cnt').textContent = n;
+  var box = $('#cntBox');
+  if(n < 200){
+    box.classList.add('bad');
+    $('#tip').textContent = n === 0 ? '建议 200–5000 字' : '再多写一点，' + (200-n) + ' 字就够';
+  } else {
+    box.classList.remove('bad');
+    $('#tip').textContent = n > 5000 ? '有点长了，但能读' : '够用了';
+  }
+  $('#submit').disabled = n < 80;
+}
+$('#ta').oninput = updateCnt;
+
+$('#demo').onclick = function(){
+  $('#ta').value =
+'那年冬天我在县城待了两个月，住在车站后面的小旅馆。房间里有一张床，一个暖水瓶，窗户关不严，夜里风从缝里进来，把窗帘吹得一下一下地动。' +
+'我每天早上去街口的店里吃面。老板是个五十来岁的男人，从来不问我要什么，看见我进来就下面。他下面的时候不说话，我也不说话。' +
+'吃完我付钱，他找零，我把零钱放进兜里，走出去。这样过了很多天。' +
+'后来有一天，他忽然问我，你是来办事的吧。我说是。他说，办完了就走？我说是。他点点头，继续擦他的桌子。' +
+'我离开那天早上，照例去吃面。他给我多卧了一个蛋。我没问为什么，他也没说。吃完我把钱放在桌上，多放了两块。他看了我一眼，什么也没说。' +
+'我提着包走到门口，回头看了一眼。他还在擦桌子，头也没抬。';
+  updateCnt();
+};
+
+$('#submit').onclick = function(){
+  var text = $('#ta').value;
+  var res = extract(text);
+  if(!res){
+    alert('字太少了，再写一点吧。至少 80 字。');
+    return;
+  }
+  show('#s-load');
+  var steps = [
+    ['正在读你的句子', '句长 · 标点 · 虚词 · 比喻'],
+    ['正在比对 16 位作家', '余华 · 王小波 · 阿城 · 李娟'],
+    ['正在找最像的几句', '逐句比对']
+  ];
+  var k = 0;
+  var tick = setInterval(function(){
+    k++;
+    if(k < steps.length){
+      $('#loadmain').textContent = steps[k][0];
+      $('#loadsub').textContent = steps[k][1];
+    }
+  }, 520);
+
+  setTimeout(function(){
+    clearInterval(tick);
+    render(text, res);
+    show('#s-result');
+  }, 1600);
+};
+
+function render(text, res){
+  var list = rank(res.v);
+  var top = list[0], w = top.w, wv = w.v;
+
+  $('#wname').innerHTML = w.name + '<small>' + w.tag + '</small>';
+  $('#wpct').textContent = Math.round(top.sim);
+  $('#wdef').textContent = w.def;
+  $('#rno').textContent = 'No. ' + (4090 + Math.floor(Math.random()*90));
+
+  /* 为什么 */
+  var whys = buildWhy(res.v, w);
+  var html = '';
+  for(var i=0;i<whys.length;i++) html += '<p>' + whys[i] + '。</p>';
+  html += '<p>' + w.note + '</p>';
+  $('#whyBox').innerHTML = html;
+
+  /* 关键句 */
+  var qs = pickQuotes(res.sents, wv);
+  var qh = '';
+  if(qs.length === 0){
+    qh = '<div class="q"><p>你这段里没有够长的句子，标不出重点。多写几句再来。</p></div>';
+  } else {
+    for(var j=0;j<qs.length;j++){
+      qh += '<div class="q"><p>' + escapeHtml(qs[j]) + '</p>' +
+            '<i>其' + ['一','二','三'][j] + ' · 最像 ' + w.name + '</i></div>';
+    }
+  }
+  $('#quoteBox').innerHTML = qh;
+
+  /* 指纹 */
+  var fh = '';
+  for(var m=0;m<DIMS.length;m++){
+    var me = Math.round(res.v[m]), db = Math.round(wv[m]);
+    fh += '<div class="row">' +
+          '<span class="lb">' + DIMS[m].label + '</span>' +
+          '<div class="track me"><i style="width:' + me + '%"></i></div>' +
+          '<div class="track db"><i style="width:' + db + '%"></i></div>' +
+          '</div>';
+  }
+  $('#fpBox').innerHTML = fh;
+
+  /* 其他 */
+  var oh = '';
+  for(var n=1;n<3;n++){
+    oh += '<div class="other"><span>' + list[n].w.name +
+          '<i>' + list[n].w.tag + '</i></span><b>' +
+          Math.round(list[n].sim) + '%</b></div>';
+  }
+  $('#otherBox').innerHTML = oh;
+
+  /* 不像 */
+  $('#gapBox').textContent = buildGap(res.v, w);
+
+  LAST = { w:w, sim:Math.round(top.sim), v:res.v, qs:qs, whys:whys, gap:$('#gapBox').textContent, no:$('#rno').textContent.replace('No. ','') };
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>"]/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];
+  });
+}
+
+/* ==========================================================
+   六、结果卡（1080×1440）
+   ========================================================== */
+$('#save').onclick = function(){
+  if(!LAST) return;
+  var c = drawCard(LAST);
+  $('#cardImg').src = c.toDataURL('image/png');
+  $('#mask').classList.add('on');
+};
+$('#closeMask').onclick = function(){ $('#mask').classList.remove('on'); };
+
+function drawCard(D){
+  var Wd = 1080, H = 1440;
+  var cv = document.createElement('canvas');
+  cv.width = Wd; cv.height = H;
+  var g = cv.getContext('2d');
+
+  /* 纸底 */
+  g.fillStyle = '#F7F3EB';
+  g.fillRect(0,0,Wd,H);
+  var grad = g.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'rgba(255,253,247,.9)');
+  grad.addColorStop(1,'rgba(233,225,208,.55)');
+  g.fillStyle = grad; g.fillRect(0,0,Wd,H);
+
+  var SONG = '"Songti SC","STSong",SimSun,serif';
+  var HEI  = '-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+  var INK = '#221F1B', DIM = '#8C8475', LINE = '#D8CFBD', RED = '#A8402F';
+  var L = 92, R = Wd - 92;
+
+  /* 页眉 */
+  g.fillStyle = DIM; g.font = '400 20px ' + HEI;
+  g.textAlign = 'left';  g.fillText('STYLE IDENTIFICATION', L, 108);
+  g.textAlign = 'right'; g.fillStyle = RED; g.fillText('No. ' + D.no, R, 108);
+
+  g.strokeStyle = LINE; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(L, 136); g.lineTo(R, 136); g.stroke();
+
+  /* 标签 */
+  g.textAlign = 'left'; g.fillStyle = DIM; g.font = '400 19px ' + HEI;
+  g.fillText('你 写 得 像', L, 214);
+
+  /* 作家名 */
+  var nameSize = 118;
+  g.fillStyle = INK; g.font = '500 ' + nameSize + 'px ' + SONG;
+  while(g.measureText(D.w.name).width > (R - L - 20) && nameSize > 60){
+    nameSize -= 4;
+    g.font = '500 ' + nameSize + 'px ' + SONG;
+  }
+  g.fillText(D.w.name, L - 4, 340);
+
+  g.fillStyle = DIM; g.font = '400 24px ' + HEI;
+  g.fillText(D.w.tag, L, 398);
+
+  /* 相似度 */
+  g.fillStyle = RED; g.font = '500 72px ' + SONG;
+  g.fillText(D.sim + '', L - 2, 490);
+  var pw = g.measureText(D.sim + '').width;
+  g.fillStyle = DIM; g.font = '400 22px ' + HEI;
+  g.fillText('% 相似', L + pw + 10, 490);
+
+  /* 判词 */
+  g.fillStyle = INK; g.font = '400 33px ' + SONG;
+  var defLines = wrap(g, D.w.def, R - L - 30);
+  var y = 548;
+  g.fillStyle = RED;
+  g.fillRect(L, y - 30, 3, defLines.length * 50 + 6);
+  g.fillStyle = INK;
+  for(var i=0;i<defLines.length;i++){
+    g.fillText(defLines[i], L + 24, y + i*50);
+  }
+  y += defLines.length * 50 + 56;
+
+  function hr(){ g.strokeStyle = LINE; g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); }
+
+  /* 三条理由 */
+  hr(); y += 48;
+  g.fillStyle = DIM; g.font = '400 17px ' + HEI;
+  g.fillText('为 什 么 是 他', L, y);
+  y += 40;
+
+  g.fillStyle = '#3E3830'; g.font = '400 23px ' + SONG;
+  var shown = D.whys.slice(0,3);
+  for(var k=0;k<shown.length;k++){
+    var ls = wrap(g, shown[k] + '。', R - L - 16);
+    for(var j=0;j<ls.length && j<2;j++){
+      g.fillText(ls[j], L, y);
+      y += 34;
+    }
+    y += 8;
+  }
+
+  /* 关键句 */
+  y += 6; hr(); y += 40;
+  g.fillStyle = DIM; g.font = '400 17px ' + HEI;
+  g.fillText('你 文 里 最 像 他 的 一 句', L, y);
+  y += 42;
+
+  var q = D.qs[0] || '';
+  if(q.length > 70) q = q.slice(0,68) + '…';
+  g.fillStyle = INK; g.font = '400 27px ' + SONG;
+  var ql = wrap(g, '“' + q + '”', R - L - 10);
+  for(var m=0;m<ql.length && m<2;m++){
+    g.fillText(ql[m], L, y);
+    y += 42;
+  }
+
+  /* 文风指纹：四条 */
+  y += 4; hr(); y += 38;
+  g.fillStyle = DIM; g.font = '400 17px ' + HEI; g.textAlign = 'left';
+  g.fillText('文 风 指 纹', L, y);
+  g.textAlign = 'right'; g.fillStyle = '#A79E8C'; g.font = '400 15px ' + HEI;
+  g.fillText('墨条为你 · 红标为他', R, y);
+  g.textAlign = 'left';
+  y += 36;
+
+  var FP = [{i:0,lb:'句长'},{i:2,lb:'口语'},{i:4,lb:'比喻'},{i:11,lb:'温度'}];
+  for(var f=0;f<FP.length;f++){
+    var me = D.v[FP[f].i], db = D.w.v[FP[f].i];
+    g.fillStyle = '#6B6357'; g.font = '400 17px ' + HEI; g.textAlign = 'left';
+    g.fillText(FP[f].lb, L, y + 5);
+
+    var bx = L + 78, bw = (R - bx);
+    g.fillStyle = '#E6DFCE'; g.fillRect(bx, y - 5, bw, 11);
+    g.fillStyle = '#221F1B'; g.fillRect(bx, y - 5, bw * me/100, 11);
+    g.fillStyle = RED;       g.fillRect(bx + bw*db/100 - 2, y - 12, 4, 25);
+    y += 38;
+  }
+
+  /* 底部 */
+  g.strokeStyle = LINE;
+  g.beginPath(); g.moveTo(L, H - 150); g.lineTo(R, H - 150); g.stroke();
+
+  g.fillStyle = DIM; g.font = '400 18px ' + HEI; g.textAlign = 'left';
+  g.fillText('文风鉴定所 · 依据句长／标点／虚词／比喻／人称', L, H - 104);
+  g.fillText('本鉴定仅供自娱，不作文学评判', L, H - 74);
+
+  /* 印章 */
+  g.save();
+  g.translate(R - 58, H - 118);
+  g.rotate(-0.07);
+  g.strokeStyle = RED; g.lineWidth = 2.5; g.globalAlpha = .85;
+  g.strokeRect(-44, -44, 88, 88);
+  g.fillStyle = RED;
+  g.font = '400 30px ' + SONG;
+  g.textAlign = 'center';
+  g.fillText('文风', 0, -4);
+  g.fillText('鉴定', 0, 30);
+  g.restore();
+
+  return cv;
+}
+
+function wrap(g, text, maxW){
+  var lines = [], cur = '';
+  for(var i=0;i<text.length;i++){
+    var t = cur + text[i];
+    if(g.measureText(t).width > maxW && cur){
+      lines.push(cur); cur = text[i];
+    } else cur = t;
+  }
+  if(cur) lines.push(cur);
+  return lines;
+}
+
+/* 预览钩子：#q 直达输入，便于截图 */
+if(location.hash.indexOf('#q') === 0){ show('#s-input'); }
+updateCnt();
+</script>
+</body>
+</html>
