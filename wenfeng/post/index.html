@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>文风鉴定 · 上架文案（点一下复制）</title>
+<style>
+  :root{
+    --paper:#F7F3EB;
+    --paper2:#FBF8F2;
+    --ink:#2A2521;
+    --ink2:#4A423A;
+    --dim:#8A8078;
+    --red:#A8392C;
+    --line:#E2D9CA;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:hidden;max-width:100%}
+  code{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;
+    background:#EFE9DE;
+    padding:1px 4px;
+    word-break:break-all;
+    overflow-wrap:anywhere;
+  }
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    padding:0 0 60px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px}
+
+  header{padding:26px 0 18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .kicker{
+    font-size:11px;letter-spacing:.3em;color:var(--red);
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:"Songti SC","SimSun",serif;
+    font-size:30px;line-height:1.25;margin:0 0 12px;font-weight:400;letter-spacing:.02em;
+  }
+  .sub{font-size:13px;line-height:1.8;color:var(--ink2);margin:0}
+  .sub b{font-weight:500;color:var(--red)}
+
+  .card{
+    background:var(--paper2);
+    border:1px solid var(--line);
+    margin:16px 0;
+    padding:16px 16px 14px;
+  }
+  .hd{
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:12px;
+  }
+  .no{
+    font-size:11px;color:var(--red);letter-spacing:.16em;
+    font-family:-apple-system,sans-serif;
+  }
+  .hd h2{
+    font-size:15px;margin:0;font-weight:500;letter-spacing:.03em;flex:1;
+  }
+  .btn{
+    border:1px solid var(--ink);
+    background:transparent;
+    color:var(--ink);
+    font-size:12px;
+    padding:6px 14px;
+    letter-spacing:.08em;
+    cursor:pointer;
+    font-family:inherit;
+    border-radius:0;
+    transition:background .15s,color .15s;
+    white-space:nowrap;
+  }
+  .btn:active{background:var(--ink);color:var(--paper)}
+  .btn.done{background:var(--red);border-color:var(--red);color:#fff}
+
+  .body{
+    font-size:14px;
+    line-height:1.95;
+    color:var(--ink);
+    white-space:pre-wrap;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    max-width:100%;
+    background:#fff;
+    border:1px solid var(--line);
+    padding:12px 13px;
+    max-height:none;
+  }
+  .body.small{font-size:17px;line-height:1.5;letter-spacing:.02em}
+  .note{
+    font-size:11.5px;color:var(--dim);line-height:1.7;margin-top:9px;
+  }
+  .note b{color:var(--red);font-weight:500}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
+  td:first-child{color:var(--dim);width:96px;font-size:12.5px}
+  td:last-child{color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+
+  ol.files{margin:0;padding-left:0;list-style:none;font-size:13.5px;line-height:2.15}
+  ol.files li{display:flex;gap:10px}
+  ol.files .n{color:var(--red);font-size:11px;padding-top:4px;min-width:14px}
+
+  footer{
+    margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:11.5px;line-height:1.9;color:var(--dim);
+  }
+  footer .warn{color:var(--red)}
+
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:var(--paper);
+    font-size:13px;padding:10px 20px;letter-spacing:.06em;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+    z-index:99;
+  }
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">上 架 用 · 复 制 页</div>
+  <h1>文风鉴定<br>上架文案</h1>
+  <p class="sub">共 4 段要填的字。每张卡右上角点<b>复制</b>，切到小红书 App 长按粘贴。<br>顺序就是 App 里从上到下的顺序。</p>
+</header>
+
+<div class="card">
+  <div class="hd">
+    <span class="no">01</span>
+    <h2>商品名称</h2>
+    <button class="btn" data-copy="t1">复制</button>
+  </div>
+  <div class="body small" id="t1">文风鉴定｜测你写得像谁</div>
+  <div class="note">11 字（限 20 字）。名称里<b>不要</b>出现「AI 分析」「准确率」「官方」「正版」。</div>
+</div>
+
+<div class="card">
+  <div class="hd">
+    <span class="no">02</span>
+    <h2>名称备选（被审核卡了再换）</h2>
+    <button class="btn" data-copy="t2">复制</button>
+  </div>
+  <div class="body small" id="t2">测测你的文风像哪位作家</div>
+  <div class="note">11 字。第一个名称提交后如果被驳回，用这条替换。</div>
+</div>
+
+<div class="card">
+  <div class="hd">
+    <span class="no">03</span>
+    <h2>详细描述</h2>
+    <button class="btn" data-copy="t3">复制</button>
+  </div>
+  <div class="body" id="t3">把你写过的一段字贴进来，20 秒告诉你：你的笔调像哪位作家。
+
+不是打分，是文体计量——读你的句长、标点、虚词、比喻密度、人称习惯，再跟 16 位中文作家的笔调做比对。
+
+你会拿到：
+1. 最像的作家，和相似度
+2. 两句话，说清你为什么像他
+3. 你文里最像他的那几句，标出来给你看
+4. 一张文风指纹：你和他，12 个维度并排对比
+5. 一张 1080×1440 的鉴定书，长按存相册，直接发
+
+16 位：余华／王小波／韩寒／张嘉佳／冯唐／莫言／刘慈欣／汪曾祺／张爱玲／沈从文／鲁迅／阿城／双雪涛／苏童／王朔／李娟
+
+说清楚：这是文体计量的游戏，不是文学批评，也不评判好坏。它读的是能算出来的特征，读不出才华。同一段文字换个段落测，结果可能不一样——多贴几段更有意思。
+
+全程在你手机本地计算，文字不上传、不存档、不收集。</div>
+  <div class="note">约 330 字。若提示超字数，先删「16 位」那行，但<b>「这不是文学批评」那句千万别删</b>。</div>
+</div>
+
+<div class="card">
+  <div class="hd">
+    <span class="no">04</span>
+    <h2>自动发货内容</h2>
+    <button class="btn" data-copy="t4">复制</button>
+  </div>
+  <div class="body" id="t4">你的鉴定入口：
+https://zhoujingchang26-cmyk.github.io/quiz/wenfeng/
+
+怎么用：
+1. 复制整条链接，末尾的斜杠 / 不要删，删了会打不开
+2. 到手机浏览器（Safari / Chrome / 手机自带浏览器）打开
+3. 点「开始鉴定」，贴一段你自己写的字，建议 200 字以上
+4. 看完点「保存鉴定书」，长按图片存到相册
+5. 想再测一次，同一条链接重新打开就行，不限次数
+
+写什么最准：
+日记、朋友圈、公众号、给谁的长消息都行。
+越接近你平时怎么说话越准，别改、别修饰。
+太短（不足 200 字）会不准，建议 300–2000 字。
+
+注意：在小红书或微信里直接点开，有时会转圈或者存不了图。
+存不下来就点右上角「…」，选择「用浏览器打开」，再走一遍就行。
+
+售后：打不开、白屏、结果没出来、存不了图，直接私信我，看到就处理。
+虚拟内容不支持退款，但功能问题我负责到底。
+
+一句实话：它不评判你写得好不好，只告诉你你的笔调落在谁那一边。
+鉴定结果仅供自娱，不作文学评判。</div>
+  <div class="note">约 420 字，这是买家付完钱立刻看到的东西。<b>前两行就是链接和「用浏览器打开」，别往下挪。</b></div>
+</div>
+
+<div class="card">
+  <div class="hd">
+    <span class="no">05</span>
+    <h2>价格与发货（照着填，不用复制）</h2>
+  </div>
+  <table>
+    <tr><td>价格</td><td>9.90</td></tr>
+    <tr><td>可售数量</td><td>不限数量</td></tr>
+    <tr><td>发货方式</td><td>无需邮寄 → 自动发货</td></tr>
+    <tr><td>发货时效</td><td>立即（自动）</td></tr>
+  </table>
+  <div class="note">创建时点「<b>搞副业 → 个人售卖</b>」，不是「出闲置」。出闲置没有自动发货。</div>
+</div>
+
+<div class="card">
+  <div class="hd">
+    <span class="no">06</span>
+    <h2>图片顺序</h2>
+  </div>
+  <ol class="files">
+    <li><span class="n">主</span><span>封面_商品首图.png</span></li>
+    <li><span class="n">1</span><span>示例卡_阿城_白描短句.png</span></li>
+    <li><span class="n">2</span><span>示例卡_王朔_京味对话.png</span></li>
+    <li><span class="n">3</span><span>封面_笔记钩子.png</span></li>
+  </ol>
+  <div class="note">都在 <code>桌面\交付中心\04_文风鉴定\图片\</code> 里。两张示例卡判词反差大（一张「一个字都不多给」，一张「贫到骨子里」），一眼能看懂这产品给什么。</div>
+</div>
+
+<footer>
+  三条硬规则：<span class="warn">不说「AI 精准分析」「准确率」，不说「官方/正版/授权」，「虚拟内容不支持退款」必须留。</span><br>
+  这套是纯前端本地计算，没有后端，不会宕机、没有调用成本。<br>
+  页面地址：zhoujingchang26-cmyk.github.io/quiz/wenfeng/
+</footer>
+
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var tmr = null;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(tmr);
+    tmr = setTimeout(function(){ toast.classList.remove('on'); }, 1600);
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function flash(btn, ok){
+    var old = btn.textContent;
+    btn.textContent = ok ? '已复制' : '请长按选中';
+    btn.classList.toggle('done', ok);
+    setTimeout(function(){
+      btn.textContent = old;
+      btn.classList.remove('done');
+    }, 1600);
+  }
+
+  var btns = document.querySelectorAll('.btn');
+  for (var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click', function(){
+      var id = this.getAttribute('data-copy');
+      var el = document.getElementById(id);
+      if(!el) return;
+      var text = el.textContent;
+      var self = this;
+
+      if (navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){
+          flash(self, true); showToast('已复制，去小红书长按粘贴');
+        }).catch(function(){
+          var ok = fallbackCopy(text);
+          flash(self, ok);
+          showToast(ok ? '已复制' : '没复制上，长按文字手动选');
+        });
+      } else {
+        var ok = fallbackCopy(text);
+        flash(self, ok);
+        showToast(ok ? '已复制' : '没复制上，长按文字手动选');
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
