@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F2F0EA">
+<title>审美十二系｜十二种审美，十二种排版</title>
+<meta name="description" content="20 道选择题，测出你的审美落在十二种风格里的哪一个：暗黑哥特、侘寂留白、学院旧书、赛博霓虹、昭和胶片、极简克制、清冷破碎、新中式、波西米亚、废土机能、蒸汽朋克、甜美奶油。">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --paper:#F2F0EA;
+  --ink:#17161A;
+  --accent:#8A7F72;
+  --dot:rgba(23,22,26,.34);
+  --rule:rgba(23,22,26,.16);
+  --face:"Songti SC","STSong",SimSun,serif;
+  --track:.06em;
+  --wt:400;
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--face);
+  letter-spacing:var(--track);
+  font-weight:var(--wt);
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .7s ease,color .7s ease;
+  min-height:100vh;
+}
+.wrap{max-width:600px;margin:0 auto;padding:0 22px 64px}
+.screen{display:none}
+.screen.on{display:block;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- 首页 ---------- */
+.top{display:flex;justify-content:space-between;align-items:baseline;
+     padding:26px 0 0;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+     font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);opacity:.55}
+.h1{font-size:39px;line-height:1.28;margin:26px 0 0;font-weight:500;letter-spacing:.1em}
+.h1 em{font-style:normal;color:var(--accent);transition:color .5s}
+.sub{margin:14px 0 0;font-size:12px;letter-spacing:.28em;opacity:.5;
+     font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase}
+.lead{margin:20px 0 0;font-size:15px;line-height:2.05;opacity:.82;max-width:30em}
+.lead b{font-weight:500;border-bottom:1px solid var(--dot);padding-bottom:1px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:26px 0 0}
+.tile{position:relative;aspect-ratio:1/1.12;padding:11px 10px 15px;display:flex;flex-direction:column;
+      justify-content:space-between;overflow:hidden}
+.tile .no{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8px;letter-spacing:.16em;opacity:.5}
+.tile .nm{display:block;font-size:13px;line-height:1.3;letter-spacing:.06em}
+.tile .en{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:7px;letter-spacing:.14em;
+          opacity:.62;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .barl{position:absolute;left:0;bottom:0;height:3px;width:100%;opacity:.9}
+
+.cta{margin:30px 0 0}
+.btn{display:block;width:100%;padding:18px 0;border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+     font-family:inherit;font-size:15px;letter-spacing:.26em;cursor:pointer;font-weight:500;
+     transition:opacity .25s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn+.btn{margin-top:10px}
+.meta{margin:14px 0 0;font-size:11.5px;letter-spacing:.16em;opacity:.45;text-align:center;
+      font-family:ui-monospace,Menlo,Consolas,monospace}
+.foot{margin:34px 0 0;padding-top:16px;border-top:1px solid var(--rule);
+      font-size:11px;line-height:1.9;opacity:.42;letter-spacing:.06em}
+
+/* ---------- 答题 ---------- */
+.qtop{display:flex;justify-content:space-between;align-items:baseline;padding:24px 0 0;
+      font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.2em;opacity:.6}
+.track{height:1px;background:var(--rule);margin:14px 0 0;position:relative}
+.track i{position:absolute;left:0;top:0;height:1px;background:var(--ink);width:0;
+         transition:width .35s cubic-bezier(.3,.9,.3,1)}
+.qtext{font-size:21px;line-height:1.82;margin:32px 0 0;letter-spacing:.04em;min-height:2.9em}
+.opts{margin:20px 0 0;border-top:1px solid var(--rule)}
+.opt{display:flex;gap:14px;width:100%;text-align:left;background:none;border:0;
+     border-bottom:1px solid var(--rule);padding:17px 4px;font-family:inherit;font-size:15px;
+     line-height:1.6;color:var(--ink);letter-spacing:.04em;cursor:pointer;
+     transition:background-color .16s,color .16s,padding .16s}
+.opt .k{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.1em;
+        opacity:.45;padding-top:3px;min-width:14px}
+.opt.sel{background:var(--ink);color:var(--paper);padding-left:12px;padding-right:12px}
+.opt.sel .k{opacity:.6}
+.qfoot{display:flex;justify-content:space-between;margin:22px 0 0}
+.lnk{background:none;border:0;font-family:inherit;font-size:12.5px;letter-spacing:.14em;
+     color:var(--ink);opacity:.5;cursor:pointer;padding:8px 0}
+.lnk:disabled{opacity:.15;cursor:default}
+
+/* ---------- 结果 ---------- */
+.rspec{display:flex;justify-content:space-between;align-items:baseline;padding:24px 0 0;
+       font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.22em;
+       text-transform:uppercase;opacity:.55}
+.rrule{height:1px;background:var(--rule);margin:12px 0 0}
+.rlabel{margin:26px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;
+        letter-spacing:.22em;opacity:.5;text-transform:uppercase}
+.rname{font-size:44px;line-height:1.16;margin:10px 0 0;font-weight:500;letter-spacing:.1em}
+.ren{margin:8px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;
+     letter-spacing:.3em;opacity:.6;text-transform:uppercase}
+.abar{width:46px;height:2px;background:var(--accent);margin:20px 0 0}
+.rquote{font-size:18px;line-height:1.95;margin:20px 0 0;letter-spacing:.06em}
+.rdef{font-size:14px;line-height:2.05;margin:12px 0 0;opacity:.72}
+.mis{margin:20px 0 0;padding:13px 15px;border-left:2px solid var(--accent);
+     background:rgba(127,127,127,.07)}
+.mis span{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8.5px;
+          letter-spacing:.24em;opacity:.55;margin-bottom:5px;text-transform:uppercase}
+.mis p{margin:0;font-size:13px;line-height:1.85;opacity:.8}
+
+.sect{margin:34px 0 0;display:flex;justify-content:space-between;align-items:baseline;
+      font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.24em;
+      opacity:.5;text-transform:uppercase;padding-bottom:9px;border-bottom:1px solid var(--rule)}
+.axis{padding:13px 0;border-bottom:1px solid var(--rule);display:grid;
+      grid-template-columns:40px 1fr 30px;gap:14px;align-items:center}
+.axis .an{font-size:12px;letter-spacing:.14em;opacity:.75}
+.axis .at{position:relative;height:1px;background:var(--rule)}
+.axis .at i{position:absolute;top:-3px;width:6px;height:7px;background:var(--accent);
+            margin-left:-3px;transition:left .8s cubic-bezier(.2,.8,.2,1)}
+.axis .av{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;text-align:right;opacity:.7;letter-spacing:.02em}
+.axis .ends{grid-column:2;display:flex;justify-content:space-between;margin-top:-7px;
+            font-size:8.5px;opacity:.35;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+.sw{display:flex;gap:9px;margin:16px 0 0}
+.sw div{flex:1}
+.sw i{display:block;height:34px;border:1px solid var(--rule)}
+.sw b{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8px;
+      font-weight:400;letter-spacing:.1em;opacity:.45;margin-top:5px}
+
+.rows{margin:6px 0 0}
+.row{display:grid;grid-template-columns:16px 72px 1fr 34px;gap:10px;align-items:center;
+     padding:9px 0;font-size:12.5px}
+.row .ri{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8.5px;opacity:.32;letter-spacing:.02em}
+.row .rn{letter-spacing:.1em;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .rb{height:3px;background:rgba(127,127,127,.16);position:relative}
+.row .rb i{position:absolute;left:0;top:0;height:3px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.row .rp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;text-align:right;opacity:.5;letter-spacing:.02em}
+.row.top .rn{opacity:1;font-weight:500}
+.row.top .rp{opacity:1;color:var(--accent)}
+
+.note{margin:26px 0 0;font-size:12.5px;line-height:2;opacity:.6;letter-spacing:.05em}
+.note b{font-weight:500;opacity:.95}
+.acts{margin:30px 0 0}
+
+/* ---------- 弹层 ---------- */
+.modal{position:fixed;inset:0;background:rgba(8,8,10,.94);display:none;
+       flex-direction:column;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal.on{display:flex}
+.modal img{max-width:min(94vw,430px);max-height:78vh;display:block;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.modal .tip{color:#EDE7DF;font-size:12px;margin:16px 0 0;letter-spacing:.1em;text-align:center;line-height:1.9}
+.modal .tip b{color:#E8C39E}
+.modal .dl{margin-top:14px;padding:12px 30px;background:#F2F0EA;color:#141414;border:0;
+           font-family:inherit;font-size:13px;letter-spacing:.16em;cursor:pointer}
+.modal .close{position:absolute;top:max(18px,env(safe-area-inset-top));right:20px;
+              background:none;border:0;color:#EDE7DF;font-size:22px;cursor:pointer;opacity:.7}
+
+#toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,14px);background:rgba(20,20,22,.92);
+       color:#F2F0EA;font-size:12.5px;letter-spacing:.1em;padding:11px 20px;opacity:0;
+       pointer-events:none;transition:.28s;z-index:60;font-family:inherit}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:360px){
+  .sub{letter-spacing:.16em;font-size:10.5px}
+  .h1{font-size:30px}
+}
+@media(max-width:400px){
+  .h1{font-size:33px}
+  .qtext{font-size:19px}
+  .rname{font-size:38px}
+  .grid{gap:6px}
+  .tile{padding:9px 8px}
+  .tile .nm{font-size:12px}
+  .row{grid-template-columns:14px 64px 1fr 32px}
+}
+@media(min-width:640px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .h1{font-size:46px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ 首页 ============ -->
+  <section class="screen on" id="s-intro">
+    <div class="top"><span>Aesthetic Specimen</span><span>No. 12</span></div>
+
+    <h1 class="h1">十二种审美，<br>十二种<em>排版</em>。</h1>
+    <p class="sub">Twelve Aesthetics · 20 Questions</p>
+
+    <p class="lead">
+      下面十二块，就是十二个系本人。颜色、字体、字距，都是它自己的——
+      <b>没有一张插图</b>。你选的从来不是图案，是那些说不清的偏好。
+    </p>
+
+    <div class="grid" id="tiles"></div>
+
+    <div class="cta">
+      <button class="btn" id="startBtn">开 始 测 试</button>
+      <p class="meta">20 题 · 约 4 分钟 · 凭直觉选</p>
+    </div>
+
+    <p class="foot">
+      结果给出你的主系、四维坐标（光感 / 温度 / 密度 / 时间）与十二系完整占比。<br>
+      这是关于偏好的游戏，不是审美评级。
+    </p>
+  </section>
+
+  <!-- ============ 答题 ============ -->
+  <section class="screen" id="s-quiz">
+    <div class="qtop"><span id="qIdx">01 / 20</span><span>Aesthetic Specimen</span></div>
+    <div class="track"><i id="qBar"></i></div>
+    <p class="qtext" id="qText"></p>
+    <div class="opts" id="opts"></div>
+    <div class="qfoot">
+      <button class="lnk" id="prevBtn">← 上一题</button>
+      <button class="lnk" id="skipBtn">跳过这题</button>
+    </div>
+  </section>
+
+  <!-- ============ 结果 ============ -->
+  <section class="screen" id="s-result">
+    <div class="rspec"><span>Aesthetic Specimen</span><span id="rNo">No. 01</span></div>
+    <div class="rrule"></div>
+
+    <p class="rlabel" id="rLabel">主 系 · 占 比 31%</p>
+    <h2 class="rname" id="rName">暗黑哥特</h2>
+    <p class="ren" id="rEn">GOTHIC</p>
+    <div class="abar"></div>
+
+    <p class="rquote" id="rQuote"></p>
+    <p class="rdef" id="rDef"></p>
+    <div class="mis"><span>常 被 误 读</span><p id="rMis"></p></div>
+
+    <div class="sect"><span>四维坐标</span><span>Coordinates</span></div>
+    <div id="axes"></div>
+    <div class="sw" id="sw"></div>
+
+    <div class="sect"><span>十二系占比</span><span>0–40% · Distribution</span></div>
+    <div class="rows" id="rows"></div>
+
+    <p class="note" id="rNote"></p>
+
+    <div class="acts">
+      <button class="btn" id="saveBtn">保 存 样 张</button>
+      <button class="btn ghost" id="copyBtn">复 制 文 案</button>
+      <button class="btn ghost" id="againBtn">再 测 一 次</button>
+    </div>
+
+    <p class="foot">
+      样张 1080×1440，可直接发小红书。<br>
+      同一套题，不同时候测，结果会变——这不矛盾，人本来就不止一种。
+    </p>
+  </section>
+
+</div>
+
+<div class="modal" id="modal">
+  <button class="close" id="mClose">×</button>
+  <img id="mImg" alt="你的审美样张">
+  <p class="tip">长按图片 → 保存到相册<b>（手机）</b><br>电脑端可点下面按钮直接下载</p>
+  <button class="dl" id="mDl">下载图片</button>
+</div>
+<div id="toast"></div>
+
+<script>
+/*DATA-START*/
+var AX = [
+  {n:'光感', lo:'暗', hi:'亮'},
+  {n:'温度', lo:'冷', hi:'暖'},
+  {n:'密度', lo:'简', hi:'繁'},
+  {n:'时间', lo:'旧', hi:'新'}
+];
+
+var FACE = {
+  serif:'"Songti SC","STSong",SimSun,serif',
+  kai:'"Kaiti SC","STKaiti",KaiTi,"Kaiti TC",serif',
+  fang:'"FangSong","STFangsong","FangSong_GB2312",serif',
+  hei:'"PingFang SC","Microsoft YaHei","Heiti SC",sans-serif',
+  yuan:'"Yuanti SC","YouYuan","幼圆","PingFang SC",sans-serif'
+};
+var MONO = 'ui-monospace,"SF Mono",Menlo,Consolas,monospace';
+
+var A = [
+  {k:'gothic',n:'暗黑哥特',en:'GOTHIC',bg:'#0B0A0D',ink:'#E8E2D6',ac:'#B03A4A',
+   face:'serif',tr:'.12em',wt:400,v:[14,34,72,44],
+   def:'你要的不是恐怖，是精致地破碎。黑底，银线，一点血色的红。',
+   quote:'「这个有点阴间，我喜欢。」',
+   mis:'看着丧，其实是审美洁癖——见不得丑东西。'},
+  {k:'wabi',n:'侘寂留白',en:'WABI-SABI',bg:'#E6E0D4',ink:'#3A322A',ac:'#9C7350',
+   face:'serif',tr:'.34em',wt:400,v:[70,66,9,15],
+   def:'把旧和缺当成美。东西很少，但每一件都留着呼吸的位置。',
+   quote:'「留白不是空，是我在喘气。」',
+   mis:'不是穷，是不想被东西绑住。'},
+  {k:'academia',n:'学院旧书',en:'DARK ACADEMIA',bg:'#1E2A22',ink:'#E4D8BE',ac:'#B08D57',
+   face:'fang',tr:'.04em',wt:400,v:[26,60,56,12],
+   def:'旧书、羊毛、台灯下写很久的字。知识是最耐看的装饰。',
+   quote:'「我不是在装，我本来就读很多。」',
+   mis:'文艺不是脆弱，是内核很硬。'},
+  {k:'cyber',n:'赛博霓虹',en:'CYBERPUNK',bg:'#0A0E1C',ink:'#DFF3F0',ac:'#FF2E88',
+   face:'hei',tr:'.18em',wt:700,v:[10,14,76,94],
+   def:'雨夜、霓虹、义体。在数据废墟里谈一场高对比度的恋爱。',
+   quote:'「肉体有限，我靠审美永生。」',
+   mis:'不是中二，是对未来清醒的悲观。'},
+  {k:'showa',n:'昭和胶片',en:'SHOWA FILM',bg:'#F2E3C4',ink:'#4A3020',ac:'#C1543A',
+   face:'kai',tr:'.08em',wt:400,v:[72,84,46,24],
+   def:'颗粒、过曝的阳光、慢半拍的青春。时间在这里变软。',
+   quote:'「我的浪漫，是过期的。」',
+   mis:'不是怀旧，是舍不得把好东西交给现在。'},
+  {k:'minimal',n:'极简克制',en:'MINIMAL',bg:'#F4F3EF',ink:'#141414',ac:'#141414',
+   face:'hei',tr:'.30em',wt:300,v:[92,46,4,70],
+   def:'黑、白、一条线。删到不能再删，剩下的才有力量。',
+   quote:'「我话少，但都算数。」',
+   mis:'不是没感情，是把感情收得干净。'},
+  {k:'glass',n:'清冷破碎',en:'GLASS MOON',bg:'#DEE6EC',ink:'#2A3844',ac:'#6C8090',
+   face:'serif',tr:'.20em',wt:400,v:[80,16,32,50],
+   def:'月光、薄雾、易碎的清澈。好看，但不敢碰。',
+   quote:'「我这个人，好看但易碎。」',
+   mis:'不是矫情，是敏感得刚刚好。'},
+  {k:'oriental',n:'新中式',en:'ORIENTAL',bg:'#F0E9DA',ink:'#2A2620',ac:'#A8362A',
+   face:'serif',tr:'.26em',wt:400,v:[74,52,28,18],
+   def:'留白、枯枝、一席清茶。东方的美在余韵，不在满。',
+   quote:'「不是老派，是我懂什么叫耐看。」',
+   mis:'不是守旧，是把传统穿出高级感。'},
+  {k:'boho',n:'波西米亚',en:'BOHO',bg:'#E7D3B4',ink:'#43301F',ac:'#B4613E',
+   face:'kai',tr:'.14em',wt:400,v:[66,90,88,34],
+   def:'流苏、手作、说走就走。把日子过成一场长途。',
+   quote:'「我不赶时间，我赶日落。」',
+   mis:'不是乱，是自由有形状。'},
+  {k:'wasteland',n:'废土机能',en:'WASTELAND',bg:'#3E382E',ink:'#E6DFCD',ac:'#9DBE2E',
+   face:'hei',tr:'.22em',wt:800,v:[38,36,64,72],
+   def:'沙暴、护目镜、末日求生。世界塌了，也要塌得利落。',
+   quote:'「世界塌了，我先补个妆。」',
+   mis:'不是狠，是把安全感焊在身上。'},
+  {k:'steam',n:'蒸汽朋克',en:'STEAMPUNK',bg:'#33291F',ink:'#E4D6B8',ac:'#B98E4B',
+   face:'fang',tr:'.12em',wt:400,v:[24,72,90,14],
+   def:'黄铜、齿轮、飞艇。把维多利亚的浪漫焊上未来。',
+   quote:'「复古是我的超能力。」',
+   mis:'不是爱旧物，是爱精密这件事。'},
+  {k:'cream',n:'甜美奶油',en:'CREAM SODA',bg:'#FBEFE2',ink:'#6B4146',ac:'#E8909F',
+   face:'yuan',tr:'.10em',wt:400,v:[94,78,44,56],
+   def:'奶油、泡泡、软乎乎的粉。用温柔当武器。',
+   quote:'「我甜，但我不好惹。」',
+   mis:'不是幼稚，是清醒地选择可爱。'}
+];
+
+/* v = [光感, 温度, 密度, 时间] 相对中位的偏移，范围约 -40..+40 */
+var Q = [
+ {q:'房间空了，你先添哪样？',o:[
+   {t:'一盏黄铜灯，光晕发黄',v:[-15,30,15,-25],s:'steam'},
+   {t:'一面白墙，什么都不挂',v:[30,-5,-35,10],s:'minimal'},
+   {t:'一张深红丝绒沙发',v:[-25,25,25,-20],s:'gothic'},
+   {t:'一组冷白灯管，不留阴影',v:[28,-30,5,30],s:'cyber'}]},
+ {q:'手机壁纸，你会选？',o:[
+   {t:'纯黑，只留时间',v:[-35,-10,-40,15],s:'gothic'},
+   {t:'过曝的夏日胶片',v:[30,35,5,-30],s:'showa'},
+   {t:'霓虹雨夜的街',v:[-30,-15,30,25],s:'cyber'},
+   {t:'米白纸纹，压一行小字',v:[25,15,-25,-20],s:'wabi'}]},
+ {q:'买杯子，你拿起哪一个？',o:[
+   {t:'手工粗陶，边不圆',v:[-5,20,-5,-30],s:'wabi'},
+   {t:'薄玻璃，透光',v:[25,-20,-10,15],s:'glass'},
+   {t:'黄铜镶边，刻着花',v:[-15,25,35,-25],s:'steam'},
+   {t:'纯白瓷，一道线都没有',v:[25,0,-35,20],s:'minimal'}]},
+ {q:'你更喜欢的字体，是？',o:[
+   {t:'细宋体，字距拉开',v:[10,5,-30,-15],s:'oriental'},
+   {t:'极粗黑体，压满画面',v:[-10,-5,25,20],s:'wasteland'},
+   {t:'手写楷体，有点歪',v:[10,25,5,-25],s:'boho'},
+   {t:'打字机的字，一排排对齐',v:[5,5,25,-20],s:'academia'}]},
+ {q:'墙面，你要？',o:[
+   {t:'深绿，配黄铜画框',v:[-30,20,30,-25],s:'academia'},
+   {t:'大白墙',v:[35,0,-35,15],s:'oriental'},
+   {t:'米色石灰，粗一点',v:[15,25,-20,-20],s:'wabi'},
+   {t:'清水混凝土，留着模板孔',v:[-5,-20,10,20],s:'wasteland'}]},
+ {q:'你更能接受哪一种「旧」？',o:[
+   {t:'书页发黄，边角起毛',v:[5,30,15,-35],s:'academia'},
+   {t:'铁皮生锈，露出底色',v:[-15,10,20,-20],s:'wasteland'},
+   {t:'玻璃上的细划痕',v:[20,-15,-5,0],s:'glass'},
+   {t:'我不喜欢旧东西',v:[15,20,-25,35],s:'cream'}]},
+ {q:'夜里上街，你拍哪一张？',o:[
+   {t:'便利店白光，干净发冷',v:[25,-25,-5,20],s:'glass'},
+   {t:'路灯下的雨，光晕一团',v:[-20,20,20,-10],s:'showa'},
+   {t:'招牌霓虹，颜色撞在一起',v:[-25,-10,35,30],s:'cyber'},
+   {t:'没人的巷子，只有黑',v:[-35,-15,-25,0],s:'gothic'}]},
+ {q:'你的审美如果是一种声音？',o:[
+   {t:'钢琴单音，很长，不踩踏板',v:[10,-10,-35,5],s:'glass'},
+   {t:'教堂管风琴，压得人喘不过气',v:[-30,10,35,-30],s:'gothic'},
+   {t:'旧磁带，底噪和颤音',v:[5,30,10,-30],s:'showa'},
+   {t:'电流的嗡鸣',v:[-20,-20,10,35],s:'cyber'}]},
+ {q:'衣橱里最多的是？',o:[
+   {t:'黑白灰，剪裁利落',v:[10,-10,-30,20],s:'minimal'},
+   {t:'大地色棉麻，皱一点没关系',v:[5,30,-5,-25],s:'wabi'},
+   {t:'黑色，暗纹和金属扣',v:[-30,5,25,-10],s:'gothic'},
+   {t:'亮色、撞色、图案很多',v:[20,15,35,10],s:'boho'}]},
+ {q:'你更喜欢哪一种「空」？',o:[
+   {t:'白墙上一道光',v:[30,0,-35,10],s:'glass'},
+   {t:'空房间里一把旧椅子',v:[15,25,-15,-25],s:'wabi'},
+   {t:'空到发冷的走廊，灯管很亮',v:[20,-30,-10,25],s:'wasteland'},
+   {t:'什么都看不见的黑',v:[-40,-10,-20,0],s:'gothic'}]},
+ {q:'一页纸上，你希望？',o:[
+   {t:'只有一行字，其余全空',v:[15,0,-40,10],s:'oriental'},
+   {t:'密密麻麻，像旧报纸',v:[-5,10,35,-30],s:'academia'},
+   {t:'大标题压满，几乎没有正文',v:[-10,0,20,25],s:'wasteland'},
+   {t:'一行字，加一条细线',v:[20,5,-30,5],s:'oriental'}]},
+ {q:'咖啡馆，你坐哪？',o:[
+   {t:'靠窗，光很亮，白桌子',v:[30,22,-20,15],s:'cream'},
+   {t:'最里面，昏黄，木桌',v:[-25,30,15,-25],s:'showa'},
+   {t:'吧台，金属和玻璃，冷光',v:[0,-30,5,30],s:'cyber'},
+   {t:'角落沙发，毯子和抱枕',v:[-10,25,30,-20],s:'boho'}]},
+ {q:'你更喜欢哪一种质感？',o:[
+   {t:'磨砂玻璃',v:[15,-20,-10,25],s:'glass'},
+   {t:'粗糙的纸',v:[10,20,-5,-30],s:'wabi'},
+   {t:'拉丝黄铜，摸得到细纹',v:[-10,25,20,-15],s:'steam'},
+   {t:'丝绒',v:[-20,20,25,-15],s:'gothic'}]},
+ {q:'你的「高级感」来自？',o:[
+   {t:'少，而且每样都贵',v:[15,-5,-35,15],s:'oriental'},
+   {t:'旧，而且每样都有来历',v:[-5,25,15,-35],s:'academia'},
+   {t:'亮，干净，像刚拆封',v:[30,15,-15,35],s:'cream'},
+   {t:'重，颜色深，压得住',v:[-30,10,25,-10],s:'steam'}]},
+ {q:'一个 App 的界面，你想要？',o:[
+   {t:'白底黑字，一条分割线',v:[30,0,-40,20],s:'minimal'},
+   {t:'深色底，霓虹强调色',v:[-35,-15,25,30],s:'cyber'},
+   {t:'米色底，衬线字，像纸',v:[20,25,-15,-30],s:'oriental'},
+   {t:'高饱和色块，一眼记住',v:[10,10,40,15],s:'boho'}]},
+ {q:'你更愿意住？',o:[
+   {t:'老房子，木地板会响',v:[-10,30,15,-35],s:'academia'},
+   {t:'白盒子，什么都没有',v:[30,-5,-40,20],s:'minimal'},
+   {t:'高层，玻璃幕墙，城市灯',v:[-10,-20,10,30],s:'cyber'},
+   {t:'院子，石灰墙，一棵树',v:[15,20,-20,-25],s:'oriental'}]},
+ {q:'送人礼物，你挑？',o:[
+   {t:'一本旧版书',v:[5,25,10,-35],s:'academia'},
+   {t:'一支设计极简的笔',v:[20,-5,-30,20],s:'minimal'},
+   {t:'一盏黄铜台灯',v:[-10,25,30,-25],s:'steam'},
+   {t:'一张电子礼卡',v:[0,10,-20,30],s:'cream'}]},
+ {q:'你喜欢的电影画面？',o:[
+   {t:'黑白，长镜头，几乎不动',v:[5,-15,-30,-20],s:'glass'},
+   {t:'色彩浓烈，红和绿撞',v:[-10,15,35,-5],s:'boho'},
+   {t:'冷蓝，雨，玻璃反光',v:[-15,-30,10,20],s:'cyber'},
+   {t:'过曝的夏天，白得发亮',v:[35,30,-10,-10],s:'showa'}]},
+ {q:'你希望别人怎么形容你的品味？',o:[
+   {t:'干净',v:[25,-5,-35,15],s:'minimal'},
+   {t:'有味道',v:[5,25,10,-30],s:'showa'},
+   {t:'高级',v:[10,-10,-20,25],s:'oriental'},
+   {t:'特别',v:[-10,5,35,20],s:'boho'}]},
+ {q:'最后，选一种美。',o:[
+   {t:'少即是多',v:[20,-5,-40,20],s:'minimal'},
+   {t:'残缺即完整',v:[5,25,-10,-35],s:'wabi'},
+   {t:'越亮越美',v:[30,20,-5,35],s:'cream'},
+   {t:'越旧越美',v:[-5,30,20,-40],s:'steam'}]}
+];
+/*DATA-END*/
+</script>
+
+<script>
+(function(){
+'use strict';
+var $ = function(s){ return document.querySelector(s); };
+
+/* ---------- 参数 ---------- */
+var BIAS = [0,0,0,0];
+(function(){
+  var n = 0;
+  Q.forEach(function(q){ q.o.forEach(function(o){ for(var j=0;j<4;j++) BIAS[j]+=o.v[j]; n++; }); });
+  for(var j=0;j<4;j++) BIAS[j] /= n;
+})();
+var clamp = function(x,a,b){ return Math.max(a, Math.min(b, x)); };
+
+/* 四维读数：tanh 软映射，铺满 3~97 但不会顶死在一端 */
+function mapv(d, j){ return 50 + 46 * Math.tanh((d - BIAS[j]) / 38); }
+function unmapv(v, j){ return 38 * Math.atanh((v - 50) / 46) + BIAS[j]; }
+
+/* ---------- 首页色卡 ---------- */
+(function(){
+  var h = '';
+  A.forEach(function(a,i){
+    h += '<div class="tile" style="background:'+a.bg+';color:'+a.ink+
+         ';font-family:'+FACE[a.face]+';letter-spacing:'+a.tr+';font-weight:'+a.wt+'">'+
+         '<span class="no">'+pad(i+1)+'</span>'+
+         '<span><span class="nm">'+a.n+'</span><span class="en">'+a.en+'</span></span>'+
+         '<i class="barl" style="background:'+a.ac+'"></i></div>';
+  });
+  $('#tiles').innerHTML = h;
+})();
+function pad(i){ return i<10 ? '0'+i : ''+i; }
+
+/* ---------- 状态 ---------- */
+var ans = new Array(Q.length).fill(-1);
+var cur = 0;
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('on'); });
+  $('#'+id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+/* ---------- 答题 ---------- */
+function renderQ(){
+  var q = Q[cur];
+  $('#qIdx').textContent = pad(cur+1)+' / '+Q.length;
+  $('#qBar').style.width = Math.max(2, cur/Q.length*100)+'%';
+  $('#qText').textContent = q.q;
+  var h = '';
+  q.o.forEach(function(o,i){
+    h += '<button class="opt'+(ans[cur]===i?' sel':'')+'" data-i="'+i+'">'+
+         '<span class="k">'+'ABCD'[i]+'</span><span>'+o.t+'</span></button>';
+  });
+  $('#opts').innerHTML = h;
+  $('#prevBtn').disabled = cur===0;
+  $('#skipBtn').textContent = cur===Q.length-1 ? '直接看结果' : '跳过这题';
+}
+$('#opts').addEventListener('click', function(e){
+  var b = e.target.closest('.opt'); if(!b) return;
+  ans[cur] = +b.dataset.i;
+  document.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('sel'); });
+  b.classList.add('sel');
+  setTimeout(next, 190);
+});
+function next(){
+  if(cur < Q.length-1){ cur++; renderQ(); }
+  else { compute(); renderResult(); show('s-result'); }
+}
+$('#prevBtn').onclick = function(){ if(cur>0){ cur--; renderQ(); } };
+$('#skipBtn').onclick = function(){
+  if(cur===Q.length-1){ compute(); renderResult(); show('s-result'); }
+  else { cur++; renderQ(); }
+};
+$('#startBtn').onclick = function(){ cur = 0; renderQ(); show('s-quiz'); };
+$('#againBtn').onclick = function(){
+  ans = new Array(Q.length).fill(-1); cur = 0;
+  resetPalette(); show('s-intro');
+};
+
+/* ---------- 计分 ---------- */
+var R = null;
+var COUNT = {};          // 每个系在题库里出现几次
+var MEAN  = {};          // 每个系在四维上的平均位置
+(function(){
+  A.forEach(function(a){ COUNT[a.k] = 0; MEAN[a.k] = [0,0,0,0]; });
+  Q.forEach(function(q){
+    q.o.forEach(function(o){
+      COUNT[o.s]++;
+      for(var j=0;j<4;j++) MEAN[o.s][j] += o.v[j];
+    });
+  });
+  A.forEach(function(a){
+    for(var j=0;j<4;j++){
+      MEAN[a.k][j] = clamp(mapv(MEAN[a.k][j]/COUNT[a.k], j), 3, 97);
+    }
+  });
+})();
+
+function compute(){
+  var s = [0,0,0,0], n = 0, score = {}, j;
+  A.forEach(function(a){ score[a.k] = 0; });
+  ans.forEach(function(ai,i){
+    if(ai<0) return;
+    n++;
+    var o = Q[i].o[ai];
+    score[o.s]++;
+    for(j=0;j<4;j++) s[j] += o.v[j];
+  });
+  if(n===0) n = 1;
+  var v = [];
+  for(j=0;j<4;j++) v.push(clamp(mapv(s[j]/n, j), 3, 97));
+
+  // 命中率（Laplace 平滑）：消除各系出题数量不等带来的偏差
+  var share = A.map(function(a){ return (score[a.k] + 1) / (COUNT[a.k] + 2); });
+  var sum = share.reduce(function(x,y){ return x+y; }, 0);
+  var pct = share.map(function(x){ return Math.round(x/sum*1000)/10; });
+
+  // 修正四舍五入，让总和回到 100
+  var diff = Math.round((100 - pct.reduce(function(x,y){return x+y;},0))*10)/10;
+  var mi = pct.indexOf(Math.max.apply(null,pct));
+  pct[mi] = Math.round((pct[mi]+diff)*10)/10;
+
+  var order = A.map(function(a,i){ return {a:a, i:i, p:pct[i], s:share[i]}; })
+               .sort(function(x,y){ return y.p - x.p; });
+
+  // 与主系的平均位置差最多的一维
+  var far = 0, farV = -1;
+  for(var k=0;k<4;k++){
+    var g = Math.abs(v[k] - MEAN[order[0].a.k][k]);
+    if(g>farV){ farV = g; far = k; }
+  }
+  var dir = v[far] > MEAN[order[0].a.k][far] ? AX[far].hi : AX[far].lo;
+
+  R = {
+    v:v, order:order, main:order[0].a, idx:order[0].i, pct:order[0].p,
+    second:order[1], far:far, farV:Math.round(farV), dir:dir,
+    low:order[order.length-1]
+  };
+}
+
+/* ---------- 换肤 ---------- */
+function setPalette(a, instant){
+  var d = document.documentElement;
+  if(instant) d.style.transition = 'none';
+  d.style.setProperty('--paper', a.bg);
+  d.style.setProperty('--ink', a.ink);
+  d.style.setProperty('--accent', a.ac);
+  d.style.setProperty('--dot', hexA(a.ink,.36));
+  d.style.setProperty('--rule', hexA(a.ink,.18));
+  d.style.setProperty('--face', FACE[a.face]);
+  d.style.setProperty('--track', a.tr);
+  d.style.setProperty('--wt', a.wt);
+  if(instant) setTimeout(function(){ d.style.transition=''; }, 30);
+}
+function resetPalette(){
+  var d = document.documentElement;
+  d.style.transition = 'none';
+  ['--paper','--ink','--accent','--dot','--rule','--face','--track','--wt']
+    .forEach(function(k){ d.style.removeProperty(k); });
+  setTimeout(function(){ d.style.transition=''; }, 30);
+}
+
+/* ---------- 渲染结果 ---------- */
+function renderResult(){
+  var m = R.main;
+  setPalette(m);
+  $('#rNo').textContent = 'No. ' + pad(R.idx+1);
+  $('#rLabel').textContent = '主 系 · 占 比 ' + fmt(R.pct) + '%';
+  $('#rName').textContent = m.n;
+  $('#rEn').textContent = m.en;
+  $('#rQuote').textContent = m.quote;
+  $('#rDef').textContent = m.def;
+  $('#rMis').textContent = m.mis;
+
+  // 四维
+  var h = '';
+  for(var j=0;j<4;j++){
+    h += '<div class="axis"><span class="an">'+AX[j].n+'</span>'+
+         '<span class="at"><i style="left:'+R.v[j]+'%"></i></span>'+
+         '<span class="av">'+Math.round(R.v[j])+'</span>'+
+         '<span class="ends"><span>'+AX[j].lo+'</span><span>'+AX[j].hi+'</span></span></div>';
+  }
+  $('#axes').innerHTML = h;
+
+  $('#sw').innerHTML =
+    '<div><i style="background:'+m.bg+'"></i><b>'+m.bg+'</b></div>'+
+    '<div><i style="background:'+m.ink+'"></i><b>'+m.ink+'</b></div>'+
+    '<div><i style="background:'+m.ac+'"></i><b>'+m.ac+'</b></div>';
+
+  // 十二系
+  var h2 = '';
+  R.order.forEach(function(o, i){
+    var c = i===0 ? 'var(--accent)' : hexA(m.ink,.42);
+    h2 += '<div class="row'+(i<3?' top':'')+'">'+
+          '<span class="ri">'+pad(i+1)+'</span>'+
+          '<span class="rn">'+o.a.n+'</span>'+
+          '<span class="rb"><i data-w="'+(o.p*2.5)+'" style="background:'+c+'"></i></span>'+
+          '<span class="rp">'+fmt(o.p)+'%</span></div>';
+  });
+  $('#rows').innerHTML = h2;
+
+  var s = R.second, low = R.low;
+  $('#rNote').innerHTML =
+    '十二系里排第二的是 <b>'+s.a.n+'</b>（'+fmt(s.p)+'%）。'+
+    '它和「'+m.n+'」最不一样的地方在<b>'+AX[R.far].n+'</b>——'+
+    '你的'+AX[R.far].n+'比这个系的平均位置更偏<b>'+R.dir+'</b>一点。'+
+    '最不像你的是 <b>'+low.a.n+'</b>（'+fmt(low.p)+'%）。';
+
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      document.querySelectorAll('.row .rb i').forEach(function(el){
+        el.style.width = Math.min(100, +el.dataset.w) + '%';
+      });
+    });
+  });
+}
+function fmt(x){ return (Math.round(x*10)/10).toString().replace(/\.0$/,''); }
+function hexA(hex, a){
+  var h = hex.replace('#','');
+  if(h.length===3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  var r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16);
+  return 'rgba('+r+','+g+','+b+','+a+')';
+}
+
+/* ---------- 样张 ---------- */
+var CARD = null;
+function drawCard(){
+  var W = 1080, H = 1440, M = 64;
+  var m = R.main;
+  var cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  var x = cv.getContext('2d');
+  var FAM = FACE[m.face];
+  var mono = 'ui-monospace, Menlo, Consolas, monospace';
+
+  x.fillStyle = m.bg; x.fillRect(0,0,W,H);
+
+  x.strokeStyle = hexA(m.ink,.26); x.lineWidth = 2;
+  x.strokeRect(M+.5, M+.5, W-M*2, H-M*2);
+
+  x.textBaseline = 'alphabetic';
+  x.fillStyle = hexA(m.ink,.6);
+  x.font = '400 17px ' + mono;
+  x.textAlign = 'left';
+  spaced(x, 'AESTHETIC SPECIMEN', M+34, 130, 4);
+  x.textAlign = 'right';
+  spaced(x, 'NO. ' + pad(R.idx+1), W-M-34, 130, 4);
+  rule(x, M+34, W-M-34, 156, hexA(m.ink,.22));
+
+  x.textAlign = 'left';
+  x.fillStyle = m.ink;
+  x.font = '500 96px ' + FAM;
+  x.fillText(m.n, M+34, 296);
+
+  x.fillStyle = hexA(m.ink,.52);
+  x.font = '400 19px ' + mono;
+  spaced(x, m.en, M+36, 340, 6);
+
+  x.fillStyle = m.ac;
+  x.fillRect(M+34, 376, 84, 5);
+
+  x.textAlign = 'right';
+  x.fillStyle = m.ac;
+  x.font = '500 34px ' + FAM;
+  x.fillText(R.pct.toFixed(1)+'%', W-M-34, 386);
+  x.fillStyle = hexA(m.ink,.38);
+  x.font = '400 13px ' + mono;
+  x.fillText('MATCH', W-M-34, 410);
+
+  x.textAlign = 'left';
+  x.fillStyle = m.ink;
+  x.font = '400 38px ' + FAM;
+  wrap(x, m.quote, M+34, 462, W-M*2-68, 54, 2);
+
+  x.fillStyle = hexA(m.ink,.66);
+  x.font = '400 23px ' + FAM;
+  wrap(x, m.def, M+34, 556, W-M*2-68, 38, 2);
+
+  x.fillStyle = hexA(m.ink,.4);
+  x.font = '400 15px ' + mono;
+  spaced(x, 'COORDINATES', M+34, 646, 3);
+  rule(x, M+34, W-M-34, 660, hexA(m.ink,.16));
+
+  var bx = M+170, bw = 560;
+  for(var j=0;j<4;j++){
+    var y = 700 + j*52;
+    x.textAlign = 'left';
+    x.fillStyle = hexA(m.ink,.72);
+    x.font = '400 21px ' + FAM;
+    x.fillText(AX[j].n, M+34, y+7);
+
+    x.fillStyle = hexA(m.ink,.13);
+    x.fillRect(bx, y-1, bw, 2);
+    x.fillStyle = m.ac;
+    x.fillRect(bx + bw*R.v[j]/100 - 4, y-8, 8, 16);
+
+    x.textAlign = 'right';
+    x.fillStyle = hexA(m.ink,.5);
+    x.font = '400 17px ' + mono;
+    x.fillText(String(Math.round(R.v[j])), W-M-34, y+6);
+  }
+
+  x.textAlign = 'left';
+  x.fillStyle = hexA(m.ink,.4);
+  x.font = '400 15px ' + mono;
+  spaced(x, 'COLOR', M+34, 940, 3);
+
+  var cs = [m.bg, m.ink, m.ac];
+  for(var k=0;k<3;k++){
+    var cx = M+34 + k*104;
+    x.fillStyle = cs[k]; x.fillRect(cx, 956, 84, 62);
+    x.strokeStyle = hexA(m.ink,.3); x.lineWidth = 1;
+    x.strokeRect(cx+.5, 956.5, 84, 62);
+    x.fillStyle = hexA(m.ink,.42);
+    x.font = '400 12px ' + mono;
+    x.fillText(cs[k].toUpperCase(), cx, 1038);
+  }
+
+  x.save();
+  x.translate(W-M-104, 992);
+  x.strokeStyle = hexA(m.ac,.5); x.lineWidth = 3;
+  x.strokeRect(-42,-42,84,84);
+  x.fillStyle = hexA(m.ac,.78);
+  x.font = '500 26px ' + FAM;
+  x.textAlign = 'center';
+  x.fillText('审', 0, -3);
+  x.fillText('美', 0, 29);
+  x.restore();
+
+  x.textAlign = 'left';
+  x.fillStyle = hexA(m.ink,.4);
+  x.font = '400 15px ' + mono;
+  spaced(x, 'DISTRIBUTION', M+34, 1088, 3);
+  rule(x, M+34, W-M-34, 1102, hexA(m.ink,.16));
+
+  for(var i=0;i<12;i++){
+    var o = R.order[i];
+    var col = i<6 ? 0 : 1, row = i%6;
+    var gx = M+34 + col*460;
+    var gy = 1140 + row*28;
+
+    x.textAlign = 'left';
+    x.fillStyle = i<3 ? hexA(m.ink,.9) : hexA(m.ink,.46);
+    x.font = '400 19px ' + FAM;
+    x.fillText(o.a.n, gx, gy);
+
+    x.fillStyle = hexA(m.ink,.11);
+    x.fillRect(gx+100, gy-7, 230, 3);
+    x.fillStyle = i===0 ? m.ac : hexA(m.ink,.34);
+    x.fillRect(gx+100, gy-7, Math.max(3, 230*o.p/40), 3);
+
+    x.textAlign = 'right';
+    x.fillStyle = i===0 ? m.ac : hexA(m.ink,.42);
+    x.font = '400 14px ' + mono;
+    x.fillText(o.p.toFixed(1)+'%', gx+400, gy-1);
+  }
+
+  rule(x, M+34, W-M-34, 1312, hexA(m.ink,.16));
+  x.textAlign = 'left';
+  x.fillStyle = hexA(m.ink,.38);
+  x.font = '400 14px ' + mono;
+  spaced(x, '20 QUESTIONS · 4 AXES · 12 STYLES', M+34, 1344, 2);
+
+  var d = new Date();
+  x.textAlign = 'right';
+  x.fillText(d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate(), W-M-34, 1344);
+
+  return cv;
+}
+
+function rule(x, x1, x2, y, c){ x.strokeStyle = c; x.lineWidth = 1; x.beginPath(); x.moveTo(x1, y); x.lineTo(x2, y); x.stroke(); }
+function spaced(x, t, px, py, gap){
+  var cx = px;
+  for(var i=0;i<t.length;i++){
+    x.fillText(t[i], cx, py);
+    cx += x.measureText(t[i]).width + gap;
+  }
+}
+function wrap(x, t, px, py, maxW, lh, maxLine){
+  var line = '', lines = [];
+  for(var i=0;i<t.length;i++){
+    var test = line + t[i];
+    if(x.measureText(test).width > maxW && line){ lines.push(line); line = t[i]; }
+    else line = test;
+  }
+  if(line) lines.push(line);
+  if(maxLine) lines = lines.slice(0, maxLine);
+  lines.forEach(function(l, i){ x.fillText(l, px, py + i*lh); });
+}
+
+$('#saveBtn').onclick = function(){
+  if(!R) return;
+  try{
+    var cv = drawCard();
+    CARD = cv.toDataURL('image/png');
+    $('#mImg').src = CARD;
+    $('#modal').classList.add('on');
+  }catch(e){ toast('生成失败，请换个浏览器试试'); }
+};
+$('#mClose').onclick = function(){ $('#modal').classList.remove('on'); };
+$('#mDl').onclick = function(){
+  if(!CARD) return;
+  var a = document.createElement('a');
+  a.href = CARD;
+  a.download = '审美十二系_'+R.main.n+'.png';
+  document.body.appendChild(a); a.click(); a.remove();
+};
+
+/* ---------- 复制文案 ---------- */
+$('#copyBtn').onclick = function(){
+  if(!R) return;
+  var t = '我的审美是「'+R.main.n+'」'+fmt(R.pct)+'%\n'+
+          '光感'+Math.round(R.v[0])+' · 温度'+Math.round(R.v[1])+
+          ' · 密度'+Math.round(R.v[2])+' · 时间'+Math.round(R.v[3])+'\n'+
+          '十二系里最不像我的是「'+R.low.a.n+'」'+fmt(R.low.p)+'%\n'+
+          '测你的：https://zhoujingchang26-cmyk.github.io/quiz/aesthetic/';
+  copy(t);
+};
+function copy(t){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(t).then(function(){ toast('已复制'); }, function(){ fallback(t); });
+  } else fallback(t);
+}
+function fallback(t){
+  var ta = document.createElement('textarea');
+  ta.value = t; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast('已复制'); }catch(e){ toast('复制失败，请长按选择'); }
+  ta.remove();
+}
+var tt;
+function toast(m){
+  var t = $('#toast'); t.textContent = m; t.classList.add('on');
+  clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('on'); }, 1800);
+}
+
+/* 首屏 */
+renderQ();
+
+/* 预览：index.html#quiz 看答题页；#gothic 这类可直接看某个系的结果（排版自检用） */
+(function(){
+  var h = decodeURIComponent(location.hash.replace('#',''));
+  if(!h) return;
+  if(h==='quiz'){ cur = 0; renderQ(); show('s-quiz'); return; }
+  var t = A.filter(function(a){ return a.k===h.replace(/!raw$/,''); })[0];
+  if(!t) return;
+  ans = Q.map(function(q){
+    for(var i=0;i<q.o.length;i++) if(q.o[i].s===t.k) return i;
+    var best=0, bv=1e9;
+    for(var k=0;k<q.o.length;k++){
+      var d=0;
+      for(var j=0;j<4;j++){
+        var tgt=unmapv(MEAN[t.k][j], j);
+        var g=q.o[k].v[j]-tgt; d+=g*g;
+      }
+      if(d<bv){ bv=d; best=k; }
+    }
+    return best;
+  });
+  compute(); renderResult(); show('s-result');
+
+  if(/!raw$/.test(h)){
+    var cv = drawCard();
+    document.body.innerHTML = '<img src="'+cv.toDataURL('image/png')+
+      '" style="display:block;width:1080px;height:1440px">';
+    document.body.style.margin='0';
+  }
+})();
+})();
+</script>
+</body>
+</html>
