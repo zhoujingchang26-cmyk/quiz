@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>天干人格｜中国人的MBTI</title>
+<style>
+:root{
+  --paper:#F6EFE3; --ink:#3B2E22; --accent:#9E2B25; --accent2:#2F5A4E;
+  --line:#CBB896; --card:#FDF8EE; --wt:400;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent; margin:0; padding:0;}
+html,body{height:100%;}
+body{
+  font-family:"Songti SC","STSong","SimSun",serif;
+  background:var(--paper); color:var(--ink); font-weight:var(--wt);
+  min-height:100vh; line-height:1.7; letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  word-break:break-word;
+}
+.screen{display:none; width:100%; min-height:100vh; padding:0 22px 40px; position:relative;}
+.screen.on{display:block;}
+
+/* ===== 中式背景纹理 ===== */
+.bg-deco{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+.bg-deco::before{content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(158,43,37,.05), transparent 42%),
+    radial-gradient(circle at 8% 92%, rgba(47,90,78,.06), transparent 46%);
+}
+.cont{position:relative; z-index:1; max-width:560px; margin:0 auto;}
+
+/* ===== 首页 ===== */
+.brand{text-align:center; padding-top:52px;}
+.seal{
+  display:inline-block; width:60px; height:60px; line-height:1.15;
+  background:var(--accent); color:#F7EBD6; border-radius:6px;
+  font-size:15px; padding:11px 5px; letter-spacing:.08em;
+  box-shadow:0 2px 8px rgba(158,43,37,.28); margin-bottom:20px;
+}
+.brand h1{font-size:30px; letter-spacing:.14em; font-weight:700; margin-bottom:8px;}
+.brand .sub{font-size:14px; color:var(--accent2); letter-spacing:.22em; margin-bottom:6px;}
+.brand .en{font-size:11px; color:#9a8b72; letter-spacing:.22em; text-transform:uppercase; margin-bottom:30px; word-break:break-word; line-height:1.8;}
+.lead{text-align:center; font-size:15px; color:#5a4a37; margin:0 8px 34px; line-height:2;}
+.lead b{color:var(--accent); font-weight:700;}
+.wuxing{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:40px;}
+.wuxing span{font-size:12px; letter-spacing:.12em; padding:6px 14px; border:1px solid var(--line); border-radius:20px; color:#6b5a44; background:var(--card); white-space:nowrap;}
+.wuxing b{color:var(--accent);}
+.btn{
+  display:block; width:100%; padding:16px; text-align:center;
+  background:var(--accent); color:#F7EBD6; border:none; border-radius:8px;
+  font-size:17px; letter-spacing:.22em; font-family:inherit; cursor:pointer;
+  box-shadow:0 4px 14px rgba(158,43,37,.28); font-weight:600;
+}
+.btn:active{transform:translateY(1px);}
+.btn.ghost{background:transparent; color:var(--accent); border:1px solid var(--accent); box-shadow:none; margin-top:14px;}
+.footnote{text-align:center; font-size:11px; color:#9a8b72; margin-top:26px; letter-spacing:.06em;}
+
+/* ===== 答题页 ===== */
+.qtop{padding-top:30px;}
+.qbar{display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;}
+.qbar .idx{font-size:13px; color:#9a8b72; letter-spacing:.1em;}
+.qtrack{flex:1; height:4px; background:#E8DCC6; border-radius:2px; margin:0 14px; overflow:hidden;}
+.qfill{height:100%; background:var(--accent); width:0; transition:width .35s ease;}
+.qmeta{font-size:12px; color:var(--accent2); letter-spacing:.1em; margin-bottom:22px; text-align:center;}
+.qtitle{font-size:21px; line-height:1.6; letter-spacing:.04em; margin-bottom:26px; font-weight:700;}
+.opts{display:flex; flex-direction:column; gap:12px;}
+.opt{
+  display:block; width:100%; text-align:left; padding:15px 16px;
+  background:var(--card); border:1px solid var(--line); border-radius:8px;
+  font-size:15px; line-height:1.6; font-family:inherit; color:var(--ink);
+  cursor:pointer; letter-spacing:.02em; transition:all .18s ease;
+}
+.opt:active{background:#F1E7D3; border-color:var(--accent);}
+
+/* ===== 结果页 ===== */
+.res-seal{display:block; margin:44px auto 16px; width:70px; height:70px; line-height:1.15;
+  background:var(--accent); color:#F7EBD6; border-radius:6px; font-size:17px; padding:14px 6px;
+  letter-spacing:.1em; text-align:center; box-shadow:0 3px 10px rgba(0,0,0,.18);}
+.res-center{text-align:center; margin-bottom:30px;}
+.res-kicker{font-size:12px; letter-spacing:.28em; color:var(--accent2); margin-bottom:8px;}
+.res-kicker.big{font-size:13px;}
+.res-title{font-size:34px; letter-spacing:.2em; font-weight:700; margin-bottom:6px;}
+.res-en{font-size:12px; letter-spacing:.3em; color:#9a8b72; text-transform:uppercase; margin-bottom:14px; word-break:break-word; line-height:1.8;}
+.res-quote{font-size:15px; color:#5a4a37; line-height:1.9; margin:0 4px 20px;}
+.mbti-tag{display:inline-block; padding:6px 16px; border:1px solid var(--accent); color:var(--accent); border-radius:20px; font-size:13px; letter-spacing:.12em; font-family:inherit; margin-bottom:24px;}
+
+.chart{margin-bottom:34px;}
+.chart-title{font-size:13px; letter-spacing:.2em; color:var(--accent2); margin-bottom:14px; text-align:center;}
+.crow{display:flex; align-items:center; margin-bottom:9px;}
+.crow .cn{width:44px; font-size:13px; color:#6b5a44; letter-spacing:.06em;}
+.crow .cbar{flex:1; height:14px; background:#E9DEC9; border-radius:7px; overflow:hidden; position:relative;}
+.crow .cfill{height:100%; background:var(--accent2); border-radius:7px; width:0; transition:width .6s ease;}
+.crow .cpct{width:40px; text-align:right; font-size:12px; color:#9a8b72;}
+.crow.top .cfill{background:var(--accent);}
+.crow.top .cn{font-weight:700; color:var(--ink);}
+.crow.top .cpct{color:var(--accent); font-weight:700;}
+
+.blk{margin-bottom:30px;}
+.blk h3{font-size:15px; letter-spacing:.16em; color:var(--accent); margin-bottom:10px; display:flex; align-items:center;}
+.blk h3::before{content:''; display:inline-block; width:6px; height:6px; background:var(--accent); border-radius:50%; margin-right:8px;}
+.blk p{font-size:15px; line-height:1.95; color:#4a3b2a;}
+.blk .grid{display:flex; flex-wrap:wrap; gap:8px;}
+.chip{font-size:13px; padding:6px 12px; background:var(--card); border:1px solid var(--line); border-radius:6px; color:#5a4a37; letter-spacing:.04em;}
+
+.actions{margin:8px 0 20px;}
+.tip{text-align:center; font-size:13px; color:#6b5a44; line-height:2; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 18px; margin-bottom:30px;}
+.tip b{color:var(--accent);}
+.disclaimer{font-size:11px; color:#9a8b72; text-align:center; line-height:1.9; margin-top:10px; letter-spacing:.04em;}
+.sharebtn{margin-top:14px;}
+
+/* toast */
+#toast{position:fixed; left:50%; bottom:46px; transform:translateX(-50%) translateY(20px);
+  background:#3B2E22; color:#F6EFE3; padding:10px 22px; border-radius:24px; font-size:13px;
+  opacity:0; transition:all .3s ease; pointer-events:none; z-index:99; letter-spacing:.06em;}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="bg-deco"></div>
+
+<!-- 首页 -->
+<div class="screen on" id="s-home">
+  <div class="cont">
+    <div class="brand">
+      <div class="seal">天干<br>人格</div>
+      <div class="sub">中国人的 MBTI</div>
+      <h1>天干人格</h1>
+      <div class="en">Ten Heavenly Stems · Your Innate Temperament</div>
+    </div>
+    <div class="lead">不用生辰、不用排盘。<br>传统命理里，<b>十天干</b>是刻在出生时辰里的原生性格——<br>但多数人算不明白年月日时。<br><br>这套题，让你用 <b>16 道情境</b>，<br>直接认回自己的那个字。</div>
+    <div class="wuxing">
+      <span><b>木</b> · 理想直觉</span>
+      <span><b>火</b> · 感性共情</span>
+      <span><b>土</b> · 务实落地</span>
+      <span><b>金</b> · 理性思辨</span>
+      <span><b>水</b> · 深层洞察</span>
+    </div>
+    <button class="btn" onclick="start()">开始测字</button>
+    <div class="footnote">仅作自我探索与趣味参考 · 无需填写任何隐私信息</div>
+  </div>
+</div>
+
+<!-- 答题页 -->
+<div class="screen" id="s-quiz">
+  <div class="cont">
+    <div class="qtop">
+      <div class="qbar">
+        <span class="idx" id="qidx">1 / 16</span>
+        <div class="qtrack"><div class="qfill" id="qfill"></div></div>
+        <span class="idx">天干</span>
+      </div>
+      <div class="qmeta" id="qmeta"></div>
+      <div class="qtitle" id="qtitle"></div>
+      <div class="opts" id="qopts"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 结果页 -->
+<div class="screen" id="s-res">
+  <div class="cont">
+    <div class="res-seal" id="rseal"></div>
+    <div class="res-center">
+      <div class="res-kicker" id="rkicker"></div>
+      <div class="res-title" id="rtitle"></div>
+      <div class="res-en" id="ren"></div>
+      <div class="res-quote" id="rquote"></div>
+      <div class="mbti-tag" id="rmbti"></div>
+    </div>
+
+    <div class="chart">
+      <div class="chart-title">十 天 干 分 布</div>
+      <div id="chart"></div>
+    </div>
+
+    <div id="blocks"></div>
+
+    <div class="tip" id="rtip"></div>
+
+    <div class="actions">
+      <button class="btn" id="shareBtn">复制结果文案</button>
+      <button class="btn ghost" onclick="restart()">重新测一次</button>
+    </div>
+    <div class="disclaimer">本测试仅作趣味自我探索与传统文化科普，结果不构成任何命理判断。愿你温柔成长，活出自己的节奏。</div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ================= 数据 ================= */
+/* 十天干人格 */
+var G = [
+  {k:'jia',  cn:'甲木', yin:'阳木', en:'JIA WOOD',  w:'木', img:'参天大树，直指云霄',
+   pal:{paper:'#EAF0E4',ink:'#273527',accent:'#2F5A3E',accent2:'#5B7A5B',line:'#BFCBB4',card:'#F4F8EF'},
+   kw:'正直 / 担当 / 开拓 / 主心骨',
+   mbti:'ENTJ · ENFJ', quote:'像一棵向阳的大树，正直向上，天生就是扛事的那一个。',
+   desc:'甲是十干之首，参天的栋梁。你方向明确、有骨架，一群人里常常被推出来拿主意。认准了的路，就一路向上，不轻易弯腰。',
+   adv:['有主见','敢担当','抗压强','格局大'],
+   warn:'有时固执认死理，不懂示弱，习惯一个人硬扛所有压力，容易独自内耗。',
+   dir:'领导决策、创业开拓、项目管理、需要挑大梁的位置',
+   gif:['绿幽灵','白水晶','太阳石'],
+   tip:'挺直腰杆很好，也别忘了偶尔把担子分给别人。'}
+ ,
+  {k:'yi',   cn:'乙木', yin:'阴木', en:'YI WOOD',  w:'木', img:'藤萝花草，柔韧向上',
+   pal:{paper:'#EDF3E6',ink:'#31422A',accent:'#4A7A4A',accent2:'#7A9B6B',line:'#C4D3B8',card:'#F6FAF0'},
+   kw:'柔韧 / 共情 / 借力 / 治愈',
+   mbti:'INFP · ISFP', quote:'像柔韧的藤蔓，绕得了弯，也照样爬得到高处。',
+   desc:'乙是花草藤蔓，柔软却有极强的韧劲。你不硬碰，绕得开，照样往上长。心思细腻，最懂照顾旁人的情绪，共情力是天赋。',
+   adv:['适应力强','共情顶尖','多才多艺','会变通'],
+   warn:'不懂拒绝，习惯委屈自己成全别人，内心戏多，容易陷入精神内耗。',
+   dir:'艺术创作、关系经营、疗愈陪伴、需要细腻感知的事',
+   gif:['粉晶','橄榄石','月光石'],
+   tip:'柔韧是天赋，也要记得先把自己的根扎稳。'}
+ ,
+  {k:'bing', cn:'丙火', yin:'阳火', en:'BING FIRE', w:'火', img:'中天烈日，光芒万丈',
+   pal:{paper:'#F7E9E2',ink:'#5A2E22',accent:'#C0392B',accent2:'#D97742',line:'#E5C6B4',card:'#FCF1EA'},
+   kw:'热情 / 感染 / 表达 / 场心',
+   mbti:'ESFP · ESTP', quote:'像正午的太阳，走到哪，就把哪照亮。',
+   desc:'丙是当空的烈日，光芒毫不保留地向外释放。你天生是场子的中心，敢亮相、带得动场面，喜怒都写在脸上，真诚不设防。',
+   adv:['乐观豁达','感染力强','行动力快','真诚大方'],
+   warn:'急性子、三分钟热度，火气来得快去得快，爱面子，受不了当众被否定。',
+   dir:'表达输出、舞台镜头、气氛营造、需要点燃人的事',
+   gif:['红纹石','太阳石','黄水晶'],
+   tip:'耀眼很好，也要记得偶尔把火收一收，留点余温。'}
+ ,
+  {k:'ding', cn:'丁火', yin:'阴火', en:'DING FIRE', w:'火', img:'暗夜烛光，照近不照远',
+   pal:{paper:'#F5E7E0',ink:'#4E2A24',accent:'#B3402E',accent2:'#C67B4A',line:'#E0C4B4',card:'#FAF0EA'},
+   kw:'细腻 / 洞察 / 专注 / 温暖',
+   mbti:'INFJ · INFP', quote:'像深夜的烛火，不抢大场面，却在暗处点亮关键的一角。',
+   desc:'丁是灯烛星光，温度集中，照的是近处。你不抢镜头，但别人看不到的路，你往往看得清。一旦投入，就极专注、极深入。',
+   adv:['直觉敏锐','专注深入','洞察力强','温柔坚定'],
+   warn:'敏感多疑，节奏容易被外界打乱，负面情绪习惯独自消化，容易失眠焦虑。',
+   dir:'深度钻研、内容创作、疗愈咨询、需要静心打磨的事',
+   gif:['紫水晶','石榴石','月光石'],
+   tip:'那点微光很珍贵，也要学会给灯芯续上自己的油。'}
+ ,
+  {k:'wu',   cn:'戊土', yin:'阳土', en:'WU EARTH', w:'土', img:'巍峨高山，厚德载物',
+   pal:{paper:'#F3EBDA',ink:'#4A3A22',accent:'#8A6A2F',accent2:'#A88A4A',line:'#D8C6A0',card:'#FAF3E3'},
+   kw:'稳重 / 可靠 / 守信 / 定心',
+   mbti:'ISTJ · ESTJ', quote:'像一座厚实的高山，稳稳地立着，是所有人的定心丸。',
+   desc:'戊是城墙高山，厚重沉稳，承载万物。你信责任、守秩序，脚踏实地不画饼，是亲友最靠得住的后盾。情绪稳定，能扛事。',
+   adv:['踏实靠谱','包容耐造','执行力强','情绪稳定'],
+   warn:'思维固化，不擅长表达柔软情绪，明明关心，嘴上却硬，习惯独自消化压力。',
+   dir:'落地执行、事务统筹、资源管理、需要稳字当头的事',
+   gif:['黄水晶','茶晶','虎眼石'],
+   tip:'靠山也偶尔需要被人靠一靠，别什么都自己扛。'}
+ ,
+  {k:'ji',   cn:'己土', yin:'阴土', en:'JI EARTH', w:'土', img:'田园沃土，滋养万物',
+   pal:{paper:'#F2EADA',ink:'#4A3A26',accent:'#7A6A38',accent2:'#9A8A58',line:'#D6C6A2',card:'#FAF2E4'},
+   kw:'包容 / 滋养 / 细致 / 守护',
+   mbti:'ISFJ · ISFP', quote:'像温润的田园土，默默滋养，让身边的人与事都长得好。',
+   desc:'己是田园沃土，细腻而肥沃。你是天生的照顾者，记得住每个人的喜好，习惯默默付出不求回报，擅长调和细碎的情绪与矛盾。',
+   adv:['细心顾家','包容度高','任劳任怨','会照顾人'],
+   warn:'永远优先顾及别人，习惯讨好，不懂善待自己，付出得不到回馈时独自难过。',
+   dir:'生活服务、协调支持、运营维护、教育陪伴',
+   gif:['月光石','白水晶','黄水晶'],
+   tip:'温柔很好，也别忘了给自己立一条边界。'}
+ ,
+  {k:'geng', cn:'庚金', yin:'阳金', en:'GENG METAL', w:'金', img:'刀剑斧钺，锋芒自成',
+   pal:{paper:'#EEEAE2',ink:'#33302A',accent:'#6B6255',accent2:'#8B8172',line:'#CEC7BA',card:'#F7F4EE'},
+   kw:'果断 / 原则 / 执行 / 利刃',
+   mbti:'ENTP · ESTJ', quote:'像一把开刃的剑，干脆利落，锋芒自成，自有气场。',
+   desc:'庚是矿石刀锋，刚毅果决。你重原则、判断快、敢推进，看不惯虚的，擅长拆逻辑、推翻旧规，做事干净利落不拖泥带水。',
+   adv:['判断快','行动力强','讲原则','效率高'],
+   warn:'有时太硬、不够柔软、容易紧绷，说话直，情绪上头时不肯退半步。',
+   dir:'决策分析、规则管理、项目攻坚、效率执行',
+   gif:['金曜石','白水晶','海蓝宝'],
+   tip:'锋利是优势，也记得保留一点柔软。'}
+ ,
+  {k:'xin',  cn:'辛金', yin:'阴金', en:'XIN METAL', w:'金', img:'珠宝美玉，精雕细琢',
+   pal:{paper:'#F0ECE4',ink:'#3A342C',accent:'#8B6B4A',accent2:'#B08A5E',line:'#D6CCBC',card:'#F8F4EC'},
+   kw:'精致 / 自律 / 完美 / 高标准',
+   mbti:'INTJ · ISTJ', quote:'像被精雕的珠宝，经过打磨，才有温润而锋利的光。',
+   desc:'辛是珠宝美玉，千锤百炼，精致内敛。你对自我和他人都有高标准，审美严苛、心思缜密，认定的事会极致专注地打磨到底。',
+   adv:['自律上进','心思缜密','审美出众','追求极致'],
+   warn:'完美主义带来紧绷，挑剔敏感，容易放大瑕疵，给人高冷难近的距离感。',
+   dir:'设计审美、品质管理、精细工艺、需要深耕打磨的事',
+   gif:['月光石','海蓝宝','白水晶'],
+   tip:'极致很好，也要给"够好"留一个标准，别把自己磨得太累。'}
+ ,
+  {k:'ren',  cn:'壬水', yin:'阳水', en:'REN WATER', w:'水', img:'江河湖海，奔流不息',
+   pal:{paper:'#E7EEF2',ink:'#22343E',accent:'#2F5A78',accent2:'#5B8AA0',line:'#BECCD6',card:'#F2F7FA'},
+   kw:'智慧 / 流动 / 视野 / 适应',
+   mbti:'ENTP · ENFP', quote:'像奔流的大江，包容万物，思维流动，见多识广。',
+   desc:'壬是江河湖海，流动而开阔。你脑洞大、学得快、适应力天花板，能在变化中迅速调整自己，视野往往比别人更宽。',
+   adv:['思维开阔','学习快','沟通敏捷','应变灵活'],
+   warn:'容易分散精力、偶尔想得太多、需要更聚焦，缺乏长久定力。',
+   dir:'策略整合、沟通链接、内容策划、学习研究',
+   gif:['青金石','黑曜石','海蓝宝'],
+   tip:'流动是天赋，也记得把能量收回来，聚成一束。'}
+ ,
+  {k:'gui',  cn:'癸水', yin:'阴水', en:'GUI WATER', w:'水', img:'晨露细雨，润物无声',
+   pal:{paper:'#E6EEF0',ink:'#223238',accent:'#3A6B7A',accent2:'#6B98A5',line:'#BDCDD3',card:'#F1F8F9'},
+   kw:'敏锐 / 灵感 / 共情 / 洞察',
+   mbti:'INFP · INFJ', quote:'像晨露与细流，安静却通透，无声地感知万物的细微。',
+   desc:'癸是晨露细流，安静却通透。你感受力极强，观察细腻，很多情绪与细节往往比别人更早察觉。直觉精准，内心有完整的精神世界。',
+   adv:['直觉敏锐','观察入微','想象力好','表达柔和'],
+   warn:'容易敏感、有时想太多，需要更稳定的内核，遇事习惯封闭自我。',
+   dir:'文字表达、创意灵感、关系支持、细节观察',
+   gif:['紫水晶','月光石','拉长石'],
+   tip:'细腻很珍贵，也要学会先稳住自己。'}
+];
+
+var WMETA = {
+  '木':{d:'理想 · 直觉', c:'#2F5A3E'},
+  '火':{d:'感性 · 共情', c:'#C0392B'},
+  '土':{d:'务实 · 落地', c:'#8A6A2F'},
+  '金':{d:'理性 · 思辨', c:'#6B6255'},
+  '水':{d:'深层 · 洞察', c:'#2F5A78'}
+};
+
+/* ================= 题库 ================= */
+/* v:[木,火,土,金,水] 五行偏移 */
+var Q = [
+ {meta:'面对世界的姿态', q:'一群人聚在一起，你通常最自然的反应是？', o:[
+  {t:'主动张罗，把气氛和方向都带起来', g:'bing', v:[0,2,0,0,0]},
+  {t:'先观察大家的情绪，再决定怎么融入', g:'yi', v:[1,0,0,0,0]},
+  {t:'在角落默默做那个兜底、照顾别人的人', g:'ji', v:[0,0,2,0,0]},
+  {t:'只和聊得来的一两个深入聊，避开寒暄', g:'gui', v:[0,0,0,0,2]}
+ ]},
+ {meta:'做决定的方式', q:'要做一个重要的决定，你更相信？', o:[
+  {t:'把利弊拆清楚，用逻辑和原则拍板', g:'geng', v:[0,0,0,2,0]},
+  {t:'心里那个说不清的直觉，往往最准', g:'ding', v:[0,2,0,0,0]},
+  {t:'稳一点，先看看风险，按经验来', g:'wu', v:[0,0,2,0,0]},
+  {t:'多问几个人，综合意见再走', g:'ren', v:[0,0,0,0,2]}
+ ]},
+ {meta:'你最看重的东西', q:'下面哪一样，最让你有安全感？', o:[
+  {t:'自己立得住、扛得起事', g:'jia', v:[2,0,0,0,0]},
+  {t:'被认可、被看见的那束光', g:'bing', v:[0,2,0,0,0]},
+  {t:'稳定的秩序和确定的结果', g:'wu', v:[0,0,2,0,0]},
+  {t:'把一件事做到极致的好', g:'xin', v:[0,0,0,2,0]}
+ ]},
+ {meta:'面对冲突的态度', q:'遇到分歧和冲突，你的第一反应是？', o:[
+  {t:'正面把道理讲清楚，是非要分明', g:'geng', v:[0,0,0,2,0]},
+  {t:'先退一步，把关系缓和下来再说', g:'yi', v:[2,0,0,0,0]},
+  {t:'绕开锋芒，用别的方式达成目的', g:'ren', v:[0,0,0,0,2]},
+  {t:'先消化自己的情绪，再谈怎么办', g:'gui', v:[0,0,0,0,2]}
+ ]},
+ {meta:'心流时刻', q:'做什么的时候，你最容易进入心流、忘记时间？', o:[
+  {t:'钻研一个细节，把它打磨到完美', g:'xin', v:[0,0,0,2,0]},
+  {t:'沉浸在创作、想象和灵感里', g:'ding', v:[0,2,0,0,0]},
+  {t:'推动一件大事落地，看着它成', g:'jia', v:[2,0,0,0,0]},
+  {t:'照顾和陪伴身边的人，把日子过顺', g:'ji', v:[0,0,2,0,0]}
+ ]},
+ {meta:'面对新事物', q:'一件没接触过的新鲜事摆在面前，你会？', o:[
+  {t:'兴奋，先冲上去试了再说', g:'bing', v:[0,2,0,0,0]},
+  {t:'好奇，想快速摸清它的规律和玩法', g:'ren', v:[0,0,0,0,2]},
+  {t:'先评估风险，稳妥了再动', g:'wu', v:[0,0,2,0,0]},
+  {t:'看它能不能融入我已有的节奏', g:'yi', v:[2,0,0,0,0]}
+ ]},
+ {meta:'你的软肋', q:'下面哪种情况，最容易让你内耗？', o:[
+  {t:'被当众否定，面子上过不去', g:'bing', v:[0,2,0,0,0]},
+  {t:'自己的付出没有被看见、被珍惜', g:'ji', v:[0,0,2,0,0]},
+  {t:'事情没做到自己的标准，心里过不去', g:'xin', v:[0,0,0,2,0]},
+  {t:'说不清的敏感情绪，越想越钻牛角尖', g:'gui', v:[0,0,0,0,2]}
+ ]},
+ {meta:'天然的角色', q:'在朋友或团队里，你更常扮演哪种角色？', o:[
+  {t:'那个拿主意、被推出来带头的人', g:'jia', v:[2,0,0,0,0]},
+  {t:'那个在暗处默默付出、兜底的人', g:'ji', v:[0,0,2,0,0]},
+  {t:'那个一眼看穿问题、点破关键的人', g:'geng', v:[0,0,0,2,0]},
+  {t:'那个安静却总能被信赖、被倾诉的人', g:'gui', v:[0,0,0,0,2]}
+ ]},
+ {meta:'审美取向', q:'下面哪种风格，最贴近你的气质？', o:[
+  {t:'清冷、克制、有秩序的美', g:'xin', v:[0,0,0,2,0]},
+  {t:'温暖、松弛、有人情味的美', g:'yi', v:[2,0,0,0,0]},
+  {t:'明亮、有生命力、往外溢出的美', g:'bing', v:[0,2,0,0,0]},
+  {t:'沉静、深邃、留白有余味的美', g:'gui', v:[0,0,0,0,2]}
+ ]},
+ {meta:'能量来源', q:'累了一天之后，哪种方式最能帮你回血？', o:[
+  {t:'一个人安静待着，把世界关在外面', g:'gui', v:[0,0,0,0,2]},
+  {t:'找信任的人倾诉、被温柔地接住', g:'yi', v:[2,0,0,0,0]},
+  {t:'做点具体的事，把情绪落进手里的活', g:'ji', v:[0,0,2,0,0]},
+  {t:'复盘今天，理清楚逻辑再安心', g:'geng', v:[0,0,0,2,0]}
+ ]},
+ {meta:'对规则的看法', q:'面对一套既有的规则或流程，你的态度是？', o:[
+  {t:'它不合理，就想办法推翻重来', g:'geng', v:[0,0,0,2,0]},
+  {t:'它有用，就踏踏实实把它执行好', g:'wu', v:[0,0,2,0,0]},
+  {t:'不硬碰，绕着走，找到自己的活法', g:'yi', v:[2,0,0,0,0]},
+  {t:'先理解它背后的逻辑，再灵活运用', g:'ren', v:[0,0,0,0,2]}
+ ]},
+ {meta:'理想的自己', q:'你更希望成为一个什么样的人？', o:[
+  {t:'能独当一面、被人信赖的主心骨', g:'jia', v:[2,0,0,0,0]},
+  {t:'能照亮别人、被记住的光', g:'bing', v:[0,2,0,0,0]},
+  {t:'能把日子过稳、把在乎的人照顾好', g:'ji', v:[0,0,2,0,0]},
+  {t:'能把一件事做到极致、被人认可的顶尖', g:'xin', v:[0,0,0,2,0]}
+ ]},
+ {meta:'信息处理', q:'接触一个新信息，你更习惯？', o:[
+  {t:'抓它背后的本质和规律', g:'ren', v:[0,0,0,0,2]},
+  {t:'看它实实在在、能落地的细节', g:'wu', v:[0,0,2,0,0]},
+  {t:'先感受它，用直觉判断合不合适', g:'ding', v:[0,2,0,0,0]},
+  {t:'用一套标准去衡量它够不够好', g:'xin', v:[0,0,0,2,0]}
+ ]},
+ {meta:'关系里的你', q:'在亲密关系里，你更接近哪种状态？', o:[
+  {t:'热烈直白，藏不住喜欢，也藏不住情绪', g:'bing', v:[0,2,0,0,0]},
+  {t:'温柔细腻，把对方照顾得无微不至', g:'yi', v:[2,0,0,0,0]},
+  {t:'踏实稳定，用行动而不是语言去爱', g:'wu', v:[0,0,2,0,0]},
+  {t:'安静深沉，把感情藏在很深的地方', g:'gui', v:[0,0,0,0,2]}
+ ]},
+ {meta:'遇到压力', q:'压力山大的时候，你更容易？', o:[
+  {t:'一个人硬扛，不肯开口求助', g:'jia', v:[2,0,0,0,0]},
+  {t:'情绪上头，来得快去得也快', g:'bing', v:[0,2,0,0,0]},
+  {t:'反复想、反复琢磨，越想越累', g:'ding', v:[0,2,0,0,0]},
+  {t:'沉默，把压力都收进自己心里', g:'gui', v:[0,0,0,0,2]}
+ ]},
+ {meta:'天赋所在', q:'别人最常夸你的一点是？', o:[
+  {t:'你很有想法，能把事情想明白', g:'ren', v:[0,0,0,0,2]},
+  {t:'你很靠谱，交给你就放心', g:'wu', v:[0,0,2,0,0]},
+  {t:'你很有品味，眼光很准', g:'xin', v:[0,0,0,2,0]},
+  {t:'你很有担当，关键时刻顶得住', g:'jia', v:[2,0,0,0,0]}
+ ]}
+];
+
+/* ================= 计分 ================= */
+var cur = 0, ans = [];
+var COUNT = {}, MGSUM = {};
+
+(function initStat(){
+  Q.forEach(function(q){
+    q.o.forEach(function(o){
+      var g = byK(o.g);
+      COUNT[g.k] = (COUNT[g.k]||0) + 1;
+      for(var j=0;j<5;j++){ MGSUM[g.k] = MGSUM[g.k]||[0,0,0,0,0]; MGSUM[g.k][j]+=o.v[j]; }
+    });
+  });
+})();
+
+function byK(k){ for(var i=0;i<G.length;i++) if(G[i].k===k) return G[i]; return null; }
+
+function start(){ cur=0; ans=[]; show('s-quiz'); renderQ(); }
+
+function renderQ(){
+  var q = Q[cur];
+  document.getElementById('qidx').textContent = (cur+1)+' / '+Q.length;
+  document.getElementById('qfill').style.width = ((cur)/Q.length*100)+'%';
+  document.getElementById('qmeta').textContent = q.meta;
+  document.getElementById('qtitle').textContent = q.q;
+  var box = document.getElementById('qopts');
+  box.innerHTML = '';
+  q.o.forEach(function(o,i){
+    var b = document.createElement('button');
+    b.className = 'opt'; b.textContent = o.t;
+    b.onclick = function(){ pick(i); };
+    box.appendChild(b);
+  });
+}
+
+function pick(i){
+  ans[cur] = i;
+  cur++;
+  if(cur >= Q.length){ compute(); }
+  else { renderQ(); }
+}
+
+function compute(){
+  var s = [0,0,0,0,0], n = 0, score = {};
+  ans.forEach(function(ai,i){
+    if(ai<0) return; n++;
+    var o = Q[i].o[ai]; score[o.g] = (score[o.g]||0)+1;
+    for(var j=0;j<5;j++) s[j]+=o.v[j];
+  });
+  /* 五行平均 */
+  var mv = s.map(function(x){ return x/n; });
+  /* 命中率归一（Laplace） */
+  var share = G.map(function(g){ return ((score[g.k]||0)+1)/(COUNT[g.k]+2); });
+  var sum = share.reduce(function(a,b){return a+b;},0);
+  var pct = share.map(function(x){ return Math.round(x/sum*1000)/10; });
+  /* 主导天干 */
+  var bi = 0; for(var i=1;i<G.length;i++) if(pct[i]>pct[bi]) bi=i;
+  render(G[bi], pct, mv);
+}
+
+function render(g, pct, mv){
+  document.body.scrollTop = 0; window.scrollTo(0,0);
+  applyPal(g);
+  /* 印章 + 标题 */
+  document.getElementById('rseal').innerHTML = g.cn.replace(/(.{2})/,'$1<br>').replace(/<br>$/,'');
+  document.getElementById('rkicker').textContent = '五行 · '+g.w+'　'+g.yin;
+  document.getElementById('rtitle').textContent = g.cn;
+  document.getElementById('ren').textContent = g.en;
+  document.getElementById('rquote').textContent = g.quote;
+  document.getElementById('rmbti').textContent = '对标 MBTI　'+g.mbti;
+  /* 分布图 */
+  var idx = G.map(function(x){ return {g:x, p:pct[G.indexOf(x)]}; })
+    .sort(function(a,b){ return b.p-a.p; });
+  var chart = document.getElementById('chart');
+  chart.innerHTML = '';
+  idx.forEach(function(item, rank){
+    var row = document.createElement('div');
+    row.className = 'crow' + (rank===0?' top':'');
+    row.innerHTML = '<span class="cn">'+item.g.cn+'</span>'+
+      '<div class="cbar"><div class="cfill"></div></div>'+
+      '<span class="cpct">'+item.p+'%</span>';
+    chart.appendChild(row);
+    setTimeout(function(){ row.querySelector('.cfill').style.width = item.p+'%'; }, 60);
+  });
+  /* 六模块 */
+  var blocks = document.getElementById('blocks');
+  blocks.innerHTML = '';
+  addBlk(blocks, '气质关键词', '<div class="grid">'+g.kw.split(' / ').map(function(w){return '<span class="chip">'+w+'</span>';}).join('')+'</div>');
+  addBlk(blocks, '人格画像', '<p>'+g.desc+'</p>');
+  addBlk(blocks, '天赋优势', '<div class="grid">'+g.adv.map(function(w){return '<span class="chip">'+w+'</span>';}).join('')+'</div>');
+  addBlk(blocks, '成长提醒', '<p>'+g.warn+'</p>');
+  addBlk(blocks, '适合方向', '<div class="grid">'+g.dir.split('、').map(function(w){return '<span class="chip">'+w+'</span>';}).join('')+'</div>');
+  addBlk(blocks, '本命晶石', '<div class="grid">'+g.gif.map(function(w){return '<span class="chip">'+w+'</span>';}).join('')+'</div>');
+  /* 一句话 */
+  document.getElementById('rtip').innerHTML = '<b>'+g.cn+' · 一句话</b><br>'+g.tip;
+  show('s-res');
+}
+
+function addBlk(host, title, html){
+  var b = document.createElement('div'); b.className='blk';
+  b.innerHTML = '<h3>'+title+'</h3>'+html;
+  host.appendChild(b);
+}
+
+function applyPal(g){
+  var r = document.documentElement.style;
+  r.setProperty('--paper', g.pal.paper);
+  r.setProperty('--ink', g.pal.ink);
+  r.setProperty('--accent', g.pal.accent);
+  r.setProperty('--accent2', g.pal.accent2);
+  r.setProperty('--line', g.pal.line);
+  r.setProperty('--card', g.pal.card);
+}
+
+function restart(){ applyPal(G[0].k?null:G[0]); /* reset neutral */ resetPal(); cur=0; ans=[]; show('s-home'); }
+function resetPal(){
+  var r = document.documentElement.style;
+  r.setProperty('--paper','#F6EFE3'); r.setProperty('--ink','#3B2E22');
+  r.setProperty('--accent','#9E2B25'); r.setProperty('--accent2','#2F5A4E');
+  r.setProperty('--line','#CBB896'); r.setProperty('--card','#FDF8EE');
+}
+
+function show(id){
+  ['s-home','s-quiz','s-res'].forEach(function(s){ document.getElementById(s).classList.remove('on'); });
+  document.getElementById(id).classList.add('on');
+}
+
+/* ================= 复制文案 ================= */
+var SHARE = null;
+function buildShare(g, pct){
+  var top2 = G.map(function(x,i){return {n:x.cn,p:pct[i]};}).sort(function(a,b){return b.p-a.p;}).slice(0,3);
+  var lines = [];
+  lines.push('☯ 天干人格 · 中国人的 MBTI');
+  lines.push('我的本命：'+g.cn+'（'+g.yin+'，'+g.w+'）');
+  lines.push('「'+g.quote+'」');
+  lines.push('');
+  lines.push('气质关键词：'+g.kw);
+  lines.push('天赋优势：'+g.adv.join('、'));
+  lines.push('成长提醒：'+g.warn);
+  lines.push('适合方向：'+g.dir);
+  lines.push('本命晶石：'+g.gif.join('、'));
+  lines.push('');
+  lines.push('前十：'+top2.map(function(x){return x.n+' '+x.p+'%';}).join('　'));
+  lines.push('一句话：'+g.tip);
+  return lines.join('\n');
+}
+document.getElementById('shareBtn').onclick = function(){
+  if(!SHARE) return;
+  copy(SHARE);
+};
+function copy(txt){
+  function done(){ var t=document.getElementById('toast'); t.textContent='已复制，去发笔记吧'; t.classList.add('show'); setTimeout(function(){t.classList.remove('show');},1800); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); done();
+  }
+}
+
+/* ================= 预览钩子 ================= */
+var h = decodeURIComponent(location.hash.replace('#',''));
+if(h==='quiz'){ show('s-quiz'); start(); }
+else if(G.some(function(g){return g.k===h;})){
+  var g0 = byK(h);
+  var fake = G.map(function(){return 0;});
+  fake[G.indexOf(g0)] = 100;
+  var pct2 = G.map(function(x,i){ return i===G.indexOf(g0)?40 : 60/(G.length-1); });
+  render(g0, pct2, [0,0,0,0,0]);
+}
+</script>
+</body>
+</html>
