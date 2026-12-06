@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>恋爱年龄差测验｜测出你的年上、年下感</title>
+<style>
+:root{
+  --paper:#FFF7FA;          /* 粉白底 */
+  --paper2:#FFF0F5;
+  --ink:#5C3A4D;            /* 深粉灰 */
+  --ink2:#B08A9E;           /* 浅粉灰 */
+  --accent:#F06292;         /* 主粉 */
+  --accent-deep:#E0336B;
+  --accent-soft:#FFD6E5;
+  --line:#F6D9E6;
+  --card:#FFFFFF;
+  --wt:400;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;overflow-x:hidden;}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+  background:var(--paper);color:var(--ink);font-weight:var(--wt);
+  min-height:100vh;line-height:1.7;letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 22px;}
+.screen{display:none;min-height:100vh;}
+.screen.on{display:block;}
+
+/* ===== 首页 ===== */
+.hero{padding:52px 0 30px;text-align:center;}
+.hero .kicker{display:inline-block;font-size:11px;letter-spacing:.28em;color:var(--accent);text-transform:uppercase;margin-bottom:18px;}
+.hero h1{font-size:30px;line-height:1.35;font-weight:700;letter-spacing:.02em;color:var(--ink);}
+.hero .en{font-size:12px;letter-spacing:.3em;color:var(--ink2);text-transform:uppercase;margin-top:14px;}
+.hero .sub{margin-top:26px;font-size:15px;color:var(--ink2);line-height:1.8;}
+.start-btn{
+  display:block;margin:40px auto 12px;padding:16px 0;width:100%;max-width:340px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;
+  border:none;border-radius:40px;font-size:17px;font-weight:600;letter-spacing:.08em;
+  cursor:pointer;box-shadow:0 8px 20px rgba(240,98,146,.28);transition:transform .12s;
+}
+.start-btn:active{transform:scale(.97);}
+.meta{font-size:12px;color:var(--ink2);text-align:center;margin-top:6px;letter-spacing:.06em;}
+
+/* 六个面向 */
+.dims{padding:34px 0 40px;}
+.dims h2{font-size:17px;text-align:center;font-weight:700;margin-bottom:6px;}
+.dims .hint{font-size:12px;color:var(--ink2);text-align:center;margin-bottom:22px;}
+.dim-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.dim{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;}
+.dim .no{font-size:11px;color:var(--accent);font-weight:700;margin-bottom:6px;}
+.dim .nm{font-size:15px;font-weight:700;margin-bottom:4px;}
+.dim .ds{font-size:12px;color:var(--ink2);line-height:1.6;}
+
+/* ===== 答题页 ===== */
+.quiz-head{padding:30px 0 8px;display:flex;align-items:center;justify-content:space-between;}
+.qnum{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.08em;}
+.qprog{flex:1;height:6px;background:var(--paper2);border-radius:3px;margin:0 16px;overflow:hidden;}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-deep));border-radius:3px;transition:width .25s;width:0;}
+.qtotal{font-size:13px;color:var(--ink2);}
+.quiz-body{padding:28px 0 40px;}
+.qtext{font-size:20px;font-weight:700;line-height:1.55;margin-bottom:30px;letter-spacing:.01em;}
+.opt{
+  display:block;width:100%;text-align:left;padding:16px 18px;margin-bottom:14px;
+  background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+  font-size:15px;line-height:1.6;color:var(--ink);cursor:pointer;transition:all .15s;
+}
+.opt:active{transform:scale(.98);}
+.opt:hover{border-color:var(--accent);}
+.opt .tag{display:inline-block;font-size:11px;color:var(--accent);letter-spacing:.06em;margin-bottom:4px;}
+
+/* ===== 结果页 ===== */
+.res-hero{padding:46px 0 20px;text-align:center;}
+.res-seal{
+  width:92px;height:92px;margin:0 auto 22px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  box-shadow:0 10px 26px rgba(240,98,146,.32);
+}
+.res-seal .age{font-size:34px;font-weight:800;line-height:1;}
+.res-seal .age-label{font-size:10px;letter-spacing:.14em;margin-top:4px;opacity:.9;}
+.res-kicker{font-size:12px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:10px;}
+.res-title{font-size:26px;font-weight:800;line-height:1.35;}
+.res-type{display:inline-block;margin-top:14px;padding:6px 18px;background:var(--accent-soft);color:var(--accent-deep);border-radius:20px;font-size:13px;font-weight:600;letter-spacing:.06em;}
+.res-desc{margin-top:22px;font-size:15px;color:var(--ink2);line-height:1.9;text-align:left;}
+
+/* 六维图 */
+.radar-wrap{padding:30px 0;}
+.radar-wrap h3{font-size:16px;text-align:center;font-weight:700;margin-bottom:20px;}
+.radar-box{max-width:360px;margin:0 auto;}
+.radar-box svg{width:100%;height:auto;display:block;}
+.dim-legend{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:18px;}
+.dim-legend .li{font-size:11px;color:var(--ink2);text-align:center;padding:6px 4px;background:var(--paper2);border-radius:10px;}
+.dim-legend .li b{display:block;color:var(--ink);font-size:12px;margin-bottom:2px;}
+
+/* 副型 */
+.subtype{padding:8px 0 30px;}
+.subtype h3{font-size:16px;text-align:center;font-weight:700;margin-bottom:14px;}
+.subtype .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;}
+.subtype .card .nm{font-size:16px;font-weight:700;margin-bottom:6px;color:var(--accent-deep);}
+.subtype .card .ds{font-size:14px;color:var(--ink2);line-height:1.8;}
+
+/* 分享按钮 */
+.share-bar{padding:0 0 40px;text-align:center;}
+.share-btn{
+  display:inline-block;padding:14px 40px;background:linear-gradient(135deg,var(--accent),var(--accent-deep));
+  color:#fff;border:none;border-radius:40px;font-size:15px;font-weight:600;letter-spacing:.06em;
+  cursor:pointer;box-shadow:0 8px 20px rgba(240,98,146,.26);margin:0 6px 12px;
+}
+.share-btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none;}
+.share-hint{font-size:11px;color:var(--ink2);margin-top:8px;}
+
+/* 关于/FAQ 区块 */
+.about{padding:10px 0 40px;}
+.about h2{font-size:17px;font-weight:700;margin-bottom:14px;text-align:center;}
+.about p{font-size:14px;color:var(--ink2);line-height:1.9;margin-bottom:12px;}
+.faq-item{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;background:var(--card);}
+.faq-q{padding:14px 16px;font-size:14px;font-weight:600;cursor:pointer;position:relative;}
+.faq-q::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:18px;}
+.faq-item.open .faq-q::after{content:"−";}
+.faq-a{display:none;padding:0 16px 14px;font-size:13px;color:var(--ink2);line-height:1.8;}
+.faq-item.open .faq-a{display:block;}
+
+.footer{padding:20px 0 34px;text-align:center;font-size:11px;color:var(--ink2);letter-spacing:.06em;}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:48px;transform:translateX(-50%) translateY(20px);background:rgba(92,58,77,.92);color:#fff;padding:11px 22px;border-radius:24px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;white-space:nowrap;}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 首页 ===== -->
+  <section class="screen on" id="s-home">
+    <div class="hero">
+      <div class="kicker">Love Age Test</div>
+      <h1>谈恋爱的你<br>看起来像比另一半大几岁？</h1>
+      <div class="en">恋爱年龄差测验 · 24 题</div>
+      <div class="sub">24 个恋爱情境，测出你在亲密关系里，是习惯照顾、带领对方，还是自在地被照顾、撒娇——你的「恋爱年龄感」。</div>
+      <button class="start-btn" onclick="start()">开始测验</button>
+      <div class="meta">24 题 · 约 3–5 分钟</div>
+    </div>
+
+    <div class="dims">
+      <h2>测验量的六个面向</h2>
+      <div class="hint">每一题的选项，都会落在下面这六个面向上</div>
+      <div class="dim-grid">
+        <div class="dim"><div class="no">01</div><div class="nm">照顾感</div><div class="ds">恋爱中，你有多自然地进入照顾者的位置？</div></div>
+        <div class="dim"><div class="no">02</div><div class="nm">主导感</div><div class="ds">当关系需要有人推进时，你是不是那个人？</div></div>
+        <div class="dim"><div class="no">03</div><div class="nm">情绪承接</div><div class="ds">对方情绪不好时，你更像接住的人，还是被接住的人？</div></div>
+        <div class="dim"><div class="no">04</div><div class="nm">撒娇依赖</div><div class="ds">你有多喜欢被照顾、被回应、被陪着？</div></div>
+        <div class="dim"><div class="no">05</div><div class="nm">关系责任</div><div class="ds">遇到问题时，你会说「我来处理」还是「希望对方先处理」？</div></div>
+        <div class="dim"><div class="no">06</div><div class="nm">恋爱少年感</div><div class="ds">恋爱会不会让你变得爱玩闹、爱讲废话、有小情绪？</div></div>
+      </div>
+    </div>
+
+    <div class="footer">恋爱年龄感 ≠ 实际年龄 · 与成熟度无关</div>
+  </section>
+
+  <!-- ===== 答题页 ===== -->
+  <section class="screen" id="s-quiz">
+    <div class="quiz-head">
+      <div class="qnum" id="qnum"></div>
+      <div class="qprog"><i id="qbar"></i></div>
+      <div class="qtotal" id="qtotal"></div>
+    </div>
+    <div class="quiz-body">
+      <div class="qtext" id="qtext"></div>
+      <div id="qopts"></div>
+    </div>
+  </section>
+
+  <!-- ===== 结果页 ===== -->
+  <section class="screen" id="s-res">
+    <div class="res-hero">
+      <div class="res-seal"><div class="age" id="rage">+3</div><div class="age-label">恋爱年龄差</div></div>
+      <div class="res-kicker" id="rkicker"></div>
+      <div class="res-title" id="rtitle"></div>
+      <div class="res-type" id="rtype"></div>
+      <div class="res-desc" id="rdesc"></div>
+    </div>
+
+    <div class="radar-wrap">
+      <h3>你的六个面向</h3>
+      <div class="radar-box" id="radar"></div>
+      <div class="dim-legend" id="dlegend"></div>
+    </div>
+
+    <div class="subtype">
+      <h3>你的副型</h3>
+      <div class="card" id="subtype-card"></div>
+    </div>
+
+    <div class="share-bar">
+      <button class="share-btn" onclick="copyLink()">复制结果链接</button>
+      <button class="share-btn ghost" onclick="reset()">再测一次</button>
+      <div class="share-hint">结果已存在这条链接里，发给另一半，看看你们之间的角色差</div>
+    </div>
+
+    <div class="about">
+      <h2>关于这个测验</h2>
+      <p>恋爱年龄感，是你在亲密关系里的相处角色：比较常照顾、带领对方，或自在地被照顾、撒娇。它跟你的实际年龄、心理年龄、成熟度都无关。</p>
+      <p>同一个人换了对象，往往就换了一副样子。这个测验想问的是：<b>在你喜欢的人面前，你会自然变成什么样子。</b></p>
+      <div class="faq-item"><div class="faq-q" onclick="this.parentNode.classList.toggle('open')">它在测什么？</div><div class="faq-a">测你在关系里习惯站在哪个位置：照顾、做决定、接住情绪，还是被照顾、撒娇、闹着玩。结果是一个 −8 到 +8 岁的恋爱年龄差，加 12 种主型里的一种。</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="this.parentNode.classList.toggle('open')">有几题？要多久？</div><div class="faq-a">一共 24 题情境题，约 3–5 分钟。每个人拿到的题都一样。</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="this.parentNode.classList.toggle('open')">要想著谁作答？</div><div class="faq-a">开始前想清楚你想了解的那段关系：现任、暧昧对象、喜欢的人、前任，或单纯测自己。同一个人想不同对象作答，结果常常不一样。</div></div>
+    </div>
+
+    <div class="footer">恋爱年龄差测验 · 结果可分享</div>
+  </section>
+
+</div>
+<div id="toast"></div>
+
+<script>
+/* ================= 数据结构 ================= */
+/* 六个面向 */
+var DIMS = [
+  {k:'care',   n:'照顾感',   lo:'被照顾', hi:'照顾人'},
+  {k:'lead',   n:'主导感',   lo:'跟随',   hi:'主导'},
+  {k:'hold',   n:'情绪承接', lo:'被接住', hi:'接住人'},
+  {k:'clingy', n:'撒娇依赖', lo:'独立',   hi:'依赖'},
+  {k:'duty',   n:'关系责任', lo:'交给对方', hi:'我来处理'},
+  {k:'play',   n:'恋爱少年感', lo:'沉稳',  hi:'爱闹'}
+];
+
+/* 12 主型：档位(older/same/younger) × 风格(care/clingy/lead/play) */
+var TYPES = {
+  'older-care':   {n:'把你养得很好的年上型', tag:'年上 · 照顾型', desc:'你习惯把喜欢的人照顾得很好。安排行程、记得对方的喜好、在对方开口前就把事做好。你享受的是「被需要」的感觉，也容易把照顾当成表达爱的方式。'},
+  'older-clingy': {n:'外冷内黏的年上型', tag:'年上 · 黏人型', desc:'你看起来成熟稳重、不怎么主动，其实心里很黏。你嘴上说「都行」，实际很在意对方有没有找你；越喜欢，越会藏著那股想撒娇的劲。'},
+  'older-lead':   {n:'说走就走的年上型', tag:'年上 · 主导型', desc:'你习惯做决定、带节奏。去哪、吃什么、下一步怎么走，你心里都有数，也乐于把关系往前进的方向推。你的可靠，本身就是吸引力。'},
+  'older-play':   {n:'嘴硬心软的年上型', tag:'年上 · 玩闹型', desc:'你表面爱逗人、爱抬杠，其实心很软。你在关系里看起来强势又爱闹，可一旦对方需要，你会第一个站出来扛。'},
+  'same-care':    {n:'互相照顾的队友型', tag:'同龄 · 照顾型', desc:'你把恋爱过成搭档。你照顾对方，也接受对方的照顾，讲究的是「两个人一起把日子过好」。'},
+  'same-clingy':  {n:'黏在一起的同龄型', tag:'同龄 · 黏人型', desc:'你喜欢两个人黏在一起，做什么都要一起。你享受亲密无间的状态，也习惯把对方放进生活的每个角落。'},
+  'same-lead':    {n:'有话直说的队友型', tag:'同龄 · 主导型', desc:'你习惯有话直说、有事一起商量。你不是要压过对方，而是享受两个人平等地一起拿主意、一起往前走。'},
+  'same-play':    {n:'一起耍笨的同龄型', tag:'同龄 · 玩闹型', desc:'你在恋爱里会变成爱玩闹的样子，跟对方一起讲废话、一起犯傻。快乐对你是关系里很重要的一块。'},
+  'younger-care': {n:'被低估的年下型', tag:'年下 · 照顾型', desc:'你看起来年纪轻、需要被照顾，其实很会照顾人。你用心记住细节，也愿意为对方付出，只是容易被别人低估。'},
+  'younger-clingy':{n:'超会讨抱的年下型', tag:'年下 · 黏人型', desc:'你毫不掩饰想被照顾、被回应的需求。你喜欢撒娇、讨抱，也享受被喜欢的人捧在手心的感觉。'},
+  'younger-lead': {n:'有主见的年下型', tag:'年下 · 主导型', desc:'你虽然看起来年轻、软萌，其实很有主见。你有自己的想法和坚持，也会在关键时刻站出来把事推进。'},
+  'younger-play': {n:'一谈恋愛就变小孩型', tag:'年下 · 玩闹型', desc:'你一谈恋爱就回到小孩状态：爱闹、爱讲废话、有小情绪，也想被哄、被宠。这是你最放松、也最真实的样子。'}
+};
+
+/* 15 种副型（6 维度两两组合，取主型之外最强的两个维度） */
+var SUBTYPES = {
+  'care-lead':   {n:'照顾型的领队', d:'你既愿意照顾对方，又习惯拿主意。在关系里你是那个既当爹又当妈的可靠角色。'},
+  'care-hold':   {n:'会接情绪的照顾者', d:'你不只会做事，还会接住对方的情绪。对方低落时，你是那个能让人安心的人。'},
+  'care-clingy': {n:'想被需要的照顾者', d:'你付出很多，其实也渴望被需要、被回应。照顾与被需要，是你安全感的来源。'},
+  'care-duty':   {n:'扛事的守护者', d:'你把「我来处理」挂在嘴边，习惯把责任揽到自己身上。可靠，但也要记得被照顾。'},
+  'care-play':   {n:'温柔的玩伴', d:'你照顾人，也用玩闹拉近距离。跟你在一起，是既安心又有趣的。'},
+  'lead-hold':   {n:'稳得住的主心骨', d:'你能做决定，也能接情绪。关系里有你在，方向感和安全感都有了。'},
+  'lead-clingy': {n:'又强又黏的矛盾体', d:'你对外强势主导，对内却想黏著对方。这种反差，是很多人喜欢你的原因。'},
+  'lead-duty':   {n:'负责的掌舵者', d:'你习惯带领、也习惯负责。你是关系里那个让人放心往前的人。'},
+  'lead-play':   {n:'会带节奏的玩伴', d:'你爱玩，也爱主导玩什么。跟你在一起，永远不会无聊。'},
+  'hold-clingy': {n:'需要被接住的柔软', d:'你情绪细腻，也需要被接住。你喜欢对方懂你、哄你、把你放在心上。'},
+  'hold-duty':   {n:'懂事又敏感的人', d:'你习惯照顾别人的感受，也把关系责任看得很重。体贴，但容易累。'},
+  'hold-play':   {n:'情绪外露的开心果', d:'你情绪写在脸上，开心就闹、难过就想被哄。真性情，也招人疼。'},
+  'clingy-duty': {n:'黏人的可靠派', d:'你黏人，但关键时候很靠得住。你在依赖与担当之间，拿捏得刚刚好。'},
+  'clingy-play': {n:'撒娇大王', d:'你爱撒娇、爱讨抱、爱闹。你享受被宠，也把关系过得很甜。'},
+  'duty-play':   {n:'边玩边扛的人', d:'你爱玩闹，但该扛的时候绝不躲。跟你在一起，轻松又有安全感。'}
+};
+
+/* ================= 题库：24 题，每题 4 选项 ================= */
+/* 每选项 v: 6 维坐标，落在 -1(年下感) ~ +1(年上感) */
+var Q = [
+  {q:'约会去哪，通常是谁决定？', o:[
+    {t:'我提议，对方附和就行', v:[0.3,0.8,0.1,0.1,0.7,-0.2]},
+    {t:'都行，看对方想干嘛', v:[-0.5,-0.6,0.0,0.4,-0.4,0.1]},
+    {t:'两个人一起商量', v:[0.0,0.1,0.1,0.0,0.1,0.2]},
+    {t:'我说想去的，再撒娇让他陪我', v:[-0.3,-0.2,0.0,0.8,-0.2,0.5]}
+  ]},
+  {q:'对方心情不好时，你会？', o:[
+    {t:'安静听他说，再想怎么帮他', v:[0.7,0.2,0.9,-0.1,0.4,-0.2]},
+    {t:'我也跟着慌，想让他来哄我', v:[-0.5,-0.4,-0.7,0.6,-0.4,0.2]},
+    {t:'带他出去散心，转移注意力', v:[0.5,0.6,0.5,0.0,0.5,0.4]},
+    {t:'讲点废话逗他笑', v:[-0.1,0.0,0.2,0.2,0.0,0.8]}
+  ]},
+  {q:'你更喜欢哪种相处状态？', o:[
+    {t:'把对方照顾得妥妥的', v:[0.8,0.3,0.5,-0.3,0.6,-0.3]},
+    {t:'被对方宠著、护著', v:[-0.6,-0.5,-0.5,0.8,-0.5,0.4]},
+    {t:'两个人各忙各的，再一起分享', v:[0.0,-0.1,-0.1,-0.5,0.0,0.0]},
+    {t:'天天黏在一起、打打闹闹', v:[-0.1,-0.2,-0.1,0.6,0.0,0.7]}
+  ]},
+  {q:'对方说「我们聊聊」，你的第一反应？', o:[
+    {t:'好，我准备好了听你说', v:[0.5,0.3,0.7,0.0,0.3,-0.3]},
+    {t:'（心里咯噔）是不是我哪里做得不好', v:[-0.4,-0.3,-0.5,0.5,-0.3,0.1]},
+    {t:'行，有什么问题一起解决', v:[0.2,0.5,0.3,0.0,0.5,-0.1]},
+    {t:'先撒个娇，看能不能混过去', v:[-0.3,-0.4,-0.2,0.7,-0.4,0.6]}
+  ]},
+  {q:'出门在外，你更像？', o:[
+    {t:'我来看地图、订票、安排一切', v:[0.6,0.9,0.1,-0.2,0.8,-0.3]},
+    {t:'我就负责开开心心跟着走', v:[-0.6,-0.7,-0.1,0.6,-0.6,0.4]},
+    {t:'分工，我管钱他管路', v:[0.1,0.2,0.0,-0.1,0.2,0.0]},
+    {t:'走到哪算哪，开心最重要', v:[-0.2,-0.1,0.0,0.1,-0.1,0.6]}
+  ]},
+  {q:'对方生病了，你会？', o:[
+    {t:'放下手头的事去照顾他', v:[0.9,0.4,0.6,-0.4,0.7,-0.4]},
+    {t:'嘴上骂他不好好照顾自己，手上照顾著', v:[0.5,0.2,0.3,0.1,0.4,0.4]},
+    {t:'心疼，恨不得替他病', v:[-0.3,-0.3,-0.1,0.6,-0.1,0.1]},
+    {t:'催他吃药，然后陪著他', v:[0.4,0.3,0.4,0.0,0.4,-0.1]}
+  ]},
+  {q:'你希望对方怎么称呼你？', o:[
+    {t:'叫我宝贝、乖乖这种', v:[-0.3,-0.2,-0.2,0.8,-0.2,0.5]},
+    {t:'直接叫名字就挺好', v:[0.0,0.0,0.0,-0.3,0.0,-0.2]},
+    {t:'他叫什么都行，我叫他比较重要', v:[0.4,0.2,0.3,-0.1,0.2,0.0]},
+    {t:'叫对方宝宝、小朋友这种', v:[0.3,0.1,0.2,0.0,0.1,0.6]}
+  ]},
+  {q:'两个人吵架，通常？', o:[
+    {t:'我先冷静下来，再找他谈', v:[0.4,0.5,0.5,-0.1,0.4,-0.3]},
+    {t:'我容易先委屈，等他来哄', v:[-0.5,-0.5,-0.6,0.7,-0.5,0.3]},
+    {t:'谁错谁先低头，讲道理', v:[0.1,0.2,0.0,-0.2,0.3,-0.2]},
+    {t:'吵完转头就忘了，去逗他', v:[-0.1,0.0,0.0,0.2,0.0,0.7]}
+  ]},
+  {q:'你更常对对方说的是？', o:[
+    {t:'你想吃什么？我帮你弄', v:[0.7,0.2,0.5,-0.2,0.5,-0.2]},
+    {t:'你要陪我、你要哄我', v:[-0.5,-0.4,-0.4,0.8,-0.3,0.4]},
+    {t:'今天过得怎么样？', v:[0.1,0.1,0.3,0.0,0.1,0.0]},
+    {t:'哈哈哈哈哈你好烦', v:[-0.1,-0.1,0.0,0.3,0.0,0.9]}
+  ]},
+  {q:'对方送你礼物，你的反应？', o:[
+    {t:'开心，但也惦记著要还他一份更好的', v:[0.5,0.2,0.3,-0.3,0.4,-0.1]},
+    {t:'开心到飞起，恨不得昭告天下', v:[-0.2,-0.2,-0.1,0.6,-0.1,0.7]},
+    {t:'谢谢，但嘴上要说「乱花钱」', v:[0.4,0.3,0.2,0.0,0.3,0.4]},
+    {t:'我更享受给他准备惊喜的过程', v:[0.6,0.3,0.4,-0.4,0.4,-0.2]}
+  ]},
+  {q:'在朋友面前提到对方，你更像？', o:[
+    {t:'「他啊，可省心了」', v:[0.5,0.3,0.3,-0.3,0.4,-0.2]},
+    {t:'「我家那位把我宠上天」', v:[-0.5,-0.4,-0.3,0.7,-0.4,0.4]},
+    {t:'「我们俩处得像兄弟/姐妹」', v:[0.0,0.0,-0.1,-0.3,0.0,0.3]},
+    {t:'「他超可爱，天天逗我」', v:[-0.1,-0.1,0.0,0.3,0.0,0.8]}
+  ]},
+  {q:'遇到难办的事，你倾向？', o:[
+    {t:'我自己先想办法解决', v:[0.5,0.8,0.2,-0.4,0.9,-0.4]},
+    {t:'第一时间找对方求助、撒娇', v:[-0.6,-0.6,-0.3,0.8,-0.6,0.3]},
+    {t:'跟对方商量一起弄', v:[0.1,0.1,0.2,0.0,0.3,0.0]},
+    {t:'先烦一下，再说', v:[-0.2,-0.2,-0.1,0.3,-0.2,0.5]}
+  ]},
+  {q:'对方加班很晚回来，你？', o:[
+    {t:'留盏灯，热著饭等他', v:[0.8,0.2,0.5,-0.3,0.5,-0.3]},
+    {t:'不开心，要他补偿我、陪陪我', v:[-0.5,-0.4,-0.4,0.8,-0.3,0.4]},
+    {t:'自己先睡了，明早再聊', v:[0.0,-0.1,-0.2,-0.5,0.0,-0.3]},
+    {t:'拉著他跟我讲今天发生的事', v:[-0.1,0.0,0.1,0.4,0.0,0.5]}
+  ]},
+  {q:'你更喜欢两个人在一起做什么？', o:[
+    {t:'我下厨，做他爱吃的东西', v:[0.7,0.2,0.4,-0.2,0.5,-0.1]},
+    {t:'窝在一起，什么都不干也开心', v:[0.0,-0.1,-0.1,0.5,0.0,0.2]},
+    {t:'一起旅行、一起体验新东西', v:[0.1,0.3,0.1,-0.1,0.1,0.4]},
+    {t:'他陪我打游戏、陪我闹', v:[-0.2,-0.1,0.0,0.5,0.0,0.8]}
+  ]},
+  {q:'对方夸你，你通常？', o:[
+    {t:'心里高兴，嘴上说「少来」', v:[0.3,0.2,0.2,0.0,0.2,0.4]},
+    {t:'超级开心，还想让他多夸两句', v:[-0.3,-0.2,-0.1,0.7,-0.1,0.6]},
+    {t:'认真道谢，也夸回去', v:[0.2,0.1,0.3,0.0,0.1,0.0]},
+    {t:'反问他「你是不是做错什么事了」', v:[0.4,0.4,0.1,-0.1,0.3,0.5]}
+  ]},
+  {q:'在关系里，你更像哪个角色？', o:[
+    {t:'照顾人的那一个', v:[0.8,0.3,0.5,-0.5,0.6,-0.3]},
+    {t:'被照顾的那一个', v:[-0.7,-0.5,-0.5,0.8,-0.5,0.3]},
+    {t:'互相照顾、互相扶持', v:[0.0,0.0,0.1,-0.1,0.1,0.0]},
+    {t:'一起玩、一起闹的玩伴', v:[-0.1,-0.1,0.0,0.2,0.0,0.7]}
+  ]},
+  {q:'对方在朋友圈晒你，你？', o:[
+    {t:'嘴上嫌他，心里甜', v:[0.2,0.1,0.1,0.2,0.1,0.4]},
+    {t:'高兴，也赶紧晒回去', v:[0.0,0.1,0.1,0.3,0.1,0.3]},
+    {t:'我更爱晒他，把他夸上天', v:[0.5,0.3,0.4,-0.1,0.3,0.1]},
+    {t:'让他别太张扬，低调点', v:[0.3,0.4,0.1,-0.3,0.3,-0.3]}
+  ]},
+  {q:'深夜突然想对方了，你会？', o:[
+    {t:'发消息问他睡了没', v:[0.1,0.2,0.2,0.3,0.1,0.2]},
+    {t:'直接打电话，撒娇说想他', v:[-0.4,-0.3,-0.2,0.8,-0.2,0.5]},
+    {t:'憋著，不想显得太黏', v:[0.2,0.1,-0.2,-0.5,0.1,-0.3]},
+    {t:'把想说的话写给他，等他回', v:[0.2,0.1,0.3,0.2,0.2,0.0]}
+  ]},
+  {q:'对方说「随你」，你？', o:[
+    {t:'那我来安排，交给我', v:[0.4,0.8,0.1,-0.2,0.7,-0.1]},
+    {t:'不要嘛，你陪我一起选', v:[-0.3,-0.4,-0.1,0.7,-0.3,0.4]},
+    {t:'那我们就都想想，再对答案', v:[0.0,0.2,0.1,0.0,0.2,0.2]},
+    {t:'你定啦，别让我费脑子', v:[-0.5,-0.6,0.0,0.4,-0.5,0.2]}
+  ]},
+  {q:'你理想中的恋爱是？', o:[
+    {t:'把对方照顾得很好，看 ta 幸福', v:[0.7,0.3,0.5,-0.4,0.6,-0.2]},
+    {t:'被无条件宠著、护著', v:[-0.6,-0.5,-0.4,0.9,-0.5,0.4]},
+    {t:'势均力敌，一起成长', v:[0.1,0.2,0.1,-0.3,0.2,0.0]},
+    {t:'每天开心，像两个小孩', v:[-0.1,-0.1,0.0,0.4,0.0,0.8]}
+  ]},
+  {q:'对方做错事，你会？', o:[
+    {t:'指出来，但也帮他想办法补救', v:[0.5,0.5,0.4,-0.1,0.6,-0.2]},
+    {t:'先委屈，等他来认错哄我', v:[-0.4,-0.4,-0.5,0.7,-0.4,0.3]},
+    {t:'算了，小事别计较', v:[0.1,0.0,-0.2,-0.3,0.0,-0.1]},
+    {t:'气一下，然后被他逗笑', v:[-0.1,-0.1,0.0,0.4,0.0,0.7]}
+  ]},
+  {q:'你最享受的瞬间是？', o:[
+    {t:'看到对方因为我而开心', v:[0.7,0.2,0.5,-0.4,0.5,-0.1]},
+    {t:'被对方小心翼翼地放在心上', v:[-0.5,-0.4,-0.4,0.8,-0.4,0.2]},
+    {t:'两个人安静地待在一起', v:[0.0,0.0,0.1,-0.2,0.0,-0.2]},
+    {t:'一起笑得停不下来', v:[-0.1,0.0,0.0,0.3,0.0,0.8]}
+  ]},
+  {q:'分开时，你更常？', o:[
+    {t:'叮嘱对方照顾好自己', v:[0.7,0.2,0.4,-0.3,0.5,-0.2]},
+    {t:'撒娇不想让他走', v:[-0.4,-0.3,-0.2,0.8,-0.2,0.5]},
+    {t:'各忙各的，有空再聊', v:[0.0,-0.1,-0.2,-0.5,0.0,-0.2]},
+    {t:'约好下次见面要干嘛', v:[0.1,0.3,0.1,0.1,0.2,0.4]}
+  ]},
+  {q:'最后一句真心话，你更像？', o:[
+    {t:'「有我呢，别怕」', v:[0.8,0.5,0.6,-0.5,0.8,-0.4]},
+    {t:'「你要一直宠我呀」', v:[-0.6,-0.5,-0.4,0.9,-0.5,0.4]},
+    {t:'「我们一起走下去」', v:[0.1,0.2,0.2,-0.1,0.3,0.0]},
+    {t:'「跟你在一起好开心」', v:[-0.1,0.0,0.0,0.4,0.0,0.7]}
+  ]}
+];
+
+/* ================= 计分 ================= */
+var ans = [];        // 每题选项下标
+var result = null;   // 计算结果
+
+function start(){
+  ans = [];
+  result = null;
+  cur = 0;
+  renderQ();
+  show('s-quiz');
+}
+
+var cur = 0;
+function renderQ(){
+  var q = Q[cur];
+  document.getElementById('qnum').textContent = '第 ' + (cur+1) + ' 题';
+  document.getElementById('qtotal').textContent = (cur+1) + ' / ' + Q.length;
+  document.getElementById('qbar').style.width = ((cur+1)/Q.length*100) + '%';
+  document.getElementById('qtext').textContent = q.q;
+  var h = '';
+  q.o.forEach(function(o, i){
+    h += '<button class="opt" onclick="pick('+i+')">'+o.t+'</button>';
+  });
+  document.getElementById('qopts').innerHTML = h;
+}
+
+function pick(i){
+  ans[cur] = i;
+  cur++;
+  if(cur >= Q.length){
+    compute();
+    show('s-res');
+    renderResult();
+    saveHash();
+  } else {
+    renderQ();
+  }
+}
+
+function compute(){
+  var sum = [0,0,0,0,0,0], n = 0;
+  ans.forEach(function(ai, i){
+    if(ai < 0) return;
+    n++;
+    var v = Q[i].o[ai].v;
+    for(var j=0;j<6;j++) sum[j] += v[j];
+  });
+  var mean = sum.map(function(s){ return s/n; });
+  /* 年龄差：6 维加权。care/lead/hold/duty 正向(年上)，clingy/play 偏向年下但权重小 */
+  var weights = [1.0, 1.0, 0.8, -0.6, 0.9, -0.3];
+  var raw = 0;
+  for(var j=0;j<6;j++) raw += mean[j] * weights[j];
+  raw -= 0.15;  // 负偏置：平衡题库年上/年下选项的不对称
+  var ageDiff = Math.round(clamp(raw * 7, -8, 8));
+
+  var type = classifyType(mean, ageDiff);
+  var subtype = classifySubtype(mean, type);
+
+  result = { mean:mean, age:ageDiff, type:type, subtype:subtype };
+  return result;
+}
+
+function classifyType(mean, age){
+  var tier = age < -1.5 ? 'younger' : (age > 1.5 ? 'older' : 'same');
+  /* 风格：取 care/lead/clingy/play 四个维度里最突出的一维 */
+  var style;
+  var care = mean[0], lead = mean[1], clingy = mean[3], play = mean[5];
+  /* 年上：care/lead 为主；年下：clingy/play 为主；同年：相对均衡取最高 */
+  var vals = {care:care, lead:lead, clingy:clingy, play:play};
+  var best = 'care', bestV = -99;
+  for(var k in vals){
+    var v = vals[k];
+    if(tier==='older'){ if(k==='clingy'||k==='play') v -= 0.15; }
+    if(tier==='younger'){ if(k==='care'||k==='lead') v -= 0.15; }
+    if(v > bestV){ bestV = v; best = k; }
+  }
+  style = best;
+  var key = tier + '-' + style;
+  if(!TYPES[key]) key = tier + '-care'; // 兜底
+  return key;
+}
+
+function classifySubtype(mean, typeKey){
+  /* 副型：取除了主型风格维度外，最高的两个维度组合 */
+  var idx = {care:0, lead:1, hold:2, clingy:3, duty:4, play:5};
+  /* 主型风格已占一维，排除它 */
+  var style = typeKey.split('-')[1];
+  var exclude = idx[style];
+  /* 找 top2 */
+  var arr = [];
+  for(var i=0;i<6;i++){ if(i===exclude) continue; arr.push({i:i, v:mean[i]}); }
+  arr.sort(function(a,b){ return b.v - a.v; });
+  var a = arr[0].i, b = arr[1].i;
+  var k1 = DIMS[a].k, k2 = DIMS[b].k;
+  /* 按维度索引顺序拼 key（小的在前），与 SUBTYPES 定义顺序一致 */
+  var key = (a < b) ? (k1 + '-' + k2) : (k2 + '-' + k1);
+  if(!SUBTYPES[key]){
+    /* 若组合不存在，取单维度 top1 兜底 */
+    return {n: DIMS[a].n + ' 突出', d:'你在「'+DIMS[a].n+'」这个面向上最突出。'};
+  }
+  return SUBTYPES[key];
+}
+
+function clamp(x, lo, hi){ return Math.max(lo, Math.min(hi, x)); }
+
+/* ================= 结果渲染 ================= */
+function renderResult(){
+  var r = result;
+  var type = TYPES[r.type];
+  var age = r.age;
+  document.getElementById('rage').textContent = (age>0?'+':'') + age;
+  document.getElementById('rkicker').textContent = '你的恋爱年龄差';
+  document.getElementById('rtitle').textContent = type.n;
+  document.getElementById('rtype').textContent = type.tag;
+  document.getElementById('rdesc').textContent = type.desc;
+
+  /* 六维雷达图 */
+  document.getElementById('radar').innerHTML = drawRadar(r.mean);
+  var leg = '';
+  DIMS.forEach(function(d, i){
+    var v = Math.round((r.mean[i]+1)/2*100);
+    leg += '<div class="li"><b>'+d.n+'</b>'+d.lo+' ↔ '+d.hi+'</div>';
+  });
+  document.getElementById('dlegend').innerHTML = leg;
+
+  /* 副型 */
+  var sc = document.getElementById('subtype-card');
+  if(typeof r.subtype === 'string'){
+    sc.innerHTML = '<div class="nm">'+r.subtype+'</div>';
+  } else {
+    sc.innerHTML = '<div class="nm">'+r.subtype.n+'</div><div class="ds">'+r.subtype.d+'</div>';
+  }
+}
+
+function drawRadar(mean){
+  var cx=175, cy=165, R=98, N=6;
+  var pts = [];
+  for(var i=0;i<N;i++){
+    var ang = -Math.PI/2 + i*2*Math.PI/N;
+    var v = (mean[i]+1)/2; // 0~1
+    var rr = 18 + v*(R-18);
+    pts.push([cx + rr*Math.cos(ang), cy + rr*Math.sin(ang)]);
+  }
+  var grid = '';
+  for(var g=1; g<=4; g++){
+    var gr = 18 + (g/4)*(R-18);
+    var gp = [];
+    for(var i=0;i<N;i++){
+      var ang = -Math.PI/2 + i*2*Math.PI/N;
+      gp.push((cx+gr*Math.cos(ang))+','+(cy+gr*Math.sin(ang)));
+    }
+    grid += '<polygon points="'+gp.join(' ')+'" fill="none" stroke="#F6D9E6" stroke-width="1"/>';
+  }
+  var spokes='';
+  for(var i=0;i<N;i++){
+    var ang=-Math.PI/2+i*2*Math.PI/N;
+    var x=cx+R*Math.cos(ang), y=cy+R*Math.sin(ang);
+    spokes += '<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="#F6D9E6" stroke-width="1"/>';
+  }
+  var poly = '<polygon points="'+pts.map(function(p){return p[0]+','+p[1];}).join(' ')+'" fill="rgba(240,98,146,.25)" stroke="#F06292" stroke-width="2.5"/>';
+  var labels='';
+  for(var i=0;i<N;i++){
+    var ang=-Math.PI/2+i*2*Math.PI/N;
+    var lr = R + 34;
+    var x=cx+lr*Math.cos(ang), y=cy+lr*Math.sin(ang)+3;
+    var anchor = Math.abs(x-cx)<10?'middle':(x>cx?'start':'end');
+    labels += '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="12" fill="#B08A9E">'+DIMS[i].n+'</text>';
+  }
+  return '<svg viewBox="0 0 360 340" xmlns="http://www.w3.org/2000/svg">'+grid+spokes+poly+labels+'</svg>';
+}
+
+/* ================= URL 分享 ================= */
+function saveHash(){
+  /* 编码 ans 数组 + age 到 hash */
+  var b64 = btoa(unescape(encodeURIComponent(ans.join(','))));
+  location.hash = 'r=' + b64 + '&a=' + result.age;
+}
+
+function loadHash(){
+  var h = location.hash.replace('#','');
+  if(h.indexOf('r=') === 0){
+    var parts = {};
+    h.split('&').forEach(function(kv){ var p=kv.split('='); parts[p[0]]=p[1]; });
+    try{
+      var arr = decodeURIComponent(escape(atob(parts.r))).split(',').map(Number);
+      ans = arr;
+      compute();
+      show('s-res');
+      renderResult();
+      return true;
+    }catch(e){ return false; }
+  }
+  return false;
+}
+
+function copyLink(){
+  var url = location.origin + location.pathname + location.hash;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){ toast('链接已复制'); });
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = url; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    toast('链接已复制');
+  }
+}
+
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  setTimeout(function(){ t.classList.remove('on'); }, 1600);
+}
+
+function reset(){
+  location.hash = '';TEST123
+  show('s-home');
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('on'); });
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+/* ================= 初始化 ================= */
+if(!loadHash()){
+  show('s-home');
+}
+</script>
+</body>
+</html>
