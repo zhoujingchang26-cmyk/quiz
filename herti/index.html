@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>HERTI · 她的人格地图｜16 位女性原型</title>
+<style>
+:root{
+  --paper:#F7F3EE;          /* 米白纸感 */
+  --paper2:#EFE8DE;
+  --ink:#3A322C;            /* 深褐 */
+  --ink2:#9A8C7D;           /* 浅褐 */
+  --accent:#8C6A4F;         /* 主色调·暖褐 */
+  --accent-deep:#6B4E37;
+  --accent-soft:#E7DCCB;
+  --line:#E0D5C4;
+  --card:#FFFDF9;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;overflow-x:hidden;}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+  background:var(--paper);color:var(--ink);line-height:1.75;letter-spacing:.01em;
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 24px;}
+.screen{display:none;min-height:100vh;}
+.screen.on{display:block;}
+
+/* 首页 */
+.hero{padding:56px 0 30px;text-align:center;}
+.hero .kicker{font-size:12px;letter-spacing:.34em;color:var(--accent);margin-bottom:20px;}
+.hero h1{font-size:28px;line-height:1.5;font-weight:700;letter-spacing:.03em;}
+.hero .en{font-size:11px;letter-spacing:.28em;color:var(--ink2);text-transform:uppercase;margin-top:16px;}
+.hero .epi{margin-top:30px;font-size:14px;color:var(--ink2);line-height:2;font-style:italic;}
+.start-btn{
+  display:block;margin:42px auto 12px;padding:16px 0;width:100%;max-width:320px;
+  background:var(--ink);color:var(--paper);border:none;border-radius:6px;
+  font-size:16px;font-weight:600;letter-spacing:.14em;cursor:pointer;transition:transform .12s;
+}
+.start-btn:active{transform:scale(.97);}
+.meta{font-size:12px;color:var(--ink2);text-align:center;margin-top:8px;letter-spacing:.08em;}
+
+/* 答题页 */
+.quiz-head{padding:32px 0 8px;display:flex;align-items:center;justify-content:space-between;}
+.qnum{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.1em;}
+.qprog{flex:1;height:5px;background:var(--paper2);border-radius:3px;margin:0 16px;overflow:hidden;}
+.qprog i{display:block;height:100%;background:var(--ink);border-radius:3px;transition:width .25s;width:0;}
+.qtotal{font-size:13px;color:var(--ink2);}
+.quiz-body{padding:30px 0 40px;}
+.qtext{font-size:21px;font-weight:700;line-height:1.6;margin-bottom:30px;}
+.opt{
+  display:block;width:100%;text-align:left;padding:16px 18px;margin-bottom:13px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  font-size:15px;line-height:1.6;color:var(--ink);cursor:pointer;transition:all .15s;
+}
+.opt:active{transform:scale(.98);}
+.opt:hover{border-color:var(--accent);}
+
+/* 结果页 */
+.res-hero{padding:48px 0 20px;text-align:center;}
+.res-kicker{font-size:11px;letter-spacing:.28em;color:var(--accent);text-transform:uppercase;margin-bottom:12px;}
+.res-name{font-size:52px;font-weight:800;letter-spacing:.08em;color:var(--ink);}
+.res-src{font-size:11px;color:var(--ink2);letter-spacing:.04em;margin-top:4px;font-style:italic;}
+.res-cn{font-size:22px;font-weight:700;margin-top:16px;color:var(--accent-deep);}
+.res-epigraph{margin:22px auto 0;max-width:420px;font-size:18px;line-height:1.9;font-style:italic;color:var(--ink);}
+.res-line{width:36px;height:1px;background:var(--line);margin:22px auto;}
+.res-persona{font-size:15px;line-height:2;color:var(--ink2);text-align:left;}
+
+/* 镜像 / 反面 人格卡 */
+.rel{padding:30px 0;}
+.rel h3{font-size:15px;font-weight:700;text-align:center;letter-spacing:.1em;margin-bottom:16px;color:var(--accent-deep);}
+.rel-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:14px;}
+.rel-card .tag{font-size:11px;color:var(--accent);letter-spacing:.12em;margin-bottom:6px;}
+.rel-card .nm{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.rel-card .src{font-size:11px;color:var(--ink2);font-style:italic;margin-bottom:10px;}
+.rel-card .ds{font-size:14px;color:var(--ink2);line-height:1.85;}
+
+/* 分享 */
+.share-bar{padding:0 0 40px;text-align:center;}
+.share-btn{
+  display:inline-block;padding:13px 36px;background:var(--ink);color:var(--paper);
+  border:none;border-radius:6px;font-size:14px;font-weight:600;letter-spacing:.08em;
+  cursor:pointer;margin:0 6px 10px;
+}
+.share-btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);}
+.share-hint{font-size:11px;color:var(--ink2);margin-top:8px;}
+
+.footer{padding:20px 0 36px;text-align:center;font-size:11px;color:var(--ink2);letter-spacing:.06em;}
+#toast{position:fixed;left:50%;bottom:48px;transform:translateX(-50%) translateY(20px);background:rgba(58,50,44,.92);color:#fff;padding:11px 22px;border-radius:24px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;white-space:nowrap;}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="screen on" id="s-home">
+    <div class="hero">
+      <div class="kicker">H E R T I</div>
+      <h1>她的人格地图</h1>
+      <div class="en">A Literary Personality Map</div>
+      <div class="epi">历史隐藏了她们，<br>但你的灵魂里，有一块碎片，<br>正以她的频率震动。</div>
+      <button class="start-btn" onclick="start()">开始测验</button>
+      <div class="meta">20 题 · 约 5 分钟 · 16 位女性原型</div>
+    </div>
+    <div class="footer">HERTI · 她的人格地图</div>
+  </section>
+
+  <section class="screen" id="s-quiz">
+    <div class="quiz-head">
+      <div class="qnum" id="qnum"></div>
+      <div class="qprog"><i id="qbar"></i></div>
+      <div class="qtotal" id="qtotal"></div>
+    </div>
+    <div class="quiz-body">
+      <div class="qtext" id="qtext"></div>
+      <div id="qopts"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-res">
+    <div class="res-hero">
+      <div class="res-kicker" id="rkicker">你的人格类型是</div>
+      <div class="res-name" id="rname"></div>
+      <div class="res-src" id="rsrc"></div>
+      <div class="res-cn" id="rcn"></div>
+      <div class="res-epigraph" id="repi"></div>
+      <div class="res-line"></div>
+      <div class="res-persona" id="rpersona"></div>
+    </div>
+
+    <div class="rel">
+      <h3>你的人格地图</h3>
+      <div id="rel-cards"></div>
+    </div>
+
+    <div class="share-bar">
+      <button class="share-btn" onclick="copyLink()">复制结果链接</button>
+      <button class="share-btn ghost" onclick="reset()">再测一次</button>
+      <div class="share-hint">把结果发给朋友，看看你们遇见的是哪一位「她」</div>
+    </div>
+
+    <div class="footer">HERTI · 你遇见的是哪一位「她」？</div>
+  </section>
+
+</div>
+<div id="toast"></div>
+
+<script>
+/* ============ 16 位女性原型 ============ */
+var TYPES = {
+  HANA:{ n:'HANA', cn:'思者', src:'from Eichmann in Jerusalem, 1963',
+    epi:'"思考的能力，\n就是反抗的能力。"',
+    persona:'你是那种永远在想「为什么」的女生。你不会被任何标签收编，也不会被任何阵营要求站队。你的清醒是冷的，但你的冷是为了看得更清楚——看清楚之后，你会用一辈子去捍卫你看到的那个真相。你最大的浪漫，是相信一个人独立思考的能力本身，就是抵抗。' },
+  WAVE:{ n:'WAVE', cn:'浪', src:'from A Room of One\'s Own, 1929',
+    epi:'"我需要一间\n自己的房间。"',
+    persona:'你宁可一个人吃饭，也不要陪不想见的人聊天。对你来说，独立不是孤立，而是保留一块只属于自己的、别人进不来的地方。你安静、清醒，把自由看得比热闹更重。你未必不合群，只是不愿意用真实的自己，去换任何一种廉价的合群。' },
+  BELL:{ n:'BELL', cn:'钟形罩', src:'from The Bell Jar, 1963',
+    epi:'"我闭上眼睛，\n整个世界倒了下去。"',
+    persona:'你聪明到几乎是一种病。你看见的比别人多，感受的比别人深，也因此更容易累。你习惯把敏锐藏起来，怕它伤人，也怕它伤己。但你不知道，你那一点「看得太透」的疲惫，恰恰是你灵魂里最珍贵、最不肯妥协的部分。' },
+  DESO:{ n:'DESO', cn:'早慧', src:'from 张爱玲, 1940s',
+    epi:'"出名要趁早呀。"',
+    persona:'你很小就看穿了大人世界。你的温柔是冷的，你的清醒是孤独的。你早熟、敏锐，看人看事一针见血，却也因为太早懂事，常常一个人扛着很多没人知道的东西。你用疏离保护自己，骨子里却比谁都渴望被懂得。' },
+  BLUE:{ n:'BLUE', cn:'最蓝的眼', src:'from The Bluest Eye, 1970',
+    epi:'"如果一个人渴望成为别人，\n那她已经被偷走了。"',
+    persona:'你为那些还没被听见的人发声。你记得别人忽略的细节，心疼别人看不见的伤口。你的温柔不是软弱，而是一种有力量的共情——你看见了这个世界不公的那一面，却依然选择站在柔软与善良这一边。' },
+  ROSE:{ n:'ROSE', cn:'玫瑰', src:'from The Second Sex, 1949',
+    epi:'"女人不是天生的，\n而是后天成为的。"',
+    persona:'你天生带着一种不服输的劲。你不接受「你应该」这三个字，你更相信自己亲手挣来的自由。你的锋芒不是刺，而是清醒——你看得见那些被当成理所当然的规则，也敢去问一句「凭什么」。' },
+  IRIS:{ n:'IRIS', cn:'鸢尾', src:'from The Beauty Myth, 1990',
+    epi:'"美貌是一种\n货币体系。"',
+    persona:'你擅长看穿表象。那些人人追逐的东西，你总能一眼看出它的本质。你不轻易被潮流带走，也不屑于用别人的标准定义自己。你的聪明是锋利的，但锋利之下，是一颗想要让世界更公平的心。' },
+  VERA:{ n:'VERA', cn:'真', src:'from 萧红, 1930s',
+    epi:'"我不能选择\n怎么生，怎么死。"',
+    persona:'你活得用力、认真，也活得疼。你对世界有种近乎赤诚的信任，受了伤也学不会世故。你的文字里、你的眼睛里，都有一种不肯熄灭的、滚烫的东西。别人说你傻，其实你只是舍不得对这个世界冷漠。' },
+  LILY:{ n:'LILY', cn:'百合', src:'from 林徽因, 1930s',
+    epi:'"你是人间\n四月天。"',
+    persona:'你身上有一种被岁月浸润过的优雅。你既知性又温柔，既清醒又浪漫。你懂得美，也懂得把日子过得有诗意。你不是不食人间烟火，而是能在烟火里，也守住一份体面和从容。' },
+  MAYA:{ n:'MAYA', cn:'黎明', src:'from I Know Why the Caged Bird Sings, 1969',
+    epi:'"你可能会用子弹打我，\n但你会用词语杀死我。"',
+    persona:'你有一种从苦难里长出来的力量。你懂得在低谷里自己把自己拉起来，也懂得用言语和文字，为沉默的人开口。你的勇气不是不害怕，而是怕过之后，依然选择站起来、说下去。' },
+  FRIDA:{ n:'FRIDA', cn:'荆棘', src:'from Frida Kahlo, 1930s',
+    epi:'"我画我的现实，\n我自己的现实。"',
+    persona:'你从不掩饰自己的伤口，反而把它变成了你身上最耀眼的颜色。你热烈、矛盾、生命力极强，痛苦和爱在你身上从不互相抵消。你活着的方式本身，就是一场轰轰烈烈的自我表达。' },
+  SIMONE:{ n:'SIMONE', cn:'存在', src:'from Memoirs of a Dutiful Daughter, 1958',
+    epi:'"我决定\n成为我自己。"',
+    persona:'你是一个把「自我」看得比一切都重的人。你不愿意活成任何人期待的样子，也不允许任何人替你决定你是谁。你的自由是清醒的选择，是深思熟虑之后，依然愿意为自己的人生负责到底。' },
+  AURELIA:{ n:'AURELIA', cn:'金色', src:'from 武则天, 7th century',
+    epi:'"我命由我，\n不由天。"',
+    persona:'你骨子里有一种不肯低头的野心和力量。你不认命，不信邪，越是被质疑，越要证明自己。你的人生信条是：与其等别人给一个位置，不如自己亲手把位置挣出来。你的强，是一种清醒的、有方向的强。' },
+  ECHO:{ n:'ECHO', cn:'回声', src:'from 三毛, 1970s',
+    epi:'"我来不及认真地年轻，\n待明白过来时，只能认真地老去。"',
+    persona:'你向往远方，向往一种不被安排的、自由自在的生活。你真诚、浪漫，甚至有点不管不顾。你把心交出去的时候从不设防，也因此伤得比别人深。可你从不后悔——你宁可认真地痛，也不要麻木地活。' },
+  LUCY:{ n:'LUCY', cn:'光', src:'from Lucy, 3.2 million years ago',
+    epi:'"我走在\n所有人的前面。"',
+    persona:'你身上有一种很古老、很本真的生命力。你不被任何时代或规则框住，你的直觉和本能比谁都准。你可能是别人眼里的「异类」，但你心里清楚，你只是在走一条更早、更远的路。' },
+  NOVA:{ n:'NOVA', cn:'新星', src:'from Marie Curie, 1890s',
+    epi:'"我一点也不怕，\n人生中值得害怕的东西太多了。"',
+    persona:'你用理性、专注和近乎偏执的热爱，去探索这个世界的真相。你不屑于无谓的喧哗，只相信反复验证过的事实。你的浪漫很隐蔽——它藏在每一次深夜的计算、每一个不肯放弃的追问里。' }
+};
+
+/* 镜像人格 / 反面人格 关系 */
+var MIRROR = {
+  HANA:'WAVE', WAVE:'HANA', BELL:'BLUE', BLUE:'BELL', DESO:'LILY', LILY:'DESO',
+  ROSE:'SIMONE', SIMONE:'ROSE', IRIS:'NOVA', NOVA:'IRIS', VERA:'ECHO', ECHO:'VERA',
+  MAYA:'AURELIA', AURELIA:'MAYA', FRIDA:'LUCY', LUCY:'FRIDA'
+};
+var SHADOW = {
+  HANA:'AURELIA', AURELIA:'HANA', WAVE:'ECHO', ECHO:'WAVE', BELL:'FRIDA', FRIDA:'BELL',
+  BLUE:'ROSE', ROSE:'BLUE', DESO:'MAYA', MAYA:'DESO', LILY:'IRIS', IRIS:'LILY',
+  SIMONE:'LUCY', LUCY:'SIMONE', VERA:'NOVA', NOVA:'VERA'
+};
+
+/* ============ 20 道题（锚点计分：每选项投给若干原型）============ */
+var Q = [
+  {q:'周末的午后，你最想怎么过？', o:[
+    {t:'一个人待着，看书、发呆、听歌', k:{BELL:3,DESO:2,WAVE:1}},
+    {t:'约上三五好友，热热闹闹地聚一场', k:{LILY:1,BLUE:1,ECHO:1}},
+    {t:'去做一件一直想做的事，哪怕只有自己', k:{SIMONE:2,WAVE:1,NOVA:1}},
+    {t:'到户外走走，随便逛逛、随便看看', k:{LUCY:2,ECHO:1,FRIDA:1}}
+  ]},
+  {q:'遇到一件看不懂、想不通的事，你会？', o:[
+    {t:'一定要把它想明白、查到答案', k:{NOVA:2,IRIS:2,ROSE:1}},
+    {t:'凭感觉走，想不通就算了', k:{ECHO:1,LUCY:1,FRIDA:1}},
+    {t:'找人聊聊，听听别人怎么看', k:{BLUE:1,LILY:1,MAYA:1}},
+    {t:'先放着，说不定哪天突然就通了', k:{DESO:3,WAVE:1,LILY:1}}
+  ]},
+  {q:'面对不合理的规则，你的第一反应是？', o:[
+    {t:'质疑它，问一句「凭什么」', k:{ROSE:8,IRIS:1}},
+    {t:'想办法绕过去，不被它困住', k:{SIMONE:2,WAVE:1}},
+    {t:'忍着，尽量别惹麻烦', k:{LILY:1}},
+    {t:'为受它欺负的人说句话', k:{BLUE:2,MAYA:2}}
+  ]},
+  {q:'你更常被什么打动？', o:[
+    {t:'一句说到心坎里的话', k:{DESO:2,HANA:12,BELL:1}},
+    {t:'一个很温柔的细节', k:{LILY:2,BLUE:1,VERA:1}},
+    {t:'一个孤勇的背影', k:{AURELIA:3,MAYA:2}},
+    {t:'一场突如其来的浪漫', k:{ECHO:2,FRIDA:1}}
+  ]},
+  {q:'如果必须选一种活法，你更想要？', o:[
+    {t:'清醒地活，把一切看得明明白白', k:{IRIS:3,NOVA:2}},
+    {t:'热烈地活，把每一天都过成火焰', k:{FRIDA:2,ECHO:1,VERA:1}},
+    {t:'从容地活，温柔但有力量', k:{LILY:2,BLUE:1}},
+    {t:'自由地活，不被任何人安排', k:{WAVE:2,SIMONE:1,LUCY:1}}
+  ]},
+  {q:'独处对你来说，更像？', o:[
+    {t:'充电，是我恢复能量的方式', k:{WAVE:2,BELL:1,HANA:1}},
+    {t:'寂寞，久了会想找人说说话', k:{VERA:1,BLUE:1,ECHO:1}},
+    {t:'奢侈，是我拼命想守住的时间', k:{SIMONE:2,WAVE:1}},
+    {t:'无所谓，有没有人陪都行', k:{LUCY:1,DESO:1}}
+  ]},
+  {q:'你觉得自己身上最「不肯妥协」的是？', o:[
+    {t:'我的想法和判断', k:{IRIS:2,SIMONE:1,ROSE:1}},
+    {t:'我的自由和选择', k:{WAVE:2,LUCY:1,ECHO:1}},
+    {t:'我的真诚和善良', k:{VERA:2,BLUE:1,LILY:1}},
+    {t:'我认定的那个人', k:{ECHO:1,FRIDA:1}}
+  ]},
+  {q:'面对别人的期待，你通常？', o:[
+    {t:'做我自己，不想活成别人的样子', k:{SIMONE:2,ROSE:2,FRIDA:1}},
+    {t:'会纠结，怕让人失望', k:{LILY:1,VERA:1,BELL:1}},
+    {t:'能扛就扛，尽量两全', k:{LILY:1,MAYA:1}},
+    {t:'嘴上应着，心里早有自己的主意', k:{DESO:2,IRIS:1}}
+  ]},
+  {q:'你更向往什么样的「远方」？', o:[
+    {t:'一间属于自己的、安静的屋子', k:{WAVE:2,SIMONE:1}},
+    {t:'一场说走就走、不知终点的流浪', k:{ECHO:2,LUCY:1,FRIDA:1}},
+    {t:'一个能被很多人需要的位置', k:{AURELIA:1,MAYA:1,ROSE:1}},
+    {t:'一条还没人走过的、全新的路', k:{NOVA:3,LUCY:1,SIMONE:1}}
+  ]},
+  {q:'你更容易被哪种人吸引？', o:[
+    {t:'清醒、独立、有自己世界的人', k:{SIMONE:2,WAVE:1,IRIS:1}},
+    {t:'温柔、会照顾人、让人安心的人', k:{LILY:2,BLUE:1,VERA:1}},
+    {t:'热烈、有生命力、敢爱敢恨的人', k:{FRIDA:2,ECHO:1,VERA:1}},
+    {t:'有趣、总能带我去看新世界的人', k:{LUCY:2,ECHO:1}}
+  ]},
+  {q:'难熬的时候，你更可能怎么做？', o:[
+    {t:'自己一个人慢慢消化', k:{BELL:3,WAVE:1,DESO:1}},
+    {t:'写下来、说出来，把它变成东西', k:{VERA:2,BELL:1,ECHO:1}},
+    {t:'找最信任的人，说出来', k:{BLUE:2,LILY:1,VERA:1}},
+    {t:'硬扛，告诉自己会过去的', k:{MAYA:2,AURELIA:1,ROSE:1}}
+  ]},
+  {q:'你理想中的「力量」是什么样的？', o:[
+    {t:'看清真相、不被蒙蔽的清醒', k:{IRIS:2,NOVA:2}},
+    {t:'保护自己和所爱之人的温柔', k:{BLUE:2,LILY:1}},
+    {t:'不认命、把不可能变成可能', k:{AURELIA:10,MAYA:1}},
+    {t:'做自己、不被任何人定义的自由', k:{SIMONE:2,WAVE:1,FRIDA:1}}
+  ]},
+  {q:'你更愿意被人记住的，是？', o:[
+    {t:'我的想法、我说过的话', k:{IRIS:3,DESO:1,ROSE:1}},
+    {t:'我做过的、留下的作品', k:{NOVA:3,VERA:1,FRIDA:1}},
+    {t:'我这个人、我的温度', k:{VERA:2,BLUE:1,ECHO:1}},
+    {t:'我活过的方式本身', k:{LUCY:2,FRIDA:1,ECHO:1}}
+  ]},
+  {q:'面对一段正在变淡的关系，你会？', o:[
+    {t:'看清了，就让它自然结束', k:{DESO:2,HANA:1,WAVE:1}},
+    {t:'主动去挽回，舍不得', k:{ECHO:2,VERA:1,BLUE:1}},
+    {t:'难过，但尊重彼此的选择', k:{LILY:2,BELL:1}},
+    {t:'问清楚原因，不想稀里糊涂', k:{IRIS:3,NOVA:1,ROSE:1}}
+  ]},
+  {q:'你身上最像「少女」的那一面是？', o:[
+    {t:'对世界永远好奇、永远想问为什么', k:{NOVA:2,HANA:1,LUCY:1}},
+    {t:'还敢心动、还敢不顾一切', k:{FRIDA:2,ECHO:1,VERA:1}},
+    {t:'容易被小确幸打动、容易满足', k:{LILY:2,BLUE:1}},
+    {t:'固执地相信一些「不切实际」的东西', k:{VERA:2,ECHO:1,BELL:1}}
+  ]},
+  {q:'你更愿意如何表达自己的难过？', o:[
+    {t:'藏起来，自己消化', k:{BELL:4,DESO:1,WAVE:1}},
+    {t:'写下来、画出来、唱出来', k:{VERA:2,FRIDA:1,BELL:1}},
+    {t:'找个人，痛痛快快说出来', k:{ECHO:2,BLUE:1}},
+    {t:'化悲愤为力量，去做点实事', k:{MAYA:7,AURELIA:1,ROSE:1}}
+  ]},
+  {q:'你更认同哪句话？', o:[
+    {t:'独立，是唯一值得走的路', k:{WAVE:2,SIMONE:1}},
+    {t:'爱，是疲惫生活里的英雄梦想', k:{VERA:2,ECHO:1,BLUE:1}},
+    {t:'自由，是灵魂的氧气', k:{LUCY:2,WAVE:1,ECHO:1}},
+    {t:'清醒，是这个时代最稀缺的勇敢', k:{IRIS:2,DESO:1,ROSE:1}}
+  ]},
+  {q:'如果有一天空闲到发慌，你会？', o:[
+    {t:'找点新的东西来学、来看、来琢磨', k:{NOVA:3,HANA:1,IRIS:1}},
+    {t:'出去走走，换换环境', k:{LUCY:2,ECHO:1,WAVE:1}},
+    {t:'找人见面、聊天、一起做点什么', k:{BLUE:2,LILY:1,VERA:1}},
+    {t:'干脆放空，什么都不想', k:{WAVE:1,DESO:1,LILY:1}}
+  ]},
+  {q:'你希望自己「再勇敢一点」去做的是？', o:[
+    {t:'说出那些一直不敢说的话', k:{ROSE:3,MAYA:2,IRIS:1}},
+    {t:'放下一切，去过想过的生活', k:{ECHO:2,LUCY:1,WAVE:1}},
+    {t:'不怕被人讨厌，做真实的自己', k:{SIMONE:2,FRIDA:1}},
+    {t:'去爱一个人，不再瞻前顾后', k:{VERA:2,ECHO:1,BLUE:1}}
+  ]},
+  {q:'最后，你觉得「她」最打动你的是？', o:[
+    {t:'她活成了自己的样子', k:{SIMONE:2,WAVE:1,LUCY:1}},
+    {t:'她敢爱、敢痛、敢真实', k:{FRIDA:2,VERA:1,ECHO:1}},
+    {t:'她看透了，却依然温柔', k:{LILY:2,DESO:1,BELL:1}},
+    {t:'她一个人，撑起了一片天', k:{AURELIA:4,MAYA:1}}
+  ]}
+];
+
+/* ============ 计分（锚点累加）============ */
+var ans = [], result = null, cur = 0;
+
+function start(){ ans=[]; result=null; cur=0; renderQ(); show('s-quiz'); }
+function renderQ(){
+  var q = Q[cur];
+  document.getElementById('qnum').textContent = '第 '+(cur+1)+' 题';
+  document.getElementById('qtotal').textContent = (cur+1)+' / '+Q.length;
+  document.getElementById('qbar').style.width = ((cur+1)/Q.length*100)+'%';
+  document.getElementById('qtext').textContent = q.q;
+  var h='';
+  q.o.forEach(function(o,i){ h += '<button class="opt" onclick="pick('+i+')">'+o.t+'</button>'; });
+  document.getElementById('qopts').innerHTML = h;
+}
+function pick(i){
+  ans[cur]=i; cur++;
+  if(cur>=Q.length){ compute(); show('s-res'); renderResult(); saveHash(); }
+  else renderQ();
+}
+function compute(){
+  var score = {};
+  for(var key in TYPES) score[key] = 0;
+  ans.forEach(function(ai, i){
+    if(ai<0) return;
+    var k = Q[i].o[ai].k;
+    for(var key in k) score[key] = (score[key]||0) + k[key];
+  });
+  var best=null, bestScore=-1;
+  for(var key in score){
+    if(score[key] > bestScore){ bestScore=score[key]; best=key; }
+  }
+  result = { key:best, score:score };
+  return result;
+}
+function renderResult(){
+  var r = result, t = TYPES[r.key];
+  document.getElementById('rname').textContent = t.n;
+  document.getElementById('rsrc').textContent = t.src;
+  document.getElementById('rcn').textContent = t.cn;
+  document.getElementById('repi').innerHTML = t.epi.replace(/\n/g,'<br>');
+  document.getElementById('rpersona').textContent = t.persona;
+
+  var mir = TYPES[MIRROR[r.key]];
+  var sha = TYPES[SHADOW[r.key]];
+  var h = '';
+  h += '<div class="rel-card"><div class="tag">镜像人格 · MIRROR</div><div class="nm">'+mir.n+' · '+mir.cn+'</div><div class="src">'+mir.src+'</div><div class="ds">你和她互为映照。她是你潜在的另一面——当你放下防备，那个被你藏起来的、互补的「她」，可能就长这样。</div></div>';
+  h += '<div class="rel-card"><div class="tag">反面人格 · SHADOW</div><div class="nm">'+sha.n+' · '+sha.cn+'</div><div class="src">'+sha.src+'</div><div class="ds">她是你最不像、也最可能「看不懂」的一面。可正是这个反面，照出了你的边界——你之所以是你，正因为你和她选择了不同的路。</div></div>';
+  document.getElementById('rel-cards').innerHTML = h;
+}
+
+/* ============ URL 分享 ============ */
+function saveHash(){
+  var b64 = btoa(unescape(encodeURIComponent(ans.join(','))));
+  location.hash = 'r=' + b64;
+}
+function loadHash(){
+  var h = location.hash.replace('#','');
+  if(h.indexOf('r=')===0){
+    try{
+      var arr = decodeURIComponent(escape(atob(h.slice(2)))).split(',').map(Number);
+      ans = arr; compute(); show('s-res'); renderResult(); return true;
+    }catch(e){ return false; }
+  }
+  return false;
+}
+function copyLink(){
+  var url = location.origin + location.pathname + location.hash;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){ toast('链接已复制'); });
+  } else {
+    var ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta); toast('链接已复制');
+  }
+}
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); setTimeout(function(){t.classList.remove('on');},1600); }
+function reset(){ location.hash=''; show('s-home'); }
+function show(id){ document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');}); document.getElementById(id).classList.add('on'); window.scrollTo(0,0); }
+
+if(!loadHash()){ show('s-home'); }
+</script>
+
+</body>
+</html>
