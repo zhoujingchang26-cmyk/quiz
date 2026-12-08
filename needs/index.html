@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>精神需求测试｜测出你内心最渴望什么</title>
+<style>
+:root{
+  --paper:#F4F6FB;          /* 冷调浅蓝灰 */
+  --paper2:#E9EDF5;
+  --ink:#2B3245;            /* 深蓝灰 */
+  --ink2:#8A93A8;           /* 浅蓝灰 */
+  --accent:#4A6CF7;         /* 主蓝 */
+  --accent-deep:#3553C9;
+  --accent-soft:#DCE4FF;
+  --line:#E2E7F0;
+  --card:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;overflow-x:hidden;}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+  background:var(--paper);color:var(--ink);line-height:1.7;letter-spacing:.01em;
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 24px;}
+.screen{display:none;min-height:100vh;}
+.screen.on{display:block;}
+
+.hero{padding:52px 0 28px;text-align:center;}
+.hero .kicker{font-size:12px;letter-spacing:.3em;color:var(--accent);margin-bottom:18px;}
+.hero h1{font-size:28px;line-height:1.45;font-weight:700;}
+.hero .sub{margin-top:20px;font-size:14px;color:var(--ink2);line-height:1.9;}
+.start-btn{
+  display:block;margin:40px auto 12px;padding:16px 0;width:100%;max-width:320px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;
+  border:none;border-radius:40px;font-size:16px;font-weight:600;letter-spacing:.06em;
+  cursor:pointer;box-shadow:0 8px 20px rgba(74,108,247,.25);transition:transform .12s;
+}
+.start-btn:active{transform:scale(.97);}
+.meta{font-size:12px;color:var(--ink2);text-align:center;margin-top:8px;}
+
+.quiz-head{padding:30px 0 8px;display:flex;align-items:center;justify-content:space-between;}
+.qnum{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.08em;}
+.qprog{flex:1;height:6px;background:var(--paper2);border-radius:3px;margin:0 16px;overflow:hidden;}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-deep));border-radius:3px;transition:width .25s;width:0;}
+.qtotal{font-size:13px;color:var(--ink2);}
+.quiz-body{padding:28px 0 40px;}
+.qtext{font-size:20px;font-weight:700;line-height:1.55;margin-bottom:30px;}
+.opt{
+  display:block;width:100%;text-align:left;padding:16px 18px;margin-bottom:14px;
+  background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+  font-size:15px;line-height:1.6;color:var(--ink);cursor:pointer;transition:all .15s;
+}
+.opt:active{transform:scale(.98);}
+.opt:hover{border-color:var(--accent);}
+
+/* 结果页 */
+.res-hero{padding:44px 0 10px;text-align:center;}
+.res-kicker{font-size:12px;letter-spacing:.24em;color:var(--accent);text-transform:uppercase;margin-bottom:10px;}
+.res-title{font-size:24px;font-weight:800;line-height:1.4;}
+.res-sub{margin-top:14px;font-size:14px;color:var(--ink2);line-height:1.9;text-align:left;}
+
+/* 条形图 */
+.bars{padding:26px 0;}
+.bars h3{font-size:16px;font-weight:700;text-align:center;margin-bottom:22px;}
+.bar-row{margin-bottom:18px;}
+.bar-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+.bar-name{font-size:14px;font-weight:600;}
+.bar-val{font-size:13px;color:var(--accent);font-weight:700;}
+.bar-track{height:10px;background:var(--paper2);border-radius:5px;overflow:hidden;}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-deep));border-radius:5px;transition:width .6s;}
+
+/* 最高维度详解 */
+.top-detail{padding:6px 0 30px;}
+.top-detail .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;}
+.top-detail .card .nm{font-size:17px;font-weight:700;margin-bottom:10px;color:var(--accent-deep);}
+.top-detail .card .ds{font-size:14px;color:var(--ink2);line-height:1.9;margin-bottom:14px;}
+.top-detail .card .feat{font-size:13px;color:var(--ink);line-height:1.9;}
+.top-detail .card .feat b{color:var(--accent-deep);}
+
+.share-bar{padding:0 0 40px;text-align:center;}
+.share-btn{
+  display:inline-block;padding:13px 36px;background:linear-gradient(135deg,var(--accent),var(--accent-deep));
+  color:#fff;border:none;border-radius:40px;font-size:14px;font-weight:600;letter-spacing:.06em;
+  cursor:pointer;margin:0 6px 10px;box-shadow:0 6px 16px rgba(74,108,247,.22);
+}
+.share-btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none;}
+.share-hint{font-size:11px;color:var(--ink2);margin-top:8px;}
+
+.footer{padding:20px 0 36px;text-align:center;font-size:11px;color:var(--ink2);letter-spacing:.06em;}
+#toast{position:fixed;left:50%;bottom:48px;transform:translateX(-50%) translateY(20px);background:rgba(43,50,69,.92);color:#fff;padding:11px 22px;border-radius:24px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;white-space:nowrap;}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="screen on" id="s-home">
+    <div class="hero">
+      <div class="kicker">SPIRITUAL NEEDS</div>
+      <h1>精神需求测试</h1>
+      <div class="sub">在忙碌的生活里，究竟是什么在驱动着你？<br>10 个核心维度，测出你内心最渴望什么、最需要什么。</div>
+      <button class="start-btn" onclick="start()">开始测试</button>
+      <div class="meta">30 题 · 约 4–6 分钟 · 10 个精神维度</div>
+    </div>
+    <div class="footer">精神需求测试 · 一张内心的导航图</div>
+  </section>
+
+  <section class="screen" id="s-quiz">
+    <div class="quiz-head">
+      <div class="qnum" id="qnum"></div>
+      <div class="qprog"><i id="qbar"></i></div>
+      <div class="qtotal" id="qtotal"></div>
+    </div>
+    <div class="quiz-body">
+      <div class="qtext" id="qtext"></div>
+      <div id="qopts"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-res">
+    <div class="res-hero">
+      <div class="res-kicker" id="rkicker">你的精神需求图谱</div>
+      <div class="res-title" id="rtitle"></div>
+      <div class="res-sub" id="rsub"></div>
+    </div>
+
+    <div class="bars">
+      <h3>十个维度的倾向</h3>
+      <div id="bars"></div>
+    </div>
+
+    <div class="top-detail">
+      <div class="card" id="top-card"></div>
+    </div>
+
+    <div class="share-bar">
+      <button class="share-btn" onclick="copyLink()">复制结果链接</button>
+      <button class="share-btn ghost" onclick="reset()">再测一次</button>
+      <div class="share-hint">结果已存在链接里，发给朋友看看你们各自最渴望什么</div>
+    </div>
+
+    <div class="footer">精神需求测试 · 认识你内心真正的驱动力</div>
+  </section>
+
+</div>
+<div id="toast"></div>
+
+<script>
+/* ============ 10 个精神维度 ============ */
+var DIMS = [
+  {k:'meaning',  n:'意义',    desc:'你对「为什么而活」的追问。意义感强的人关注人生方向、使命与价值，渴望自己的存在有分量、有交代。', feat:'追求使命和目标；喜欢追问「这一切为了什么」；无法忍受日复一日的重复与空虚。'},
+  {k:'love',     n:'爱',      desc:'你对亲密与被深爱的渴望。爱需求强的人重视深度关系，愿意投入感情，也渴望被无条件地接纳与珍惜。', feat:'渴望被深爱、被珍惜；把亲密关系放在人生很高的位置；愿意为爱付出与冒险。'},
+  {k:'connect',  n:'连接',    desc:'你对归属与联结的需要。连接感强的人需要群体、朋友与共鸣，害怕孤独，渴望「我不是一个人」。', feat:'喜欢与人相处、害怕被孤立；重视朋友与社群；在关系里获得能量与安全感。'},
+  {k:'grow',     n:'成长',    desc:'你对进步与自我完善的追求。成长需求强的人不满足于现状，总想变得更好、更懂、更强。', feat:'持续学习、自我迭代；对停滞感到焦虑；把「成为更好的自己」当作内在驱动力。'},
+  {k:'create',   n:'创造',    desc:'你对表达与创造的渴望。创造需求强的人想把内心的东西变成作品、成果或新的可能。', feat:'有表达欲、喜欢动手做东西；享受从无到有的过程；在创造里找到存在感。'},
+  {k:'power',    n:'权力',    desc:'你对掌控与影响的追求。权力需求强的人希望主导局面、影响他人、掌控自己的命运。', feat:'喜欢做主、不愿被摆布；渴望影响力和话语权；在掌控中获得确定感。'},
+  {k:'fun',      n:'乐趣',    desc:'你对快乐与体验的追求。乐趣需求强的人享受生活本身，容易被新鲜、好玩、美的事物点燃。', feat:'爱玩、会找乐子；重视生活体验；相信「活着就要开心」这件事本身。'},
+  {k:'safety',   n:'安全感',  desc:'你对稳定与可预期的需要。安全感强的人重视财务、健康与心理的安定，未雨绸缪。', feat:'重视稳定与规划；偏好可预期；在熟悉的环境与信任的人身边最放松。'},
+  {k:'freedom',  n:'自由',    desc:'你对自主与选择权的渴望。自由需求强的人反感被束缚，追求「做自己、按自己的节奏活」。', feat:'反感被控制、被安排；重视选择权；把「活得真实」当作人生准则。'},
+  {k:'serve',    n:'贡献',    desc:'你对利他与超越自我的追求。贡献需求强的人希望让世界更好、帮助他人、留下正向影响。', feat:'关心他人与更大的福祉；愿意付出、不求回报；在帮助他人中获得意义。'}
+];
+
+/* ============ 30 题（每选项投给对应维度）============ */
+var Q = [
+  {q:'想到未来，你最常出现的念头是？', o:[
+    {t:'我要成为一个更好的人', d:'grow'},
+    {t:'我要过得更快乐、更自在', d:'fun'},
+    {t:'我要找到真正值得做的事', d:'meaning'},
+    {t:'我要让生活更稳定、更有保障', d:'safety'}
+  ]},
+  {q:'一个人待着的时候，你更常感到？', o:[
+    {t:'孤独，想找人陪', d:'connect'},
+    {t:'自由，可以做任何想做的事', d:'freedom'},
+    {t:'平静，正好整理自己', d:'meaning'},
+    {t:'无聊，想找点乐子', d:'fun'}
+  ]},
+  {q:'你更愿意把钱花在？', o:[
+    {t:'学习、提升自己', d:'grow'},
+    {t:'旅行、体验新鲜事物', d:'fun'},
+    {t:'给需要的人帮个忙、做点好事', d:'serve'},
+    {t:'给在意的人买点什么', d:'love'}
+  ]},
+  {q:'在一群人里，你更想成为？', o:[
+    {t:'被大家信任、需要的人', d:'connect'},
+    {t:'能拿主意、有影响力的人', d:'power'},
+    {t:'带来快乐、活跃气氛的人', d:'fun'},
+    {t:'安静观察、不抢风头的人', d:'safety'}
+  ]},
+  {q:'你更看重一份工作里的什么？', o:[
+    {t:'能让我成长、学到东西', d:'grow'},
+    {t:'稳定、有保障', d:'safety'},
+    {t:'能自由安排、不被管着', d:'freedom'},
+    {t:'做的事情有意义、有价值', d:'meaning'}
+  ]},
+  {q:'难过的时候，什么最能安慰你？', o:[
+    {t:'有人抱抱我、听我说话', d:'love'},
+    {t:'一个人待着、慢慢好起来', d:'freedom'},
+    {t:'去做点开心的事转移注意', d:'fun'},
+    {t:'想想这些都会过去、会好起来', d:'meaning'}
+  ]},
+  {q:'你最怕失去什么？', o:[
+    {t:'爱的人', d:'love'},
+    {t:'自由', d:'freedom'},
+    {t:'稳定的生活', d:'safety'},
+    {t:'朋友和归属', d:'connect'}
+  ]},
+  {q:'你觉得「成功」更像是什么？', o:[
+    {t:'成为了自己想成为的人', d:'grow'},
+    {t:'被人认可、有影响力', d:'power'},
+    {t:'做出了属于自己的作品', d:'create'},
+    {t:'过上了想要的生活', d:'freedom'}
+  ]},
+  {q:'周末你更可能怎么过？', o:[
+    {t:'见朋友、聚会、聊天', d:'connect'},
+    {t:'学习或做点提升自己的事', d:'grow'},
+    {t:'出去玩、吃好吃的、看好看的', d:'fun'},
+    {t:'在家做点自己喜欢的小创作', d:'create'}
+  ]},
+  {q:'你更认同哪种生活态度？', o:[
+    {t:'人生要活得有意义', d:'meaning'},
+    {t:'人生要及时行乐', d:'fun'},
+    {t:'人生要不断超越自己', d:'grow'},
+    {t:'人生要稳稳的幸福', d:'safety'}
+  ]},
+  {q:'面对一个机会，你最担心的是？', o:[
+    {t:'错过了就没了', d:'fun'},
+    {t:'自己能力不够', d:'grow'},
+    {t:'风险太大、不踏实', d:'safety'},
+    {t:'做不好会让人失望', d:'connect'}
+  ]},
+  {q:'你更愿意成为别人的？', o:[
+    {t:'可以依靠的伴侣/家人', d:'love'},
+    {t:'真诚的朋友', d:'connect'},
+    {t:'能帮忙、能带来价值的人', d:'serve'},
+    {t:'榜样或引路人', d:'power'}
+  ]},
+  {q:'你独处时最常做什么？', o:[
+    {t:'想事情、思考人生', d:'meaning'},
+    {t:'做点自己的小创作、小爱好', d:'create'},
+    {t:'写点东西、做点小创作', d:'create'},
+    {t:'学习、看书、自我提升', d:'grow'}
+  ]},
+  {q:'你最希望别人怎么评价你？', o:[
+    {t:'可靠、值得信赖', d:'safety'},
+    {t:'有思想、有深度', d:'meaning'},
+    {t:'有趣、好玩', d:'fun'},
+    {t:'有能力、很厉害', d:'power'}
+  ]},
+  {q:'一段关系里，你最需要的是？', o:[
+    {t:'被爱、被在乎', d:'love'},
+    {t:'被理解、被懂得', d:'connect'},
+    {t:'自由、不被打扰的空间', d:'freedom'},
+    {t:'稳定、能长长久久', d:'safety'}
+  ]},
+  {q:'你更享受哪种时刻？', o:[
+    {t:'灵光一现、创造出东西的时刻', d:'create'},
+    {t:'帮到别人、被真心感谢的时刻', d:'serve'},
+    {t:'和朋友一起大笑的时刻', d:'fun'},
+    {t:'一个人安静独处的时刻', d:'freedom'}
+  ]},
+  {q:'如果可以重新选择，你会？', o:[
+    {t:'换个更自由的生活方式', d:'freedom'},
+    {t:'早点开始做自己想做的事', d:'meaning'},
+    {t:'好好经营关系、珍惜身边的人', d:'love'},
+    {t:'多学习、多提升自己', d:'grow'}
+  ]},
+  {q:'你觉得自己身上最「放不下」的是？', o:[
+    {t:'家人和在意的人', d:'love'},
+    {t:'朋友、圈子', d:'connect'},
+    {t:'梦想、想做的事', d:'meaning'},
+    {t:'手里的安全感', d:'safety'}
+  ]},
+  {q:'你更愿意为什么熬夜？', o:[
+    {t:'做一件自己热爱的事', d:'create'},
+    {t:'陪重要的人聊天', d:'love'},
+    {t:'为别人做点力所能及的事', d:'serve'},
+    {t:'赶工、把该做的事做完', d:'power'}
+  ]},
+  {q:'你更害怕哪种感觉？', o:[
+    {t:'空虚、不知道自己活着干嘛', d:'meaning'},
+    {t:'被束缚、身不由己', d:'freedom'},
+    {t:'被孤立、没人要', d:'connect'},
+    {t:'失控、事情不在掌握中', d:'power'}
+  ]},
+  {q:'你理想的生活画面里，一定有？', o:[
+    {t:'一个相爱的伴侣', d:'love'},
+    {t:'一群真心的朋友', d:'connect'},
+    {t:'一份属于自己的事业/作品', d:'create'},
+    {t:'一套安定的居所和生活', d:'safety'}
+  ]},
+  {q:'你更愿意为陌生人做什么？', o:[
+    {t:'力所能及地帮一把', d:'serve'},
+    {t:'没什么，先顾好自己', d:'safety'},
+    {t:'看心情，有缘就帮', d:'freedom'},
+    {t:'帮了能让自己开心就帮', d:'fun'}
+  ]},
+  {q:'你觉得自己最像哪种人？', o:[
+    {t:'想得多、爱琢磨的人', d:'meaning'},
+    {t:'坐不住、爱折腾的人', d:'create'},
+    {t:'闲不下来、总想学点啥的人', d:'grow'},
+    {t:'稳得住、能扛事的人', d:'safety'}
+  ]},
+  {q:'你最羡慕什么样的人？', o:[
+    {t:'活得很自由、不受约束的人', d:'freedom'},
+    {t:'活得很有影响力的人', d:'power'},
+    {t:'活得很开心、很会玩的人', d:'fun'},
+    {t:'活得很通透、很明白的人', d:'meaning'}
+  ]},
+  {q:'一件小事，什么能让你开心一整天？', o:[
+    {t:'被人真心夸了一句', d:'power'},
+    {t:'做出一件满意的小作品', d:'create'},
+    {t:'和喜欢的人聊了会儿天', d:'love'},
+    {t:'吃到好吃的、看到好看的', d:'fun'}
+  ]},
+  {q:'你更愿意怎么「充电」？', o:[
+    {t:'独处、安静', d:'freedom'},
+    {t:'和喜欢的人在一起', d:'love'},
+    {t:'和朋友出去玩', d:'connect'},
+    {t:'做点有成就感的事', d:'grow'}
+  ]},
+  {q:'回顾过去，你最庆幸自己？', o:[
+    {t:'一直在成长、没停下', d:'grow'},
+    {t:'守住了一些重要的人', d:'love'},
+    {t:'活成了自己想要的样子', d:'freedom'},
+    {t:'还算稳、没出大乱子', d:'safety'}
+  ]},
+  {q:'你更愿意把时间投入在？', o:[
+    {t:'帮助别人、做点有意义的事', d:'serve'},
+    {t:'经营关系、陪伴身边的人', d:'connect'},
+    {t:'探索世界、体验生活', d:'fun'},
+    {t:'提升自己、变得更强', d:'power'}
+  ]},
+  {q:'一个让你「燃」起来的事情，通常是因为？', o:[
+    {t:'它很有意义', d:'meaning'},
+    {t:'它很有趣', d:'fun'},
+    {t:'它让我变强', d:'grow'},
+    {t:'它是我自己选的', d:'freedom'}
+  ]},
+  {q:'最后，你内心深处最渴望的是？', o:[
+    {t:'被爱、被珍视', d:'love'},
+    {t:'活得有意义、不白来一趟', d:'meaning'},
+    {t:'自由自在地做自己', d:'freedom'},
+    {t:'内心安稳、有安全感', d:'safety'}
+  ]}
+];
+
+/* ============ 计分 ============ */
+var ans = [], result = null, cur = 0;
+
+function start(){ ans=[]; result=null; cur=0; renderQ(); show('s-quiz'); }
+function renderQ(){
+  var q = Q[cur];
+  document.getElementById('qnum').textContent = '第 '+(cur+1)+' 题';
+  document.getElementById('qtotal').textContent = (cur+1)+' / '+Q.length;
+  document.getElementById('qbar').style.width = ((cur+1)/Q.length*100)+'%';
+  document.getElementById('qtext').textContent = q.q;
+  var h='';
+  q.o.forEach(function(o,i){ h += '<button class="opt" onclick="pick('+i+')">'+o.t+'</button>'; });
+  document.getElementById('qopts').innerHTML = h;
+}
+function pick(i){
+  ans[cur]=i; cur++;
+  if(cur>=Q.length){ compute(); show('s-res'); renderResult(); saveHash(); }
+  else renderQ();
+}
+function compute(){
+  var count = {};
+  DIMS.forEach(function(d){ count[d.k]=0; });
+  ans.forEach(function(ai,i){
+    if(ai<0) return;
+    var d = Q[i].o[ai].d;
+    count[d] = (count[d]||0) + 1;
+  });
+  var total = Q.length;
+  var pct = {};
+  DIMS.forEach(function(d){ pct[d.k] = Math.round(count[d.k]/total*100); });
+  /* 找最高维度 */
+  var top=null, topV=-1;
+  DIMS.forEach(function(d){ if(pct[d.k]>topV){ topV=pct[d.k]; top=d; } });
+  result = { pct:pct, top:top };
+  return result;
+}
+function renderResult(){
+  var r = result;
+  document.getElementById('rtitle').textContent = '你最核心的需求是「'+r.top.n+'」';
+  document.getElementById('rsub').textContent = r.top.desc;
+
+  var h='';
+  /* 按百分比从高到低排序展示 */
+  var sorted = DIMS.slice().sort(function(a,b){ return r.pct[b.k]-r.pct[a.k]; });
+  sorted.forEach(function(d){
+    h += '<div class="bar-row"><div class="bar-top"><span class="bar-name">'+d.n+'</span><span class="bar-val">'+r.pct[d.k]+'%</span></div><div class="bar-track"><div class="bar-fill" style="width:'+r.pct[d.k]+'%"></div></div></div>';
+  });
+  document.getElementById('bars').innerHTML = h;
+
+  document.getElementById('top-card').innerHTML =
+    '<div class="nm">'+r.top.n+' · 你的核心驱动</div>' +
+    '<div class="ds">'+r.top.desc+'</div>' +
+    '<div class="feat"><b>你可能会有这些表现：</b><br>'+r.top.feat+'</div>';
+}
+
+/* ============ URL 分享 ============ */
+function saveHash(){
+  var b64 = btoa(unescape(encodeURIComponent(ans.join(','))));
+  location.hash = 'r=' + b64;
+}
+function loadHash(){
+  var h = location.hash.replace('#','');
+  if(h.indexOf('r=')===0){
+    try{
+      var arr = decodeURIComponent(escape(atob(h.slice(2)))).split(',').map(Number);
+      ans = arr; compute(); show('s-res'); renderResult(); return true;
+    }catch(e){ return false; }
+  }
+  return false;
+}
+function copyLink(){
+  var url = location.origin + location.pathname + location.hash;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){ toast('链接已复制'); });
+  } else {
+    var ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta); toast('链接已复制');
+  }
+}
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); setTimeout(function(){t.classList.remove('on');},1600); }
+function reset(){ location.hash=''; show('s-home'); }
+function show(id){ document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');}); document.getElementById(id).classList.add('on'); window.scrollTo(0,0); }
+
+if(!loadHash()){ show('s-home'); }
+</script>
+</body>
+</html>
