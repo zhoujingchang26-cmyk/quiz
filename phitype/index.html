@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PhiType 哲学取向测试 · 发现你的哲学人格</title>
+<style>
+:root{
+  --paper:#F7F5F2;          /* 米白纸感 */
+  --paper2:#ECE8E1;
+  --ink:#2B2A33;            /* 深墨 */
+  --ink2:#8A8790;           /* 灰 */
+  --accent:#5B4B8A;         /* 紫灰主色 */
+  --accent-deep:#3E3166;
+  --accent-soft:#E8E3F2;
+  --line:#E0DBD2;
+  --card:#FFFFFF;
+  --pos:#3E7C4F;            /* 正向绿 */
+  --neg:#A8444A;            /* 负向红 */
+  --neu:#9A978F;            /* 中立灰 */
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;overflow-x:hidden;}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+  background:var(--paper);color:var(--ink);line-height:1.7;letter-spacing:.01em;
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:620px;margin:0 auto;padding:0 22px;}
+.screen{display:none;}
+.screen.on{display:block;}
+
+/* 首页 */
+.hero{padding:52px 0 28px;text-align:center;}
+.hero .kicker{font-size:12px;letter-spacing:.32em;color:var(--accent);margin-bottom:18px;text-transform:uppercase;}
+.hero h1{font-size:30px;line-height:1.45;font-weight:700;letter-spacing:.02em;}
+.hero .sub{margin-top:20px;font-size:14px;color:var(--ink2);line-height:1.9;}
+.hero .quote{margin-top:28px;font-size:15px;color:var(--accent-deep);font-style:italic;}
+.dim-list{max-width:440px;margin:30px auto 0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;}
+.dim-item{margin-bottom:18px;}
+.dim-item:last-child{margin-bottom:0;}
+.dim-item .d-head{font-size:14px;font-weight:700;margin-bottom:4px;color:var(--ink);}
+.dim-item .d-sub{font-size:13px;color:var(--ink2);line-height:1.6;}
+.start-btn{
+  display:block;margin:34px auto 10px;padding:16px 0;width:100%;max-width:320px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;
+  border:none;border-radius:40px;font-size:16px;font-weight:600;letter-spacing:.06em;
+  cursor:pointer;box-shadow:0 8px 20px rgba(91,75,138,.25);transition:transform .12s;
+}
+.start-btn:active{transform:scale(.97);}
+.meta{font-size:12px;color:var(--ink2);text-align:center;margin-top:8px;}
+
+/* 答题页 */
+.quiz-head{padding:28px 0 8px;display:flex;align-items:center;justify-content:space-between;}
+.qdim{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.06em;}
+.qprog{flex:1;height:6px;background:var(--paper2);border-radius:3px;margin:0 14px;overflow:hidden;}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-deep));border-radius:3px;transition:width .25s;width:0;}
+.qtotal{font-size:13px;color:var(--ink2);white-space:nowrap;}
+.quiz-body{padding:30px 0 30px;}
+.qtext{font-size:19px;font-weight:700;line-height:1.65;margin-bottom:28px;min-height:64px;}
+.opts{display:flex;flex-direction:column;gap:12px;}
+.opt{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:15px 18px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+  font-size:15px;line-height:1.5;color:var(--ink);cursor:pointer;transition:all .15s;
+}
+.opt:active{transform:scale(.98);}
+.opt.selected{border-color:var(--accent);background:var(--accent-soft);}
+.opt .ov{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--paper2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--ink2);}
+.opt.selected .ov{background:var(--accent);color:#fff;}
+.quiz-nav{display:flex;gap:12px;margin-top:28px;}
+.nav-btn{
+  flex:1;padding:14px 0;border-radius:40px;font-size:15px;font-weight:600;cursor:pointer;transition:all .12s;
+}
+.nav-btn.prev{background:transparent;color:var(--accent);border:1.5px solid var(--accent);}
+.nav-btn.next{background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;border:none;}
+.nav-btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* 结果页 */
+.res-hero{padding:40px 0 16px;text-align:center;}
+.res-kicker{font-size:12px;letter-spacing:.26em;color:var(--accent);text-transform:uppercase;margin-bottom:10px;}
+.type-code{display:flex;justify-content:center;gap:8px;margin:14px 0;}
+.tcl{
+  display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;
+  border-radius:10px;background:var(--accent);color:#fff;font-size:20px;font-weight:800;letter-spacing:.02em;
+  font-family:Georgia,"Times New Roman",serif;
+}
+.tcl.neutral{background:var(--neu);}
+.res-name{font-size:30px;font-weight:800;margin:14px 0 6px;}
+.res-combo{font-size:14px;color:var(--accent-deep);font-weight:600;letter-spacing:.04em;}
+
+/* 类型卡片 */
+.type-card{
+  margin:24px 0 0;padding:26px 24px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#5B4B8A,#3E3166);
+}
+.type-card h3{font-size:14px;font-weight:700;letter-spacing:.1em;opacity:.85;margin-bottom:12px;}
+.type-card .t-desc{font-size:14px;line-height:1.9;white-space:pre-line;opacity:.96;}
+.type-card .t-traits{margin-top:16px;font-size:13.5px;line-height:2;}
+.type-card .t-traits li{margin-left:18px;}
+.type-card .t-info{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25);font-size:13px;line-height:1.8;}
+.type-card .t-info .row{margin-bottom:6px;}
+.type-card .t-info b{font-weight:700;}
+
+/* 四维谱图 */
+.spec{padding:26px 0;}
+.spec h3{font-size:16px;font-weight:700;text-align:center;margin-bottom:22px;}
+.spec-row{display:flex;align-items:center;gap:8px;margin-bottom:22px;}
+.spec-label{font-size:13px;font-weight:700;color:var(--ink);flex-shrink:0;width:52px;}
+.spec-label-left{text-align:right;}
+.spec-label-right{text-align:left;}
+.spec-track{flex:1;position:relative;height:26px;border-radius:13px;overflow:hidden;display:flex;}
+.spec-zone-left{flex:1;background:linear-gradient(90deg,rgba(62,124,79,.28),rgba(62,124,79,.10));}
+.spec-zone-neutral{width:20%;background:rgba(154,151,143,.18);}
+.spec-zone-right{flex:1;background:linear-gradient(90deg,rgba(168,68,74,.10),rgba(168,68,74,.28));}
+.spec-dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);}
+.spec-dot.neutral-dot{background:var(--neu);}
+.spec-score{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:11px;font-weight:700;color:var(--ink);background:#fff;padding:1px 6px;border-radius:8px;border:1px solid var(--line);white-space:nowrap;}
+
+/* 中立说明 */
+.ambiguous-note{
+  margin:0 0 20px;padding:18px 20px;background:#FFFDF5;border:1px solid #E8DCC0;border-radius:14px;
+}
+.ambiguous-note h3{font-size:14px;font-weight:700;color:#8A6D2B;margin-bottom:10px;}
+.ambiguous-note p{font-size:13px;color:var(--ink2);line-height:1.8;}
+.ambiguous-note ul{margin-top:8px;}
+.ambiguous-note li{font-size:13px;color:var(--ink2);line-height:1.8;margin-left:16px;}
+.ambiguous-note li b{color:var(--ink);}
+
+/* 分享 */
+.share-bar{padding:0 0 40px;text-align:center;}
+.share-btn{
+  display:inline-block;padding:13px 34px;background:linear-gradient(135deg,var(--accent),var(--accent-deep));
+  color:#fff;border:none;border-radius:40px;font-size:14px;font-weight:600;letter-spacing:.06em;
+  cursor:pointer;margin:0 6px 10px;box-shadow:0 6px 16px rgba(91,75,138,.22);
+}
+.share-btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none;}
+.share-hint{font-size:11px;color:var(--ink2);margin-top:8px;}
+
+.footer{padding:20px 0 36px;text-align:center;font-size:11px;color:var(--ink2);letter-spacing:.06em;}
+#toast{position:fixed;left:50%;bottom:48px;transform:translateX(-50%) translateY(20px);background:rgba(43,42,51,.92);color:#fff;padding:11px 22px;border-radius:24px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;white-space:nowrap;}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="screen on" id="s-home">
+    <div class="hero">
+      <div class="kicker">P H I T Y P E</div>
+      <h1>哲学取向测试</h1>
+      <div class="sub">探索思想类型，发现你的哲学人格。<br>基于四个哲学维度评估你的世界观。</div>
+      <div class="quote">“认识你自己。” —— 苏格拉底</div>
+      <div class="dim-list">
+        <div class="dim-item"><div class="d-head">唯物 (M) vs 理念 (I)</div><div class="d-sub">现实的基础是物质还是意识？</div></div>
+        <div class="dim-item"><div class="d-head">理性 (R) vs 经验 (E)</div><div class="d-sub">知识来源于推理还是经验？</div></div>
+        <div class="dim-item"><div class="d-head">决定论 (D) vs 自由意志 (F)</div><div class="d-sub">事件是被决定的还是自由选择的？</div></div>
+        <div class="dim-item"><div class="d-head">乐观 (O) vs 悲观 (P)</div><div class="d-sub">人性和未来趋向光明还是黑暗？</div></div>
+      </div>
+      <button class="start-btn" onclick="startTest()">开始测试</button>
+      <div class="meta">32 题 · 约 5–8 分钟 · 3⁴ = 81 种组合</div>
+    </div>
+    <div class="footer">PhiType · 仅供娱乐与自我反思</div>
+  </section>
+
+  <section class="screen" id="s-quiz">
+    <div class="quiz-head">
+      <div class="qdim" id="qdim"></div>
+      <div class="qprog"><i id="qbar"></i></div>
+      <div class="qtotal" id="qtotal"></div>
+    </div>
+    <div class="quiz-body">
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="qopts"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="nav-btn prev" id="prev-btn" onclick="prevQuestion()">上一题</button>
+      <button class="nav-btn next" id="next-btn" onclick="nextQuestion()" disabled>下一题</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-res">
+    <div class="res-hero">
+      <div class="res-kicker">你的哲学取向</div>
+      <div class="type-code" id="type-code"></div>
+      <div class="res-name" id="type-name"></div>
+      <div class="res-combo" id="dim-combo"></div>
+    </div>
+    <div class="type-card" id="type-card">
+      <h3>类型解读</h3>
+      <div class="t-desc" id="t-desc"></div>
+      <div class="t-traits" id="t-traits"></div>
+      <div class="t-info">
+        <div class="row"><b>相关流派：</b><span id="t-schools"></span></div>
+        <div class="row"><b>代表思想家：</b><span id="t-thinkers"></span></div>
+        <div class="row"><b>发展建议：</b></div>
+        <div class="t-traits" id="t-advice"></div>
+      </div>
+    </div>
+    <div class="spec">
+      <h3>四维倾向谱图</h3>
+      <div id="spectrum"></div>
+    </div>
+    <div id="ambiguous-note"></div>
+    <div class="share-bar">
+      <button class="share-btn" onclick="copyLink()">复制结果链接</button>
+      <button class="share-btn ghost" onclick="restartTest()">再测一次</button>
+      <div class="share-hint">把结果发给朋友，看看你们的哲学人格有何不同</div>
+    </div>
+    <div class="footer">PhiType · 每种哲学立场都有其合理性与价值</div>
+  </section>
+
+</div>
+<div id="toast"></div>
+
+<script>
+/* ============ 32 道李克特量表题 ============ */
+/* dim: 0=唯物/理念, 1=理性/经验, 2=决定论/自由意志, 3=乐观/悲观
+   fwd: true=同意→正向极, false=同意→负向极（反向题） */
+var QUESTIONS_RAW = [
+  {s:"意识现象可以完全用物质活动来解释，不需要假设任何非物理的心灵成分", dim:0, fwd:true},
+  {s:"科学方法是认识世界最可靠的途径，没有原则上不可研究的东西", dim:0, fwd:true},
+  {s:"数学是人类发明来描述物质世界的工具，而非独立存在的永恒真理领域", dim:0, fwd:true},
+  {s:"所谓灵魂或来世并不存在，心灵随身体的死亡而彻底终结", dim:0, fwd:true},
+  {s:"即使穷尽一切物理描述，也无法完全说清'感到疼痛'到底是什么滋味", dim:0, fwd:false},
+  {s:"美和道德价值具有超越文化和时代的客观实在性，不是人类的发明", dim:0, fwd:false},
+  {s:"存在着科学方法原则上无法触及的真理，只能通过内省或直觉来把握", dim:0, fwd:false},
+  {s:"宇宙从根本上更接近一个巨大的心灵而非一台冷冰冰的机器", dim:0, fwd:false},
+
+  {s:"人类天生就具备某些不依赖于经验的认知框架，比如因果推理的能力", dim:1, fwd:true},
+  {s:"从可靠前提出发进行演绎推理，比从有限案例中归纳更值得信赖", dim:1, fwd:true},
+  {s:"对与错的基本判断可以通过理性反思获得，不需要等待经验的教导", dim:1, fwd:true},
+  {s:"逻辑和数学的真理在所有可能世界中都成立，与我们的具体经验无关", dim:1, fwd:true},
+  {s:"所有有意义的观念最终都来自感官经验，心灵不是预装了知识的硬件", dim:1, fwd:false},
+  {s:"一个没有经验验证的抽象理论，无论多优美，都不值得被相信", dim:1, fwd:false},
+  {s:"所谓的直觉不过是大量过往经验内化后形成的快速判断，并非先天的能力", dim:1, fwd:false},
+  {s:"科学进步更多依赖实验和观测技术的突破，而非理论思辨的推进", dim:1, fwd:false},
+
+  {s:"宇宙中的每一个事件都由先前的事件和自然法则必然决定，没有例外", dim:2, fwd:true},
+  {s:"我们意识到自己在做选择之前，无意识过程已经决定了选择的结果", dim:2, fwd:true},
+  {s:"一个人的品行和选择最终由其无法自主选择的先天禀赋和后天际遇所塑造", dim:2, fwd:true},
+  {s:"混沌系统虽然无法实际预测，但它仍遵循严格的因果法则——不可计算不等于非决定", dim:2, fwd:true},
+  {s:"当人经过深思熟虑做出选择时，这个决定是一个真正的新起点而非因果链条的延续", dim:2, fwd:false},
+  {s:"无论受到多大的外部压力，一个人内心深处永远保有说'不'的能力", dim:2, fwd:false},
+  {s:"真正的创造性突破无法用已有因果条件来完全解释，它带来了真正的新事物", dim:2, fwd:false},
+  {s:"我们做选择时体验到的自主感是真实存在的，并非大脑制造的幻觉", dim:2, fwd:false},
+
+  {s:"从废除奴隶制到《世界人权宣言》的通过，人类文明在道德上确实在进步", dim:3, fwd:true},
+  {s:"科学技术的持续进步总体上将使人类生活变得更好，而非带来更多的苦难", dim:3, fwd:true},
+  {s:"一个公正、和平、繁荣的社会是可能实现的，而不仅仅是乌托邦幻想", dim:3, fwd:true},
+  {s:"即使生命本身没有预设的意义，人类也有能力创造出真实而有价值的人生意义", dim:3, fwd:true},
+  {s:"对权力的贪婪、部落式的排外和自欺欺人，是人性中无法根除的部分", dim:3, fwd:false},
+  {s:"痛苦和不幸是生命不可消除的本质特征，技术进步只能改变其形式而非消除其存在", dim:3, fwd:false},
+  {s:"历史没有明确的方向——人类只是在不同的时代重复相似的错误", dim:3, fwd:false},
+  {s:"追求持久的幸福本质上是徒劳的，人永远在不同欲望之间摇摆，难以真正满足", dim:3, fwd:false}
+];
+
+var DIM_TAGS = ["唯物 / 理念", "理性 / 经验", "决定论 / 自由意志", "乐观 / 悲观"];
+var LIKERT = ["非常不同意","比较不同意","中立","比较同意","非常同意"];
+
+/* ============ 16 种经典类型 ============ */
+var TYPES = {
+  MRDO:{name:"科学决定论者",desc:"你相信世界由物质规律支配，依赖逻辑和理性分析，认为一切事件皆有因果，同时对认知进步和人类前景持积极态度。你的立场接近当代科学实在论与相容论——在决定论的物理世界中，意识与道德仍有真实的位置。",
+    traits:["唯物主义的科学世界观","强调理性分析和逻辑推理","相信事件的因果决定性","对认知进步和人类未来持乐观态度"],
+    schools:"科学唯物主义、物理主义、相容论、启蒙理性主义、预测加工理论",
+    thinkers:"斯宾诺莎、拉普拉斯、丹尼尔·丹尼特、卡尔·波普尔",
+    advice:["深入自然科学与逻辑学，同时关注意识研究的跨学科进展","探索科技伦理与未来学，思考技术对人类境况的深远影响","培养系统思维，在因果分析中兼顾复杂性与涌现"],
+    color:"linear-gradient(135deg,#0044cb 0%,#007ee6 100%)"},
+  MRDP:{name:"理性决定论者",desc:"你以理性审视物质世界，接受因果必然性，但对人性持冷峻的谨慎态度。你的世界观带有霍布斯式的清醒——人性在自然状态下充满冲突，需要制度和规则来约束。",
+    traits:["唯物主义的理性立场","接受世界的因果必然性","对人性持现实甚至悲观态度","强调制度和外部约束的必要性"],
+    schools:"机械唯物主义、批判理性主义、现实主义、社会契约论、进化心理学",
+    thinkers:"霍布斯、雅克·莫诺、斯金纳",
+    advice:["研究社会制度与行为科学的交叉，理解约束如何塑造行为","探索伦理学的自然主义基础，在因果框架内思考责任","培养在认清约束后仍能务实行动的能力"],
+    color:"linear-gradient(135deg,#1a2980 0%,#0b3a39 100%)"},
+  MRFO:{name:"理性人文主义者",desc:"你在物质世界中坚持理性，同时相信人的自由选择和能动性，对人性持积极期待。你的立场接近生成主义——人不是被动接受世界刺激的接收器，而是在与环境的互动中主动创造意义的行动者。",
+    traits:["理性审视物质世界，但不沦为机械论","相信人的自由意志和能动性","强调人类尊严、自主与创造力","对人性和社会进步持乐观态度"],
+    schools:"人文主义、生成主义、批判理性主义、自由主义",
+    thinkers:"约翰·密尔、卡尔·波普尔、弗朗西斯科·瓦雷拉、埃文·汤普森",
+    advice:["研究人文学科与认知科学的交叉，理解心智的具身性与生成性","探索自由与责任的辩证关系，在行动中验证理念","培养批判性思维与人文关怀的平衡"],
+    color:"linear-gradient(135deg,#8500dd 0%,#2a9af5 100%)"},
+  MRFP:{name:"批判理性主义者",desc:"你以理性分析物质世界，承认自由意志存在，但对人性和社会始终保持批判距离。你的立场接近哈贝马斯的交往理性——自由不是孤立的个体属性，而是在主体间性的社会实践中实现的。",
+    traits:["唯物主义的理性立场","承认自由意志，但强调其社会条件","对人性和社会制度持批判态度","强调对话、反思与主体间性"],
+    schools:"批判理论、交往行为理论、社会现象学、理性怀疑主义",
+    thinkers:"哈贝马斯、霍耐特、阿尔弗雷德·舒茨、福柯",
+    advice:["研究社会批判理论，洞察权力结构与意识形态的运作机制","在制度约束与个人自由之间寻找动态平衡","培养辩证思维，在批判中保持建设性的对话姿态"],
+    color:"linear-gradient(135deg,#3e0060 0%,#0a0064 100%)"},
+  MEDO:{name:"经验决定论者",desc:"你从经验出发认识物质世界，相信因果秩序，同时对人性和未来抱有务实的乐观。这种立场与杜威的实用主义及吉布森的生态心理学一脉相承：理解世界，就要去实践和改造它。",
+    traits:["经验主义的唯物立场","相信世界的因果秩序，通过观察来验证","强调身体实践与环境互动","对技术和科学进步持务实乐观"],
+    schools:"经验主义、实用主义、生态心理学、行为主义、可供性理论",
+    thinkers:"洛克、休谟、约翰·杜威、詹姆斯·吉布森",
+    advice:["关注实证研究，同时重视身体实践在认知中的根本作用","探索设计与工程中的可供性思维，让理论服务于行动","培养敏锐的观察力与实验精神"],
+    color:"linear-gradient(135deg,#00dc84 0%,#007932 100%)"},
+  MEDP:{name:"物理决定论者",desc:"你从经验认识物质世界，接受物理因果的决定性，对人性持冷峻态度。这接近霍尔巴赫的系统唯物主义：人是物理环境的产物，自由意志是一种错觉。",
+    traits:["经验主义的唯物立场","物理决定论的世界观","强调环境和身体对人的根本塑造","对人性持谨慎甚至冷峻态度"],
+    schools:"机械唯物主义、系统唯物主义、神经哲学、消除唯物主义、现实主义",
+    thinkers:"卢克莱修、霍尔巴赫、保罗·丘奇兰德、帕特里夏·丘奇兰德",
+    advice:["研究神经科学与哲学的交叉，深入理解大脑与行为的关系","探索环境如何塑造认知与人格，反思制度设计的前提","培养在决定论框架内仍能严肃对待主体体验的平衡视角"],
+    color:"linear-gradient(135deg,#192334 0%,#024334 100%)"},
+  MEFO:{name:"实用主义者",desc:"你从经验认识世界，相信人的选择和行动能带来真实的改变，强调实践效果优先于抽象理论。威廉·詹姆斯曾说'思想只有在行动中才能证明自己'——意义不是大脑中的抽象符号，而是身体在世界中行动的模式。",
+    traits:["经验主义的实用立场","相信自由意志和主动选择","强调实践、效果和行动优先","对人类的适应性和创造力持积极态度"],
+    schools:"实用主义、具身认知、工具主义、激进经验主义",
+    thinkers:"威廉·詹姆斯、杜威、理查德·罗蒂、阿尔瓦·诺埃",
+    advice:["关注实际问题，以行动检验观念——真理在于行动的效果","探索身体与认知的关系，理解思维如何从行动中涌现","培养适应性和灵活性"],
+    color:"linear-gradient(135deg,#a7b816 0%,#069314 100%)"},
+  MEFP:{name:"现实经验主义者",desc:"你从经验认识物质世界，承认自由的可能，但对知识的确定性和人性保持怀疑。你的立场接近罗蒂的反再现论：知识不是心灵之镜对世界的忠实反映，而是我们在实践中编织的工具。",
+    traits:["经验主义的怀疑立场","质疑知识的终极确定性","承认自由但持谨慎态度","对宏大叙事和绝对真理保持警惕"],
+    schools:"怀疑主义、反再现论、后分析哲学、新实用主义、生成主义认识论",
+    thinkers:"塞克斯都·恩披里柯、休谟、理查德·罗蒂、安迪·克拉克",
+    advice:["研究认识论中的怀疑主义传统，理解知识主张的限度","探索反基础主义的哲学取向","培养开放心态，在怀疑中保持建设性的实践能力"],
+    color:"linear-gradient(135deg,#004e21 0%,#112817 100%)"},
+  IRDO:{name:"理念理性主义者",desc:"你以理性探索超越性的理念世界，相信存在永恒的真理秩序，对理性把握本质的能力充满信心。从柏拉图的理型到胡塞尔的本质直观，你相信纯粹意识能够穿透表象抵达事物的本质结构。",
+    traits:["理念主义的理性立场","相信超越性的真理秩序","强调逻辑、数学和本质直观","对理性把握本质的能力持乐观态度"],
+    schools:"柏拉图主义、现象学本质主义、理性理念主义、数学实在论、先验现象学",
+    thinkers:"柏拉图、莱布尼茨、胡塞尔、哥德尔",
+    advice:["研究数学基础与逻辑学，体验纯粹理性思维的力量","探索现象学方法，学习'悬搁'自然态度以直观本质","培养抽象思维能力"],
+    color:"linear-gradient(135deg,#0043c9 0%,#7b4ed6 100%)"},
+  IRDP:{name:"悲观理性主义者",desc:"你以理性洞察世界的本质结构，却发现表象之下是盲目的意志和无尽的挣扎。从叔本华的'作为意志和表象的世界'到海德格尔的'向死而生'，理性揭示的真相未必令人安慰——但直面存在的悲剧性本身是一种清醒的勇气。",
+    traits:["理念主义的理性立场","洞察世界的根本性悲剧结构","对现实世界持悲观但清醒的态度","在悲观中寻求深层的本真性"],
+    schools:"悲观主义、唯意志论、存在主义现象学、生命哲学、基础存在论",
+    thinkers:"叔本华、早期尼采、海德格尔、齐奥朗",
+    advice:["研究存在主义现象学，理解焦虑与死亡意识如何开启本真生存","探索生命意义的问题，不回避痛苦而是从中寻找深度","培养在直面虚无后仍能清醒前行的内在力量"],
+    color:"linear-gradient(135deg,#00344e 0%,#20004d 100%)"},
+  IRFO:{name:"理念人文主义者",desc:"你以理性探索超越性的精神秩序，同时坚信人的自由与尊严。从康德的'人为自然立法'到梅洛-庞蒂的身体现象学，你既承认超越性的理性法则，又将这种超越性安放在活生生的身体经验之中。",
+    traits:["理念主义的理性立场","相信精神的自由与自律","强调人的尊严和内在价值","对精神和文化发展持乐观态度"],
+    schools:"先验观念论、身体现象学、新康德主义、古典人文主义、知觉现象学",
+    thinkers:"笛卡尔、康德、黑格尔、梅洛-庞蒂",
+    advice:["研究从康德到现象学的哲学脉络，理解超越性如何扎根于身体","探索精神成长与身体经验的统一","培养审美与道德敏感性"],
+    color:"linear-gradient(135deg,#9925a3 0%,#ff52d1 100%)"},
+  IRFP:{name:"理性自由主义者",desc:"你以理性探索理念世界，坚信人的自由，却同时直面存在的荒诞与意义的不确定性。你的立场接近萨特的存在主义现象学：'人被判定为自由'，必须在没有既定蓝图的情况下为自己创造意义。",
+    traits:["理念主义的理性立场","强调自由意志与个人选择的首要性","直面存在的荒诞与不确定性","在无预设意义的世界中承担创造的责任"],
+    schools:"存在主义、现象学、荒诞主义、自由意志论、处境化自由理论",
+    thinkers:"萨特、加缪、梅洛-庞蒂、雅斯贝尔斯",
+    advice:["研究存在主义与现象学，理解自由如何在具体处境中实现","探索个人责任与意义创造的关系","培养面对存在困境的勇气"],
+    color:"linear-gradient(135deg,#5800c4 0%,#3e0030 100%)"},
+  IEDO:{name:"灵性经验主义者",desc:"你通过内在体验接近超越性的精神世界，相信存在更高的秩序或天意，对生命持积极态度。从奥古斯丁的'内在之光'到威廉·詹姆斯的《宗教经验种种》，你相信第一人称的灵性体验是通向超越的真实途径。",
+    traits:["理念主义的经验立场","相信超越性的精神和意义秩序","重视内在体验和个人启示","对精神世界和生命意义持乐观态度"],
+    schools:"宗教经验现象学、神秘主义、激进经验主义、过程神学、灵性经验主义",
+    thinkers:"奥古斯丁、帕斯卡、威廉·詹姆斯、西蒙娜·薇依",
+    advice:["研究宗教经验的现象学描述，严肃对待第一人称灵性体验","探索信仰与理性的对话关系","培养内在反思与灵性敏感度"],
+    color:"linear-gradient(135deg,#3667c1 0%,#ff4dbb 100%)"},
+  IEDP:{name:"理念决定论者",desc:"你从内在体验感知超越性的秩序，接受命运的安排，对现实的改善持保守态度。斯多葛学派教导我们区分能控制与不能控制之事——很多事不由人定，但内在的态度和判断仍是自由的最后堡垒。",
+    traits:["理念主义的经验立场","接受命运和更高秩序的安排","对现实改变持谨慎态度","强调内在修炼和精神纪律"],
+    schools:"斯多葛主义、宿命论、哲学作为一种生活方式、悲观智慧",
+    thinkers:"塞涅卡、爱比克泰德、马可·奥勒留、皮埃尔·阿多",
+    advice:["研究斯多葛哲学的精神修炼传统，将哲学付诸日常生活实践","探索'控制二分法'——区分可控与不可控","培养内心的平静与坚韧"],
+    color:"linear-gradient(135deg,#002447 0%,#943096 100%)"},
+  IEFO:{name:"浪漫主义者",desc:"你通过情感和直觉感受超越性的精神世界，相信自由和创造的力量，对生命持浪漫热忱。从卢梭的自然情感到梅洛-庞蒂的'世界之肉'，你感受到人与世界之间有一种前反思的、感性的交融。",
+    traits:["理念主义的经验立场","强调情感、直觉和审美体验","相信精神的自由和创造力","对生命和自然持浪漫态度"],
+    schools:"浪漫主义、身体美学、自然哲学、现象学美学、物质想象理论",
+    thinkers:"卢梭、谢林、诺瓦利斯、梅洛-庞蒂、加斯东·巴什拉",
+    advice:["研究艺术、文学与现象学美学的交叉","探索情感表达与身体经验的统一","发展审美感知力与想象力"],
+    color:"linear-gradient(135deg,#f953c6 0%,#b91d73 100%)"},
+  IEFP:{name:"虚无主义者",desc:"你从内在体验感知超越的渴望，却发现世界本身并不提供既定的意义和秩序。尼采宣告'上帝已死'，但他也说过'在你的身体中有着比你最聪明的智慧更多的理性'。虚无不是终点，而是诚实地面对世界后重新创造价值的起点。",
+    traits:["理念主义的经验-怀疑立场","质疑既定意义和传统价值体系","自由意志与虚无感的深刻张力","在解构中寻求可能的创造与肯定"],
+    schools:"虚无主义、解构主义、身体哲学、荒诞主义、生成主义",
+    thinkers:"尼采、德里达、德勒兹、巴塔耶",
+    advice:["研究尼采及其后的欧陆哲学，理解'上帝死后'的价值重估","探索身体哲学与具身认知，在肉体中找到超越虚无主义的锚点","培养面对虚无的勇气"],
+    color:"linear-gradient(135deg,#143201 0%,#000000 100%)"}
+};
+
+/* ============ 维度元数据 ============ */
+var DIM_META = [
+  {name:"唯物/理念", pos:{code:"M",label:"唯物",full:"唯物主义者",
+      desc:"你倾向于认为现实的基础是物质——意识现象可以用物理活动来解释，科学方法是认识世界最可靠的途径。",
+      trait:"唯物主义的科学世界观", schools:"唯物主义、物理主义、科学实在论", thinkers:"德谟克利特、霍尔巴赫、丹尼尔·丹尼特",
+      advice:"深入自然科学与逻辑学，关注意识研究的跨学科进展"},
+    neg:{code:"I",label:"理念",full:"理念主义者",
+      desc:"你倾向于认为意识或精神具有不可还原的实在性——物理描述无法穷尽心灵的本质，宇宙更接近心灵而非机器。",
+      trait:"理念主义的精神世界观", schools:"理念主义、现象学、泛心论", thinkers:"柏拉图、贝克莱、胡塞尔",
+      advice:"研究现象学与心灵哲学，探索意识在自然中的位置"},
+    neu:{label:"中立",desc:"在物质与意识的关系上，你持开放态度，未表现出明显的唯物或理念倾向。"}},
+  {name:"理性/经验", pos:{code:"R",label:"理性",full:"理性主义者",
+      desc:"你依赖逻辑推理和理性分析来获取知识，相信存在不依赖于经验的先天认知结构，演绎推理比归纳更可靠。",
+      trait:"强调理性分析和逻辑推理", schools:"理性主义、逻辑主义、先验哲学", thinkers:"笛卡尔、莱布尼茨、康德",
+      advice:"研究数学基础与逻辑学，体验纯粹理性思维的力量"},
+    neg:{code:"E",label:"经验",full:"经验主义者",
+      desc:"你强调感官经验和实证验证是知识的根本来源，所有有意义的观念最终都来自经验，抽象理论必须经过经验检验。",
+      trait:"经验主义的实证立场", schools:"经验主义、实用主义、实证主义", thinkers:"洛克、休谟、威廉·詹姆斯",
+      advice:"关注实证研究，以实践检验观念——真理在于行动的效果"},
+    neu:{label:"中立",desc:"在知识的来源上，你持开放态度，既重视理性推理也看重经验验证。"}},
+  {name:"决定论/自由意志", pos:{code:"D",label:"决定论",full:"决定论者",
+      desc:"你认为世界由因果法则严格支配，每一个事件都由先前条件和自然法则必然决定，包括人的选择。",
+      trait:"相信事件的因果决定性", schools:"决定论、相容论、因果实在论", thinkers:"斯宾诺莎、拉普拉斯、霍尔巴赫",
+      advice:"培养系统思维，在因果分析中兼顾复杂性与涌现"},
+    neg:{code:"F",label:"自由意志",full:"自由意志论者",
+      desc:"你相信人拥有真正的自由选择能力——深思熟虑后的决定可以是因果链条中的新起点，自主感并非幻觉。",
+      trait:"相信自由意志和人的能动性", schools:"自由意志论、存在主义、行动者因果理论", thinkers:"萨特、康德、托马斯·里德",
+      advice:"在行动中承担选择的责任，用实践验证自由的可能"},
+    neu:{label:"中立",desc:"在自由与决定的问题上，你持开放态度，承认因果约束的同时也不否定选择的可能性。"}},
+  {name:"乐观/悲观", pos:{code:"O",label:"乐观",full:"乐观主义者",
+      desc:"你对人性和人类未来持积极态度，相信道德进步和社会改善是可能的，人类有能力创造有意义的生活。",
+      trait:"对认知进步和人类未来持乐观态度", schools:"启蒙理性主义、人文主义、进步主义", thinkers:"卢梭、孔多塞、约翰·密尔",
+      advice:"探索科技伦理与未来学，思考技术对人类境况的深远影响"},
+    neg:{code:"P",label:"悲观",full:"悲观主义者",
+      desc:"你对人性和未来持谨慎甚至怀疑态度——痛苦是生命不可消除的本质特征，权力欲和自欺欺人是人性中难以根除的部分。",
+      trait:"对人性持现实甚至悲观态度", schools:"悲观主义、现实主义、存在主义", thinkers:"叔本华、齐奥朗、霍布斯",
+      advice:"在认清约束后仍能务实行动，在悲观中保持清醒的勇气"},
+    neu:{label:"中立",desc:"在人性和未来的判断上，你持开放态度，既不盲目乐观也不彻底悲观。"}}
+];
+
+var ALL_NEUTRAL = {
+  name:"开放中立者",
+  desc:"你在四个哲学维度上均未表现出强烈倾向——既不是坚定的唯物论者也不是理念论者，既不偏理性也不偏经验，在决定与自由、乐观与悲观之间保持平衡。这不等于缺乏思考，你可能从多个角度审视哲学问题，对不同立场保持开放和包容。",
+  traits:["多角度审视哲学问题","对不同立场保持开放包容","在证据不充分时选择不急于判断","智识上的诚实与谦逊"],
+  schools:"怀疑主义、现象学悬搁、苏格拉底式无知、多元主义",
+  thinkers:"苏格拉底、皮浪、胡塞尔、以赛亚·伯林",
+  advice:["继续广泛阅读不同哲学传统，保持思维的广度与弹性","在具体问题上可以暂时采纳某个立场作为'工作假设'来检验","不必急于为自己贴标签——开放性本身就是一种珍贵的特征"],
+  color:"linear-gradient(135deg,#2d2d44 0%,#3a3a5c 100%)"
+};
+
+/* ============ 状态 ============ */
+var questions = QUESTIONS_RAW.slice();
+var cur = 0;
+var answers = [];   // 每题 0-4（李克特索引）
+var scores = [0,0,0,0];
+var NEUTRAL = 10;
+
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+
+/* ============ 流程 ============ */
+function startTest(){
+  questions = shuffle(QUESTIONS_RAW.slice());
+  cur = 0; answers = []; scores = [0,0,0,0];
+  show('s-quiz'); loadQuestion();
+}
+function loadQuestion(){
+  var q = questions[cur];
+  document.getElementById('qdim').textContent = DIM_TAGS[q.dim];
+  document.getElementById('qtotal').textContent = (cur+1)+' / '+questions.length;
+  document.getElementById('qbar').style.width = ((cur+1)/questions.length*100)+'%';
+  document.getElementById('qtext').textContent = q.s;
+  var h='';
+  for(var i=0;i<5;i++){
+    var sel = answers[cur]===i ? ' selected' : '';
+    h += '<div class="opt'+sel+'" onclick="pick('+i+')">'+
+         '<div class="ov">'+(i+1)+'</div>'+
+         '<div>'+LIKERT[i]+'</div></div>';
+  }
+  document.getElementById('qopts').innerHTML = h;
+  document.getElementById('prev-btn').disabled = (cur===0);
+  document.getElementById('next-btn').disabled = (answers[cur]===undefined);
+  document.getElementById('next-btn').textContent = (cur===questions.length-1) ? '提交结果' : '下一题';
+}
+function pick(i){
+  answers[cur] = i;
+  // 刷新选中态
+  var opts = document.querySelectorAll('.opt');
+  opts.forEach(function(o,idx){ o.classList.toggle('selected', idx===i); });
+  document.getElementById('next-btn').disabled = false;
+}
+function nextQuestion(){
+  if(cur < questions.length-1){ cur++; loadQuestion(); }
+  else { calculate(); renderResult(); show('s-res'); saveHash(); }
+}
+function prevQuestion(){ if(cur>0){ cur--; loadQuestion(); } }
+
+/* ============ 计分 ============ */
+function calculate(){
+  var raw = [0,0,0,0];
+  questions.forEach(function(q,i){
+    var a = answers[i];
+    if(a===undefined) return;
+    var v = (a-2)*2;      // 0-4 → -4,-2,0,+2,+4（对称李克特）
+    raw[q.dim] += q.fwd ? v : -v;
+  });
+  scores = raw.map(function(r){
+    var s = Math.round(r/(8*4)*100);
+    return Math.min(100, Math.max(-100, s));
+  });
+}
+
+/* ============ 类型判定 ============ */
+function clarity(i){
+  if(scores[i] > NEUTRAL) return 'pos';
+  if(scores[i] < -NEUTRAL) return 'neg';
+  return 'neu';
+}
+function codes(){
+  return scores.map(function(s,i){
+    if(Math.abs(s)<=NEUTRAL) return 'N';
+    return s>0 ? DIM_META[i].pos.code : DIM_META[i].neg.code;
+  });
+}
+function composeType(){
+  var clar = [clarity(0),clarity(1),clarity(2),clarity(3)];
+  var clearCount = clar.filter(function(c){return c!=='neu';}).length;
+  var cds = codes();
+
+  if(clearCount===0) return ALL_NEUTRAL;
+
+  if(clearCount===4){
+    var code = cds.join('');
+    return TYPES[code] || ALL_NEUTRAL;
+  }
+
+  if(clearCount===3){
+    // 用现存类型名+中立维度标注，描述拼接
+    var baseCode = clar.map(function(c,i){
+      if(c==='neu') return scores[i]>=0 ? DIM_META[i].pos.code : DIM_META[i].neg.code;
+      return DIM_META[i][c].code;
+    }).join('');
+    var base = TYPES[baseCode];
+    if(!base) return ALL_NEUTRAL;
+    var neuIdx = clar.indexOf('neu');
+    var nm = dimMetaName(clar);
+    var traitItems=[], schoolList=[], thinkerList=[], adviceItems=[], descParts=[];
+    clar.forEach(function(c,i){
+      if(c==='neu'){ descParts.push(DIM_META[i].neu.desc); }
+      else { var p=DIM_META[i][c]; descParts.push(p.desc); traitItems.push(p.trait); schoolList.push(p.schools); thinkerList.push(p.thinkers); adviceItems.push(p.advice); }
+    });
+    return {
+      name: nm + "（" + DIM_META[neuIdx].name + "中立）",
+      desc: descParts.join(""),
+      traits: traitItems,
+      schools: schoolList.join("、"),
+      thinkers: thinkerList.join("、"),
+      advice: adviceItems,
+      color: base.color
+    };
+  }
+
+  // clearCount 1-2：动态拼接
+  var traitItems=[], schoolList=[], thinkerList=[], adviceItems=[], descParts=[];
+  clar.forEach(function(c,i){
+    if(c==='neu'){ descParts.push(DIM_META[i].neu.desc); }
+    else { var p=DIM_META[i][c]; descParts.push(p.desc); traitItems.push(p.trait); schoolList.push(p.schools); thinkerList.push(p.thinkers); adviceItems.push(p.advice); }
+  });
+  var grads = [["#0044cb","#7b4ed6"],["#00dc84","#3667c1"],["#8500dd","#e04090"],["#1a2980","#943096"],["#a7b816","#ff52d1"],["#004e21","#2a9af5"]];
+  var hash = cds.reduce(function(h,c){return h*31+c.charCodeAt(0);},0);
+  var gc = grads[Math.abs(hash)%grads.length];
+  return {
+    name: dimMetaName(clar),
+    desc: descParts.join(""),
+    traits: traitItems,
+    schools: schoolList.join("、"),
+    thinkers: thinkerList.join("、"),
+    advice: adviceItems,
+    color: "linear-gradient(135deg,"+gc[0]+" 0%,"+gc[1]+" 100%)"
+  };
+}
+
+function dimMetaName(clar){
+  var clearCount = clar.filter(function(c){return c!=='neu';}).length;
+  if(clearCount===0) return "开放中立者";
+  if(clearCount===1){
+    var idx = clar.indexOf(clar.find(function(c){return c!=='neu';}));
+    // 找到非中立维度
+    for(var i=0;i<clar.length;i++) if(clar[i]!=='neu') idx=i;
+    return DIM_META[idx][clar[idx]].full;
+  }
+  if(clearCount===2){
+    var parts=[];
+    clar.forEach(function(c,i){ if(c!=='neu') parts.push(DIM_META[i][c].label); });
+    return parts.join("")+"者";
+  }
+  // 3或4 → 用16种类型名
+  var baseCode = clar.map(function(c,i){
+    if(c==='neu') return scores[i]>=0 ? DIM_META[i].pos.code : DIM_META[i].neg.code;
+    return DIM_META[i][c].code;
+  }).join('');
+  var base = TYPES[baseCode];
+  if(clearCount===4) return base ? base.name : baseCode;
+  var neuIdx = clar.indexOf('neu');
+  return (base?base.name:baseCode) + "（" + DIM_META[neuIdx].name + "中立）";
+}
+
+/* ============ 渲染结果 ============ */
+function renderResult(){
+  var clar = [clarity(0),clarity(1),clarity(2),clarity(3)];
+  var cds = codes();
+  var t = composeType();
+
+  // 类型代码
+  var ch='';
+  clar.forEach(function(c,i){
+    ch += '<span class="tcl'+(c==='neu'?' neutral':'')+'">'+cds[i]+'</span>';
+  });
+  document.getElementById('type-code').innerHTML = ch;
+  document.getElementById('type-name').textContent = t.name;
+
+  // 维度组合描述
+  var labels = clar.map(function(c,i){
+    return c==='neu' ? DIM_META[i].neu.label : DIM_META[i][c].label;
+  });
+  document.getElementById('dim-combo').textContent = labels.join(" · ");
+
+  // 类型卡片
+  var card = document.getElementById('type-card');
+  card.style.background = t.color;
+  document.getElementById('t-desc').textContent = t.desc;
+  document.getElementById('t-traits').innerHTML = '<ul>'+t.traits.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+  document.getElementById('t-schools').textContent = t.schools;
+  document.getElementById('t-thinkers').textContent = t.thinkers;
+  document.getElementById('t-advice').innerHTML = '<ul>'+t.advice.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+
+  // 四维谱图
+  renderSpectrum();
+
+  // 中立说明
+  var neuIdx = clar.map(function(c,i){return c==='neu'?i:-1;}).filter(function(x){return x>=0;});
+  var noteBox = document.getElementById('ambiguous-note');
+  if(neuIdx.length>0){
+    var html = '<h3>倾向性说明</h3><p>在以下维度中，你的倾向不明显（分数在 ±'+NEUTRAL+' 之间）：</p><ul>';
+    neuIdx.forEach(function(i){
+      html += '<li><b>'+DIM_META[i].name+'</b>：'+DIM_META[i].neu.desc+'</li>';
+    });
+    html += '</ul><p>类型代码中中立维度以灰色 N 标记。</p>';
+    noteBox.innerHTML = html;
+  } else {
+    noteBox.innerHTML = '';
+  }
+}
+
+function renderSpectrum(){
+  var dims = [
+    {l:"唯物", r:"理念"},
+    {l:"理性", r:"经验"},
+    {l:"决定论", r:"自由意志"},
+    {l:"乐观", r:"悲观"}
+  ];
+  var html = '';
+  dims.forEach(function(d,i){
+    var s = scores[i];
+    var pct = (100 - s)/2;   // 正向→左0%, 负向→右100%
+    var neutral = Math.abs(s)<=NEUTRAL;
+    var scoreX = Math.max(8, Math.min(92, pct));
+    html += '<div class="spec-row">'+
+      '<span class="spec-label spec-label-left">'+d.l+'</span>'+
+      '<div class="spec-track">'+
+        '<div class="spec-zone spec-zone-left"></div>'+
+        '<div class="spec-zone spec-zone-neutral"></div>'+
+        '<div class="spec-zone spec-zone-right"></div>'+
+        '<div class="spec-dot'+(neutral?' neutral-dot':'')+'" style="left:'+pct+'%"></div>'+
+        '<span class="spec-score" style="left:'+scoreX+'%">'+(s>=0?'+':'')+s+'%</span>'+
+      '</div>'+
+      '<span class="spec-label spec-label-right">'+d.r+'</span>'+
+    '</div>';
+  });
+  document.getElementById('spectrum').innerHTML = html;
+}
+
+/* ============ 分享 ============ */
+function saveHash(){
+  var b64 = btoa(unescape(encodeURIComponent(answers.join(','))));
+  location.hash = 'r='+b64;
+}
+function loadHash(){
+  var h = location.hash.replace('#','');
+  if(h.indexOf('r=')===0){
+    try{
+      var arr = decodeURIComponent(escape(atob(h.slice(2)))).split(',').map(Number);
+      if(arr.length !== questions.length) return false;
+      answers = arr; calculate(); renderResult(); show('s-res'); return true;
+    }catch(e){ return false; }
+  }
+  return false;
+}
+function copyLink(){
+  var url = location.origin + location.pathname + location.hash;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){toast('链接已复制');});
+  } else {
+    var ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta); toast('链接已复制');
+  }
+}
+function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); setTimeout(function(){t.classList.remove('on');},1600); }
+function restartTest(){ location.hash=''; show('s-home'); }
+function show(id){ document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');}); document.getElementById(id).classList.add('on'); window.scrollTo(0,0); }
+
+if(!loadHash()){ show('s-home'); }
+</script>
+</body>
+</html>
